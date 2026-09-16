@@ -5,9 +5,10 @@ SPDX-License-Identifier: MIT
 # CS391 project
 
 This is your project repository for CS 391 (Fall 2026). Everything about the
-project lives here: the code, the specs and plans, your Studio Logs, and every
-Claude Code session you have while working on it. **What is on `main` is what
-is graded.** Nothing is uploaded anywhere else.
+project lives here: the code, the specs and plans, and every Claude Code
+session you have while working on it. **What is on `main` is what is graded.**
+The one thing that goes elsewhere is the Studio Log, a report you write every
+two weeks and upload to Kodiak.
 
 Replace this paragraph with what the project is. Keep the rest of this file
 until you know why each part is here.
@@ -55,13 +56,13 @@ cost you something.
 
 ## How work is submitted
 
-Push to `main`. That is the whole procedure, for everything:
+Push to `main`. That is the whole procedure, for everything but the Studio Log:
 
 | What | Where | When |
 |---|---|---|
 | The project | anywhere in the repository | continuously; checkpoints every two weeks |
 | Specs and plans | `docs/superpowers/specs/`, `docs/superpowers/plans/` | as you go — superpowers writes them there |
-| Studio Logs | **uploaded to Kodiak**; keep a copy in `docs/studio-logs/` | 9:00 AM on the due date; see `docs/studio-logs/README.md` |
+| Studio Logs | **Kodiak**, not here — template and guide are in its *Guides and Templates* module | 9:00 AM on the due date |
 | Claude Code sessions | `.claude/project/`, `.cc-history/` | automatic — just commit them |
 | Tests | wherever your stack keeps them; `scripts/test` runs them | CI runs `scripts/test` on every push to `main` |
 
