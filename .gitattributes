@@ -1,0 +1,7 @@
+# SPDX-FileCopyrightText: 2026 Stoney Jackson
+# SPDX-License-Identifier: MIT
+
+# Session transcripts are committed but are not source: never diff them in a
+# pull request, never count them in the language bar.
+*.jsonl -diff linguist-generated
+.cc-history/** linguist-documentation

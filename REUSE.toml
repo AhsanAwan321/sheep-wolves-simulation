@@ -1,0 +1,15 @@
+# SPDX-FileCopyrightText: 2026 Stoney Jackson
+# SPDX-License-Identifier: MIT
+#
+# Licence information for the files that cannot carry a comment header.
+# Everything else says which licence it is under at the top of the file.
+# Two licences on purpose: MIT for configuration and scripts, CC-BY-4.0 for
+# the course documents -- so a repository carrying more than one licence is
+# something students have seen. See README.md, "Licenses".
+version = 1
+
+[[annotations]]
+path = [".claude/settings.json", "**/.gitkeep"]
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Stoney Jackson"
+SPDX-License-Identifier = "MIT"

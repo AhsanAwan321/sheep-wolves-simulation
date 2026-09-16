@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026 Stoney Jackson
+# SPDX-License-Identifier: MIT
+#
+# Runs scripts/test on every push to main and on every pull request, so the
+# repository's page shows whether the tests pass. This runs on a plain
+# ubuntu-latest runner, NOT inside the dev container: when your tests need
+# your stack, add its setup step below (actions/setup-python, setup-node,
+# ...), or switch the job to devcontainers/ci, which runs inside the very
+# container .devcontainer/ defines. See .devcontainer/README.md.
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/test

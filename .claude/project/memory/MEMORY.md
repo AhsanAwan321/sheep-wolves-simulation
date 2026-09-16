@@ -1,0 +1,5 @@
+<!--
+SPDX-FileCopyrightText: 2026 Stoney Jackson
+SPDX-License-Identifier: MIT
+-->
+- [Environment invariants](environment-invariants.md) — both Codespaces and local Docker; Claude inside the container; sessions and memory committed. Read .devcontainer/README.md before touching .devcontainer/

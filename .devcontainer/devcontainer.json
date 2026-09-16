@@ -1,0 +1,60 @@
+// SPDX-FileCopyrightText: 2026 Stoney Jackson
+// SPDX-License-Identifier: MIT
+//
+// Read .devcontainer/README.md before changing this file. Three things in
+// here are invariants for CS391 (both Codespaces and local Docker; Claude
+// Code inside the container; sessions and memory in the repository). The
+// README says which keys hold each one up. Everything else is yours.
+{
+  "name": "cs391-project",
+
+  // A plain Ubuntu with git, curl, jq, sudo and a `vscode` user. Nothing
+  // project-specific: add your stack as Features (preferred) or a Dockerfile.
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+
+  "features": {
+    // Node first: Claude Code needs npm, and Anthropic's Feature can no longer
+    // get it from apt on this base image (apt's nodejs stopped bundling npm;
+    // found on the first Codespace build, 2026-09-16). Order matters here.
+    "ghcr.io/devcontainers/features/node:1": {},
+    // Claude Code, from Anthropic's own dev container Feature.
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  },
+
+  // You and Claude work as a normal user. sudo works, for trying things.
+  "remoteUser": "vscode",
+
+  // Claude Code's sign-in, settings and plugins, in a volume that survives
+  // rebuilds. Named per container, so two projects never share one.
+  "mounts": [
+    "source=claude-code-config-${devcontainerId},target=/home/vscode/.claude,type=volume"
+  ],
+
+  "containerEnv": {
+    // Goes WITH the mount above: Claude Code keeps your account in
+    // ~/.claude.json, beside the directory, not in it. Without this you are
+    // signed out on every rebuild while the volume looks fine.
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
+    // Otherwise everything in here -- commit times, `date`, Claude's idea of
+    // today -- reads UTC.
+    "TZ": "America/New_York",
+    // The marker .claude/hooks/session-start.sh checks. Set here, nowhere
+    // else: that is how Claude knows it is not running on your laptop.
+    "CS391_DEVCONTAINER": "1"
+  },
+
+  // Once per container build: own the fresh volume, mark the workspace safe
+  // for git, link Claude's project directory into the repository.
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+
+  "customizations": {
+    "vscode": {
+      // Installed by this file, on every machine. The Exporter is third-party
+      // (not Anthropic) and writes .cc-history/.
+      "extensions": [
+        "anthropic.claude-code",
+        "Myoontyee.claude-code-exporter"
+      ]
+    }
+  }
+}

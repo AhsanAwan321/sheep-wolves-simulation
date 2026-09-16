@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Stoney Jackson
+# SPDX-License-Identifier: MIT
+#
+# The one test command for this project. CI runs it on every push to main
+# (.github/workflows/test.yml); run it yourself as `scripts/test`.
+#
+# Replace the body with your stack's test runner -- pytest, npm test, go
+# test, cargo test, whatever it is -- and keep two properties: it exits
+# non-zero when a test fails, and it runs everything you would want to know
+# about before pushing. The checkpoint rubric's Verification criterion is
+# "tests exist, run, and are used"; this is where they run.
+set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
+
+echo "No tests yet. Edit scripts/test when there are some."

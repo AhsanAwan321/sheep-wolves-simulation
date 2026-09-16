@@ -1,0 +1,27 @@
+# SPDX-FileCopyrightText: 2026 Stoney Jackson
+# SPDX-License-Identifier: MIT
+
+# Secrets. Claude Code is also denied reading these (.claude/settings.json).
+# Sessions are committed, so a key that got into one would be pushed; keep
+# keys here and only here. (.env.example too: Claude's deny rule covers
+# .env.*, and a sample file with real-looking values is how keys get pasted.
+# Document variables in README instead.)
+.env
+.env.*
+
+# Claude Code's scratch worktrees. The work in them is on a branch, which git
+# already tracks; the checkout directory itself is disposable.
+.claude/worktrees/
+
+# Claude Code's per-user permission grants ("always allow" answers). Personal
+# to one machine; the shared settings live in .claude/settings.json.
+.claude/settings.local.json
+
+# NOT ignored, on purpose: .claude/project/ (session transcripts and memory)
+# and .cc-history/ (the same sessions as readable Markdown). They are the
+# record of how this project was built, and the record is what is graded.
+# See .devcontainer/README.md.
+
+# OS noise
+.DS_Store
+Thumbs.db
