@@ -4,7 +4,9 @@ SPDX-License-Identifier: MIT
 -->
 # Studio Logs
 
-One file per log, named by its due date, pushed to `main` by 9:00 AM that day:
+Studio Logs are **uploaded to the Studio Log assignment on Kodiak**, like a
+Briefing Report, by 9:00 AM on the due date. Keep your copy here too, one file
+per log, named by its due date — the Final Log is built from them:
 
 | Log | File |
 |---|---|
@@ -15,7 +17,7 @@ One file per log, named by its due date, pushed to `main` by 9:00 AM that day:
 | Studio Log 5 | `2026-12-02.md` |
 | Final Log | `final-log.md` (due Monday 2026-12-14) |
 
-Copy `studio-log.md`, fill it in, delete its instruction blocks, push. The
-guide — what a log is for, the rubric, the grace period — is
+Copy `studio-log.md`, fill it in, delete its instruction blocks, upload it to
+Kodiak, and commit it. The guide — what a log is for, the rubric, the grace period — is
 [`../course/studio-log-guide.md`](../course/studio-log-guide.md). If a
 Briefing in the period carried a constraint, the log must address it.
