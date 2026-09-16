@@ -8,11 +8,13 @@ SPDX-License-Identifier: CC-BY-4.0
 A short account of the last two weeks of work on your project: what you asked
 for, what you got, what you rejected, and what changed about how you work.
 
-**Due:** 9:00 AM Wednesday, every two weeks, on `main`. <br>
+**Due:** 9:00 AM Wednesday, every two weeks, on Kodiak. <br>
 **Template:** `docs/studio-logs/studio-log.md` in your project repository. <br>
 **Submit:** copy the template to `docs/studio-logs/<due date>.md` — for
-example `2026-09-30.md` — fill it in, and push to `main`. Nothing is uploaded
-to Kodiak: the log is read from your repository, like the project. <br>
+example `2026-09-30.md` — fill it in, and **upload it to the Studio Log
+assignment on Kodiak**, like a Briefing Report. It is a report you write, so it
+is graded where reports are graded. Commit the copy too: the Final Log is built
+from them. <br>
 **Late work:** up to 72 hours late without penalty; after that, accepted for up
 to one week at half credit; past one week, a zero.
 
@@ -46,8 +48,8 @@ cannot hold one open waiting for a log.
 
 Nothing in the Final Log should be new work. If you have kept your logs, most of
 it is already written — which is the main reason to keep them properly as you go.
-It lives beside the others, as `docs/studio-logs/final-log.md`, and is graded on
-the rubric below.
+It is submitted to Kodiak like the others — keep your copy beside them as
+`docs/studio-logs/final-log.md` — and is graded on the rubric below.
 
 ## Rubric
 
