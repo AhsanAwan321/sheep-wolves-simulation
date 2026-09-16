@@ -61,7 +61,7 @@ Push to `main`. That is the whole procedure, for everything:
 |---|---|---|
 | The project | anywhere in the repository | continuously; checkpoints every two weeks |
 | Specs and plans | `docs/superpowers/specs/`, `docs/superpowers/plans/` | as you go — superpowers writes them there |
-| Studio Logs | `docs/studio-logs/` | 9:00 AM on the due date; see `docs/studio-logs/README.md` |
+| Studio Logs | **uploaded to Kodiak**; keep a copy in `docs/studio-logs/` | 9:00 AM on the due date; see `docs/studio-logs/README.md` |
 | Claude Code sessions | `.claude/project/`, `.cc-history/` | automatic — just commit them |
 | Tests | wherever your stack keeps them; `scripts/test` runs them | CI runs `scripts/test` on every push to `main` |
 
