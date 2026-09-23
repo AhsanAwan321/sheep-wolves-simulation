@@ -10,6 +10,24 @@
 
 **Spec:** `docs/superpowers/specs/2026-09-23-sheep-grass-model-design.md`
 
+## Progress
+
+| | Task | Done | Commit |
+|---|---|---|---|
+| ⬜ | 1. Python, Mesa and pytest in the container and CI | | |
+| ⬜ | 2. GrassPatch | | |
+| ⬜ | 3. Sheep move, eat and starve | | |
+| ⬜ | 4. Sheep reproduce | | |
+| ⬜ | 5. The SheepGrass model | | |
+| ⬜ | 6. Headless run and the grass-limits-sheep check | | |
+
+**Keeping this up to date:** as each step is finished, tick its box
+(`- [ ]` → `- [x]`). When a task's tests pass, change its row here to ✅ and
+fill in the date and the short hash of the task's code commit, and add ✅ to
+the end of the task's heading. Do this in a follow-up commit right after the
+task's commit (the hash isn't known until then), message
+`Plan: mark Task N done`. A task is only ✅ when `scripts/test` passes.
+
 ## Global Constraints
 
 - Python **3.12**, in the container (dev container Feature) and in CI (`actions/setup-python`). Mesa 3.5 requires Python >= 3.12.
