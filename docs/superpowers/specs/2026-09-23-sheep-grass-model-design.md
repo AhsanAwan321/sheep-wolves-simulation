@@ -1,7 +1,7 @@
 # Sheep and grass: the first predator-prey slice
 
 **Date:** 2026-09-23
-**Status:** draft, awaiting review
+**Status:** approved 2026-09-23
 
 ## Goal
 
@@ -110,7 +110,7 @@ Initial sheep go on random cells with energy drawn from
 `step()`:
 
 1. All sheep act, in random order (`agents_by_type[Sheep].shuffle_do("step")`).
-   Lambs born this step do not act until the next one.
+   Lambs born during this step do not act until the next one.
 2. All grass patches advance (`agents_by_type[GrassPatch].do("step")`).
 3. `DataCollector` records `Sheep` (count) and `Grass` (grown patch count).
 
