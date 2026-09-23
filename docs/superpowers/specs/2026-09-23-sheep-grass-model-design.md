@@ -1,0 +1,164 @@
+# Sheep and grass: the first predator-prey slice
+
+**Date:** 2026-09-23
+**Status:** draft, awaiting review
+
+## Goal
+
+The project is an agent-based predator-prey simulation built on
+[Mesa](https://mesa.readthedocs.io/) in Python: animals move on a grid, eat,
+reproduce, and die. This spec covers the first slice only:
+
+1. Python and Mesa installed in the dev container, reproducibly.
+2. A headless model with **sheep and grass**, no wolves. Sheep move, eat grass,
+   reproduce, and starve; grass is eaten and regrows. The sheep population
+   should settle around what the grass can feed instead of exploding or dying out.
+3. Tests that run through `scripts/test`, locally and in CI.
+
+## Out of scope (later specs)
+
+- Wolves (predators). The design leaves room for them; see *Extending to wolves*.
+- Browser visualization (`mesa[rec]` / Solara, forwarded port).
+- Parameter sweeps, batch runs, charts.
+
+## Part 1: Environment
+
+| File | Change |
+|---|---|
+| `.devcontainer/devcontainer.json` | Add the Feature `ghcr.io/devcontainers/features/python:1` with `"version": "3.12"`, after the existing two. |
+| `requirements.txt` (new) | `mesa>=3.0,<4` and `pytest`. Plain `mesa`, no `[rec]` extra. |
+| `.devcontainer/post-create.sh` | Append `pip install -r requirements.txt`. |
+| `scripts/test` | Replace the placeholder with `python -m pytest -q`. |
+| `.github/workflows/test.yml` | Before `scripts/test`: `actions/setup-python@v5` (3.12) and `pip install -r requirements.txt`. |
+
+**Why a Feature and 3.12:** the base image's system Python (3.14) has no pip
+and is not ours to pin; the container README prefers Features. 3.12 has wheels
+for all of Mesa's dependencies. CI and the container use the same version.
+
+**Invariants:** touches invariant 1 (Codespaces and local Docker). A Feature is
+pulled from a public registry and uses no host path, so both still work.
+The `post-create.sh` change is additive and leaves invariant 3's linking alone.
+`verify.sh` must still pass after the rebuild.
+
+**Done when:** after a rebuild, `python -c "import mesa"` works,
+`bash .devcontainer/verify.sh` passes, and `scripts/test` runs pytest.
+
+## Part 2: The model
+
+### Layout
+
+```
+predprey/
+  __init__.py
+  agents.py      # Sheep, GrassPatch
+  model.py       # SheepGrass model
+run.py           # headless run: N steps, prints population table
+tests/
+  test_agents.py
+  test_model.py
+```
+
+### Grid
+
+`mesa.discrete_space.OrthogonalMooreGrid`, 20×20, `torus=True` (edges wrap,
+so no cell has fewer neighbours). Built with the model's `random` so a seed
+fixes everything.
+
+### GrassPatch (one per cell, `FixedAgent`)
+
+- `fully_grown: bool`, `countdown: int`.
+- `step()`: if not grown, decrement `countdown`; at 0, become grown and reset
+  `countdown` to `regrowth_time`.
+- `get_eaten()`: set `fully_grown = False`, `countdown = regrowth_time`.
+- Initial state: each patch is grown with probability 0.5; ungrown patches
+  start with a random countdown in `[1, regrowth_time]`, so regrowth is
+  staggered rather than all at once.
+
+### Sheep (`CellAgent`)
+
+Has `energy`. Each `step()`, in this order:
+
+1. **Move** to a random cell in its Moore neighbourhood (8 cells).
+2. **Lose** 1 energy.
+3. **Eat**: if the grass on the new cell is grown, eat it (`get_eaten()`)
+   and gain `grass_energy`.
+4. **Die** if `energy <= 0` (`self.remove()`), and stop.
+5. **Reproduce** with probability `reproduce_chance`: halve own energy and
+   create a lamb on the same cell with the other half.
+
+Eating comes before the death check, so a sheep on 1 energy that finds grass
+survives. Several sheep may share a cell; only the first to act that step
+gets the grass.
+
+### SheepGrass model
+
+Parameters, with defaults (taken from Mesa's own wolf-sheep example as a
+starting point; expect to tune them):
+
+| Parameter | Default |
+|---|---|
+| `width`, `height` | 20, 20 |
+| `initial_sheep` | 100 |
+| `grass_energy` | 4 |
+| `regrowth_time` | 30 |
+| `reproduce_chance` | 0.04 |
+| `seed` | `None` |
+
+Initial sheep go on random cells with energy drawn from
+`[1, 2 * grass_energy]`.
+
+`step()`:
+
+1. All sheep act, in random order (`agents_by_type[Sheep].shuffle_do("step")`).
+   Lambs born this step do not act until the next one.
+2. All grass patches advance (`agents_by_type[GrassPatch].do("step")`).
+3. `DataCollector` records `Sheep` (count) and `Grass` (grown patch count).
+
+`model.running` becomes `False` when no sheep are left.
+
+### Headless run
+
+`python run.py` builds `SheepGrass(seed=42)`, runs 200 steps (or until
+`running` is false), and prints the last rows of
+`datacollector.get_model_vars_dataframe()`.
+
+## Testing
+
+All tests use fixed seeds or place agents by hand, so results are exact and
+repeatable. Written test-first.
+
+**Agents (small, hand-built grids):**
+
+- A sheep that ends a step at 0 energy is removed from the model and its cell.
+- A sheep on grown grass gains `grass_energy`, and the grass becomes ungrown.
+- A sheep on ungrown grass gains nothing.
+- A sheep on 1 energy that lands on grown grass survives.
+- With `reproduce_chance=1`, a step produces a lamb on the same cell, and the
+  two energies add up to the parent's energy before splitting.
+- With `reproduce_chance=0`, no lamb.
+- Eaten grass is grown again exactly `regrowth_time` steps later, not before.
+- Sheep only ever move to a neighbouring cell.
+
+**Model:**
+
+- Construction places `initial_sheep` sheep and one grass patch per cell.
+- After `n` steps the data table has `n` rows and columns `Sheep`, `Grass`.
+- Same seed gives identical tables; seeds 1 and 2 give different ones.
+- With `initial_sheep=0` the model stops running immediately.
+- Behavioural check: with defaults and a fixed seed, sheep are still alive
+  after 200 steps, and the count never exceeds 1000 (400 cells of grass
+  worth 4 energy each cannot feed more for long). This is the test that tells us the grass actually limits
+  the population; if tuning breaks it, we find out.
+
+## Extending to wolves
+
+Wolves will be a second `CellAgent` with the same move → lose energy → eat →
+die → reproduce loop, eating a sheep on their cell instead of grass. To keep
+that easy, the shared loop may be pulled into an `Animal` base class **when
+wolves arrive**, not before. The model gains `initial_wolves`, a `Wolves`
+column, and wolves act after sheep in `step()`.
+
+## Open questions
+
+- Are the default parameters any good? Settled by running `run.py` and
+  looking at the table, then revising this spec.
