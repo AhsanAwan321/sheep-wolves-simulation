@@ -185,7 +185,7 @@ In `docs/superpowers/specs/2026-09-23-sheep-grass-model-design.md`:
 - *Headless run*: `SheepGrass(seed=42)` → `SheepGrass(rng=42)`.
 - After *Initial sheep go on random cells…*: `If 2 * grass_energy is below 1, sheep start with energy 1.`
 
-- [ ] **Step 10: Commit and push**
+- [x] **Step 10: Commit and push**
 
 ```bash
 git add requirements.txt scripts/test .devcontainer/devcontainer.json .devcontainer/post-create.sh .github/workflows/test.yml .gitignore tests/test_environment.py docs/superpowers/specs/2026-09-23-sheep-grass-model-design.md .claude/project .cc-history
