@@ -14,7 +14,7 @@
 
 | | Task | Done | Commit |
 |---|---|---|---|
-| ⬜ | 1. Python, Mesa and pytest in the container and CI | | |
+| ✅ | 1. Python, Mesa and pytest in the container and CI | 2026-09-30 | 27acdfa, 00a6e46 |
 | ⬜ | 2. GrassPatch | | |
 | ⬜ | 3. Sheep move, eat and starve | | |
 | ⬜ | 4. Sheep reproduce | | |
@@ -72,7 +72,7 @@ Things the spec implies but does not spell out, most likely to bite first. Each 
 
 ---
 
-### Task 1: Python, Mesa and pytest in the container and CI
+### Task 1: Python, Mesa and pytest in the container and CI ✅
 
 This task ends with a container rebuild, which **ends the Claude session**. Commit and push before the rebuild; continue in a new session afterwards.
 
@@ -196,11 +196,11 @@ git push origin main
 ```
 Ask the student before pushing. CI does not use the container; it installs its own Python, so it should go **green** on this push even before the rebuild. If it is red, read the Actions log before going further.
 
-- [ ] **Step 11: Rebuild the container (student)**
+- [x] **Step 11: Rebuild the container (student)**
 
 Command Palette → **Dev Containers: Rebuild Container** (locally) or **Codespaces: Rebuild Container**. This ends the Claude session. Open a new one afterwards.
 
-- [ ] **Step 12: Verify (new session)**
+- [x] **Step 12: Verify (new session)**
 
 Run:
 ```bash
