@@ -3,7 +3,7 @@
 # SPDX-License-Identifier: MIT
 #
 # Runs once, as the remote user, each time the container is created
-# (devcontainer.json -> postCreateCommand). Three jobs, all idempotent.
+# (devcontainer.json -> postCreateCommand). Four jobs, all idempotent.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
@@ -25,6 +25,9 @@ git config --global --add safe.directory "$PWD"
 
 # 3. Sessions and memory into the repository.
 .devcontainer/link-claude-project.sh
+
+# 4. The project's Python dependencies (requirements.txt).
+python -m pip install -r requirements.txt
 
 # Not here: installing the superpowers plugin. `claude plugin install` from
 # postCreate hung in Codespaces every way it was tried on 2026-09-16 (no

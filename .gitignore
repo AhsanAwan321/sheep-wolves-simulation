@@ -22,6 +22,10 @@
 # record of how this project was built, and the record is what is graded.
 # See .devcontainer/README.md.
 
+# Python caches
+__pycache__/
+.pytest_cache/
+
 # OS noise
 .DS_Store
 Thumbs.db

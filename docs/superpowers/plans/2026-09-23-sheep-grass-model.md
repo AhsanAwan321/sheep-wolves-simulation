@@ -89,7 +89,7 @@ This task ends with a container rebuild, which **ends the Claude session**. Comm
 **Interfaces:**
 - Produces: `python` 3.12 on `PATH` with `mesa` and `pytest` importable; `scripts/test` runs `python -m pytest -q` from the repository root, so `predprey` and `run` are importable in tests.
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 `tests/test_environment.py`:
 ```python
@@ -107,7 +107,7 @@ def test_mesa_is_3_5_or_later():
     assert major == 3 and minor >= 5
 ```
 
-- [ ] **Step 2: Point `scripts/test` at pytest**
+- [x] **Step 2: Point `scripts/test` at pytest**
 
 Replace the last line of `scripts/test`:
 ```bash
@@ -118,12 +118,12 @@ with:
 python -m pytest -q
 ```
 
-- [ ] **Step 3: Run it to confirm it fails**
+- [x] **Step 3: Run it to confirm it fails**
 
 Run: `scripts/test`
 Expected: FAIL. Either `python: command not found` or `No module named pytest`. Check the exit code with `echo $?`: it must be non-zero.
 
-- [ ] **Step 4: Add the dependency file**
+- [x] **Step 4: Add the dependency file**
 
 `requirements.txt`:
 ```
@@ -131,7 +131,7 @@ mesa>=3.5,<4
 pytest
 ```
 
-- [ ] **Step 5: Add the Python Feature**
+- [x] **Step 5: Add the Python Feature**
 
 In `.devcontainer/devcontainer.json`, add a third entry to `features`, after `claude-code`:
 ```jsonc
@@ -143,7 +143,7 @@ In `.devcontainer/devcontainer.json`, add a third entry to `features`, after `cl
 ```
 Invariant check: this touches invariant 1 only. A Feature comes from a public registry and uses no host path, so Codespaces and local Docker both still build it.
 
-- [ ] **Step 6: Install requirements on every container build**
+- [x] **Step 6: Install requirements on every container build**
 
 Append to `.devcontainer/post-create.sh`, after `.devcontainer/link-claude-project.sh` and before the `# Not here:` comment:
 ```bash
@@ -153,7 +153,7 @@ python -m pip install -r requirements.txt
 ```
 Also change the header comment `Three jobs, all idempotent.` to `Four jobs, all idempotent.`
 
-- [ ] **Step 7: Set up Python in CI**
+- [x] **Step 7: Set up Python in CI**
 
 In `.github/workflows/test.yml`, replace the `steps` list with:
 ```yaml
@@ -166,7 +166,7 @@ In `.github/workflows/test.yml`, replace the `steps` list with:
       - run: scripts/test
 ```
 
-- [ ] **Step 8: Ignore Python caches**
+- [x] **Step 8: Ignore Python caches**
 
 Append to `.gitignore`, before `# OS noise`:
 ```
@@ -176,7 +176,7 @@ __pycache__/
 
 ```
 
-- [ ] **Step 9: Bring the spec in line with what we learned**
+- [x] **Step 9: Bring the spec in line with what we learned**
 
 In `docs/superpowers/specs/2026-09-23-sheep-grass-model-design.md`:
 - Part 1 table, `requirements.txt` row: `mesa>=3.0,<4` → `mesa>=3.5,<4`.

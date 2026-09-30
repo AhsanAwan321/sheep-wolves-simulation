@@ -18,7 +18,10 @@
     // found on the first Codespace build, 2026-09-16). Order matters here.
     "ghcr.io/devcontainers/features/node:1": {},
     // Claude Code, from Anthropic's own dev container Feature.
-    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {},
+    // Python for the project. 3.12 because Mesa 3.5 needs >= 3.12, and CI
+    // (.github/workflows/test.yml) pins the same version.
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.12" }
   },
 
   // You and Claude work as a normal user. sudo works, for trying things.

@@ -13,4 +13,4 @@
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-echo "No tests yet. Edit scripts/test when there are some."
+python -m pytest -q
