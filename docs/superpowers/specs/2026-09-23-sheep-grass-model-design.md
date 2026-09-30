@@ -26,7 +26,7 @@ reproduce, and die. This spec covers the first slice only:
 | File | Change |
 |---|---|
 | `.devcontainer/devcontainer.json` | Add the Feature `ghcr.io/devcontainers/features/python:1` with `"version": "3.12"`, after the existing two. |
-| `requirements.txt` (new) | `mesa>=3.5,<4` and `pytest`. Plain `mesa`, no `[rec]` extra. |
+| `requirements.txt` (new) | `mesa>=3.5,<4`, `networkx` and `pytest`. Plain `mesa`, no `[rec]` extra. |
 | `.devcontainer/post-create.sh` | Append `pip install -r requirements.txt`. |
 | `scripts/test` | Replace the placeholder with `python -m pytest -q`. |
 | `.github/workflows/test.yml` | Before `scripts/test`: `actions/setup-python@v5` (3.12) and `pip install -r requirements.txt`. |
@@ -35,6 +35,10 @@ reproduce, and die. This spec covers the first slice only:
 and is not ours to pin; the container README prefers Features. 3.12 has wheels
 for all of Mesa's dependencies. CI and the container use the same version.
 Mesa 3.5 itself requires Python >= 3.12.
+
+**Why `networkx`:** Mesa 3.5.1 imports it on `import mesa` but declares it
+only as an optional extra. CI failed on the first push without it
+(2026-09-30, `ModuleNotFoundError: No module named 'networkx'`).
 
 **Invariants:** touches invariant 1 (Codespaces and local Docker). A Feature is
 pulled from a public registry and uses no host path, so both still work.

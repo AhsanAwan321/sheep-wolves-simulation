@@ -31,7 +31,7 @@ task's commit (the hash isn't known until then), message
 ## Global Constraints
 
 - Python **3.12**, in the container (dev container Feature) and in CI (`actions/setup-python`). Mesa 3.5 requires Python >= 3.12.
-- Dependencies: `mesa>=3.5,<4` and `pytest`, in `requirements.txt`. No `mesa[rec]`, no visualization.
+- Dependencies: `mesa>=3.5,<4`, `networkx` (Mesa imports it but does not require it) and `pytest`, in `requirements.txt`. No `mesa[rec]`, no visualization.
 - Randomness only through the model's generator (`self.random` / `agent.random`), seeded with `rng=<int>`. Never `import random` in model code. Mesa 3.5 deprecates `seed=`; use `rng=`.
 - `scripts/test` is the one test command; it must exit non-zero when a test fails.
 - Grid: `OrthogonalMooreGrid`, `torus=True`, default capacity (unlimited agents per cell).
@@ -128,8 +128,10 @@ Expected: FAIL. Either `python: command not found` or `No module named pytest`. 
 `requirements.txt`:
 ```
 mesa>=3.5,<4
+networkx
 pytest
 ```
+(`networkx` added 2026-09-30 after CI failed without it: Mesa 3.5.1 imports it on `import mesa` but lists it only as an optional extra.)
 
 - [x] **Step 5: Add the Python Feature**
 
