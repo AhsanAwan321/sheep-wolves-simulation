@@ -15,7 +15,7 @@
 | | Task | Done | Commit |
 |---|---|---|---|
 | ✅ | 1. Python, Mesa and pytest in the container and CI | 2026-09-30 | 27acdfa, 00a6e46 |
-| ⬜ | 2. GrassPatch | | |
+| ✅ | 2. GrassPatch | 2026-09-30 | 8c2ad64 |
 | ⬜ | 3. Sheep move, eat and starve | | |
 | ⬜ | 4. Sheep reproduce | | |
 | ⬜ | 5. The SheepGrass model | | |
@@ -214,7 +214,7 @@ If `post-create.sh` failed on `pip install` with a permission error, change its 
 
 ---
 
-### Task 2: GrassPatch
+### Task 2: GrassPatch ✅
 
 **Files:**
 - Create: `predprey/__init__.py` (empty)
@@ -228,7 +228,7 @@ If `post-create.sh` failed on `pip install` with a permission error, change its 
   - `GrassPatch(model, cell, fully_grown: bool, countdown: int)`, a `FixedAgent`. Attributes `fully_grown: bool`, `countdown: int`. Methods `step() -> None`, `get_eaten() -> None`. Reads `model.regrowth_time`.
   - `make_world` pytest fixture: a function `make_world(width=3, height=3, grown=False, grass_energy=4, regrowth_time=30, reproduce_chance=0.0) -> mesa.Model` returning a plain `Model(rng=1)` with a torus `OrthogonalMooreGrid` at `model.grid`, one `GrassPatch` per cell (all with `fully_grown=grown`, `countdown=regrowth_time`), and the three tuning numbers set as model attributes.
 
-- [ ] **Step 1: Write the fixture and failing tests**
+- [x] **Step 1: Write the fixture and failing tests**
 
 `predprey/__init__.py`: empty file.
 
@@ -315,12 +315,12 @@ def test_patch_starting_ungrown_uses_its_own_countdown(make_world):
     assert grass.fully_grown is True
 ```
 
-- [ ] **Step 2: Run the tests to confirm they fail**
+- [x] **Step 2: Run the tests to confirm they fail**
 
 Run: `python -m pytest tests/test_grass.py -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'predprey.agents'` (or `ImportError: cannot import name 'GrassPatch'`).
 
-- [ ] **Step 3: Implement GrassPatch**
+- [x] **Step 3: Implement GrassPatch**
 
 `predprey/agents.py`:
 ```python
@@ -349,17 +349,17 @@ class GrassPatch(FixedAgent):
         self.countdown = self.model.regrowth_time
 ```
 
-- [ ] **Step 4: Run the tests to confirm they pass**
+- [x] **Step 4: Run the tests to confirm they pass**
 
 Run: `python -m pytest tests/test_grass.py -v`
 Expected: 4 passed.
 
-- [ ] **Step 5: Run the whole suite**
+- [x] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
 Expected: 6 passed.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add predprey/__init__.py predprey/agents.py tests/conftest.py tests/test_grass.py .claude/project .cc-history
