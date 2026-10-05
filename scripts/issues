@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""List the project's issues: one Markdown file per issue in issues/.
+
+Usage: scripts/issues [--all] [--dir PATH]
+
+The file format and workflow are in issues/README.md; the design is in
+docs/superpowers/specs/2026-10-05-issue-tracker-design.md.
+"""
+
+import argparse
+import re
+import sys
+from pathlib import Path
+
+DEFAULT_DIR = Path(__file__).resolve().parent.parent / "issues"
+STATUSES = ("open", "done", "parked")
+ISSUE_FILE = re.compile(r"^(\d{4})-.+\.md$")
+
+
+def parse_issue(path):
+    """Read one issue file's header fields and title."""
+    lines = path.read_text(encoding="utf-8").splitlines()
+    end = next(i for i in range(1, len(lines)) if lines[i].strip() == "---")
+    fields = {}
+    for line in lines[1:end]:
+        key, _, value = line.partition(":")
+        fields[key.strip()] = value.strip()
+    fields["title"] = next(
+        line[2:].strip() for line in lines[end + 1 :] if line.startswith("# ")
+    )
+    return fields
+
+
+def load_issues(folder):
+    """Return (issues sorted by number, error messages)."""
+    found = []
+    for path in sorted(folder.iterdir()):
+        match = ISSUE_FILE.match(path.name)
+        if match:
+            issue = parse_issue(path)
+            issue["number"] = match.group(1)
+            found.append(issue)
+    return found, []
+
+
+def format_table(issues, show_all):
+    shown = issues if show_all else [i for i in issues if i["status"] == "open"]
+    if show_all:
+        lines = ["#     status  opened      title"]
+        lines += [
+            f"{i['number']}  {i['status']:<6}  {i['opened']}  {i['title']}"
+            for i in shown
+        ]
+    else:
+        lines = ["#     opened      title"]
+        lines += [f"{i['number']}  {i['opened']}  {i['title']}" for i in shown]
+    counts = {s: sum(i["status"] == s for i in issues) for s in STATUSES}
+    summary = f"{counts['open']} open · {counts['done']} done · {counts['parked']} parked"
+    if not show_all:
+        summary += "  (scripts/issues --all to list them)"
+    lines.append(summary)
+    return "\n".join(lines)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="List the project's issues.")
+    parser.add_argument(
+        "--all", action="store_true", help="list every issue, not only open ones"
+    )
+    parser.add_argument(
+        "--dir",
+        type=Path,
+        default=DEFAULT_DIR,
+        help="the issues folder (default: issues/ in this repository)",
+    )
+    args = parser.parse_args(argv)
+
+    issues, errors = load_issues(args.dir)
+    if errors:
+        for error in errors:
+            print(error, file=sys.stderr)
+        return 1
+    print(format_table(issues, show_all=args.all))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
