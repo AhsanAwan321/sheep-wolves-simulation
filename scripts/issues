@@ -10,37 +10,94 @@ docs/superpowers/specs/2026-10-05-issue-tracker-design.md.
 import argparse
 import re
 import sys
+from datetime import date
 from pathlib import Path
 
 DEFAULT_DIR = Path(__file__).resolve().parent.parent / "issues"
+KEYS = ("status", "opened", "closed", "commit")
 STATUSES = ("open", "done", "parked")
 ISSUE_FILE = re.compile(r"^(\d{4})-.+\.md$")
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+class IssueError(Exception):
+    """An issue file that doesn't follow the format in issues/README.md."""
+
+
+def check_date(value, key):
+    try:
+        if DATE.match(value):
+            date.fromisoformat(value)
+            return
+    except ValueError:
+        pass
+    raise IssueError(f"{key} must be a YYYY-MM-DD date, not {value!r}")
 
 
 def parse_issue(path):
-    """Read one issue file's header fields and title."""
+    """Read and check one issue file's header fields and title."""
     lines = path.read_text(encoding="utf-8").splitlines()
-    end = next(i for i in range(1, len(lines)) if lines[i].strip() == "---")
+    if not lines or lines[0].strip() != "---":
+        raise IssueError("no header: the first line must be ---")
+    end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None)
+    if end is None:
+        raise IssueError("the header has no closing ---")
+
     fields = {}
     for line in lines[1:end]:
-        key, _, value = line.partition(":")
-        fields[key.strip()] = value.strip()
-    fields["title"] = next(
-        line[2:].strip() for line in lines[end + 1 :] if line.startswith("# ")
+        key, colon, value = line.partition(":")
+        key = key.strip()
+        if not colon or key not in KEYS:
+            raise IssueError(f"unexpected header line {line.strip()!r}")
+        if key in fields:
+            raise IssueError(f"{key} appears twice in the header")
+        fields[key] = value.strip()
+    missing = [key for key in KEYS if key not in fields]
+    if missing:
+        raise IssueError("the header is missing " + ", ".join(missing))
+
+    status = fields["status"]
+    if status not in STATUSES:
+        raise IssueError(f"status must be open, done or parked, not {status!r}")
+    check_date(fields["opened"], "opened")
+    if status == "done":
+        if not fields["closed"] or not fields["commit"]:
+            raise IssueError("a done issue needs both closed and commit")
+        check_date(fields["closed"], "closed")
+    elif fields["closed"] or fields["commit"]:
+        raise IssueError(f"a {status} issue must leave closed and commit empty")
+
+    title = next(
+        (line[2:].strip() for line in lines[end + 1 :] if line.startswith("# ")), ""
     )
+    if not title:
+        raise IssueError("no title: add a line starting with '# ' after the header")
+    fields["title"] = title
     return fields
 
 
 def load_issues(folder):
     """Return (issues sorted by number, error messages)."""
-    found = []
+    if not folder.is_dir():
+        return [], [f"scripts/issues: no issues folder at {folder}"]
+    found, errors, numbers = [], [], {}
     for path in sorted(folder.iterdir()):
         match = ISSUE_FILE.match(path.name)
-        if match:
+        if not match:
+            continue
+        number = match.group(1)
+        if number in numbers:
+            errors.append(f"{path.name}: number {number} is also used by {numbers[number]}")
+            continue
+        numbers[number] = path.name
+        try:
             issue = parse_issue(path)
-            issue["number"] = match.group(1)
-            found.append(issue)
-    return found, []
+        except IssueError as error:
+            errors.append(f"{path.name}: {error}")
+            continue
+        issue["number"] = number
+        found.append(issue)
+    return found, errors
 
 
 def format_table(issues, show_all):

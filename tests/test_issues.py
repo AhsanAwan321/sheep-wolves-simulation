@@ -142,3 +142,87 @@ def test_rule_and_heading_in_body_do_not_confuse_the_parser(tmp_path):
     result = issues("--dir", str(tmp_path))
     assert result.returncode == 0, result.stderr
     assert result.stdout.splitlines()[1:-1] == ["0001  2026-09-30  Real title"]
+
+
+BROKEN = {
+    "no header": "# A title\n",
+    "header not closed": (
+        "---\nstatus: open\nopened: 2026-09-30\nclosed:\ncommit:\n# A title\n"
+    ),
+    "missing key": "---\nstatus: open\nopened: 2026-09-30\nclosed:\n---\n# A title\n",
+    "extra key": (
+        "---\nstatus: open\nopened: 2026-09-30\nclosed:\ncommit:\nowner: me\n---\n"
+        "# A title\n"
+    ),
+    "key twice": (
+        "---\nstatus: open\nstatus: done\nopened: 2026-09-30\nclosed:\ncommit:\n---\n"
+        "# A title\n"
+    ),
+    "unknown status": (
+        "---\nstatus: closed\nopened: 2026-09-30\nclosed:\ncommit:\n---\n# A title\n"
+    ),
+    "opened not a date": (
+        "---\nstatus: open\nopened: last week\nclosed:\ncommit:\n---\n# A title\n"
+    ),
+    "closed not a date": (
+        "---\nstatus: done\nopened: 2026-09-30\nclosed: 30/09/2026\ncommit: abc1234\n"
+        "---\n# A title\n"
+    ),
+    "done without commit": (
+        "---\nstatus: done\nopened: 2026-09-30\nclosed: 2026-10-01\ncommit:\n---\n"
+        "# A title\n"
+    ),
+    "done without closed": (
+        "---\nstatus: done\nopened: 2026-09-30\nclosed:\ncommit: abc1234\n---\n"
+        "# A title\n"
+    ),
+    "open with commit": (
+        "---\nstatus: open\nopened: 2026-09-30\nclosed:\ncommit: abc1234\n---\n"
+        "# A title\n"
+    ),
+    "parked with closed": (
+        "---\nstatus: parked\nopened: 2026-09-30\nclosed: 2026-10-01\ncommit:\n---\n"
+        "# A title\n"
+    ),
+    "no title": (
+        "---\nstatus: open\nopened: 2026-09-30\nclosed:\ncommit:\n---\nJust text.\n"
+    ),
+}
+
+
+@pytest.mark.parametrize("content", list(BROKEN.values()), ids=list(BROKEN))
+def test_broken_issue_fails_and_names_the_file(tmp_path, content):
+    (tmp_path / "0001-broken.md").write_text(content, encoding="utf-8")
+    result = issues("--dir", str(tmp_path))
+    assert result.returncode != 0
+    assert "0001-broken.md" in result.stderr
+    assert result.stdout == ""
+
+
+def test_two_files_with_one_number_fail(tmp_path):
+    write_issue(tmp_path, "0003-first.md")
+    write_issue(tmp_path, "0003-second.md")
+    result = issues("--dir", str(tmp_path))
+    assert result.returncode != 0
+    assert "0003-second.md" in result.stderr
+    assert "0003-first.md" in result.stderr
+    assert result.stdout == ""
+
+
+def test_every_broken_file_is_reported(tmp_path):
+    write_issue(tmp_path, "0001-good.md")
+    write_issue(tmp_path, "0002-bad-status.md", status="closed")
+    write_issue(tmp_path, "0003-bad-date.md", opened="soon")
+    result = issues("--all", "--dir", str(tmp_path))
+    assert result.returncode != 0
+    assert "0002-bad-status.md" in result.stderr
+    assert "0003-bad-date.md" in result.stderr
+    assert "0001-good.md" not in result.stderr
+    assert result.stdout == ""
+
+
+def test_missing_folder_fails(tmp_path):
+    result = issues("--dir", str(tmp_path / "nope"))
+    assert result.returncode != 0
+    assert "no issues folder" in result.stderr
+    assert result.stdout == ""
