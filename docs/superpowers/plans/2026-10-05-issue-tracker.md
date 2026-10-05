@@ -14,7 +14,7 @@
 
 | | Task | Done | Commit |
 |---|---|---|---|
-| ⬜ | 1. `scripts/issues` lists issues | | |
+| ✅ | 1. `scripts/issues` lists issues | 2026-10-05 | f29d0f0 |
 | ⬜ | 2. `scripts/issues` rejects broken issue files | | |
 | ⬜ | 3. The `issues/` folder and the first nine issues | | |
 
@@ -56,7 +56,7 @@ Inputs the spec doesn't name that are most likely to bite. Each has a test in th
 
 ---
 
-### Task 1: `scripts/issues` lists issues
+### Task 1: `scripts/issues` lists issues ✅
 
 **Files:**
 - Create: `scripts/issues`
@@ -68,7 +68,7 @@ Inputs the spec doesn't name that are most likely to bite. Each has a test in th
   - In `scripts/issues`: `parse_issue(path) -> dict` with keys `status`, `opened`, `closed`, `commit`, `title`; `load_issues(folder) -> (list[dict], list[str])` (issues with an added `number` key, sorted by number; error messages); `format_table(issues, show_all) -> str`; `main(argv=None) -> int`.
   - In `tests/test_issues.py`: `SCRIPT` (path to the script), `issues(*args, cwd=None) -> subprocess.CompletedProcess`, `write_issue(folder, name, status="open", opened="2026-09-30", closed="", commit="", title="A title", body="")`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `tests/test_issues.py`:
 ```python
@@ -218,12 +218,12 @@ def test_rule_and_heading_in_body_do_not_confuse_the_parser(tmp_path):
     assert result.stdout.splitlines()[1:-1] == ["0001  2026-09-30  Real title"]
 ```
 
-- [ ] **Step 2: Run the tests to confirm they fail**
+- [x] **Step 2: Run the tests to confirm they fail**
 
 Run: `python -m pytest tests/test_issues.py -v`
 Expected: all 9 FAIL. `test_script_is_executable` fails on `assert False`; the rest fail because `python: can't open file '.../scripts/issues'` gives a non-zero exit code.
 
-- [ ] **Step 3: Implement the listing**
+- [x] **Step 3: Implement the listing**
 
 `scripts/issues`:
 ```python
@@ -322,17 +322,17 @@ Then make it executable:
 chmod +x scripts/issues
 ```
 
-- [ ] **Step 4: Run the tests to confirm they pass**
+- [x] **Step 4: Run the tests to confirm they pass**
 
 Run: `python -m pytest tests/test_issues.py -v`
 Expected: 9 passed.
 
-- [ ] **Step 5: Run the whole suite**
+- [x] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
 Expected: 15 passed.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add scripts/issues tests/test_issues.py .claude/project .cc-history
