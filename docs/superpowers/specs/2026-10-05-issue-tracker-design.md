@@ -1,7 +1,7 @@
 # Issue tracker in the repository
 
 **Date:** 2026-10-05
-**Status:** draft, awaiting review
+**Status:** approved 2026-10-05
 
 ## Goal
 
@@ -92,8 +92,9 @@ $ scripts/issues
 
 ### Errors
 
-The command exits non-zero, printing the file name and the reason, if any
-issue file:
+The command exits non-zero, printing the reason, if the issues folder does
+not exist. It also exits non-zero, printing the file name and the reason, if
+any issue file:
 
 - has no header, or a header missing one of the four keys or with an extra key;
 - has a `status` other than `open`, `done`, `parked`;
