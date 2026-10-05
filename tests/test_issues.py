@@ -226,3 +226,14 @@ def test_missing_folder_fails(tmp_path):
     assert result.returncode != 0
     assert "no issues folder" in result.stderr
     assert result.stdout == ""
+
+
+def test_real_issues_folder_is_valid():
+    result = issues("--all")
+    assert result.returncode == 0, result.stderr
+
+
+def test_runs_from_any_directory(tmp_path):
+    result = issues(cwd=tmp_path)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.splitlines()[0] == DEFAULT_HEADER
