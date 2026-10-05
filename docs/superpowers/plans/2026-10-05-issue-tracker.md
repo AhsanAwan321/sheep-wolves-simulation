@@ -15,7 +15,7 @@
 | | Task | Done | Commit |
 |---|---|---|---|
 | ✅ | 1. `scripts/issues` lists issues | 2026-10-05 | f29d0f0 |
-| ⬜ | 2. `scripts/issues` rejects broken issue files | | |
+| ✅ | 2. `scripts/issues` rejects broken issue files | 2026-10-05 | 8435225 |
 | ⬜ | 3. The `issues/` folder and the first nine issues | | |
 
 **Keeping this up to date:** same convention as the sheep-grass plan. Tick
@@ -342,7 +342,7 @@ git commit -m "Add scripts/issues: list open issues, or all with --all"
 
 ---
 
-### Task 2: `scripts/issues` rejects broken issue files
+### Task 2: `scripts/issues` rejects broken issue files ✅
 
 **Files:**
 - Modify: `scripts/issues` (replace `parse_issue` and `load_issues`; add `IssueError`, `check_date`, `KEYS`, `DATE`)
@@ -352,7 +352,7 @@ git commit -m "Add scripts/issues: list open issues, or all with --all"
 - Consumes: `issues()`, `write_issue()` from Task 1's tests; `main`, `format_table` unchanged.
 - Produces: `parse_issue(path)` raises `IssueError(reason)` for a broken file. `load_issues(folder)` returns every problem as `"<file name>: <reason>"` (or `"scripts/issues: no issues folder at <folder>"`) in its error list; `main` prints them to stderr, prints no table, and exits 1.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Append to `tests/test_issues.py`:
 ```python
@@ -440,12 +440,12 @@ def test_missing_folder_fails(tmp_path):
     assert result.stdout == ""
 ```
 
-- [ ] **Step 2: Run the tests to confirm they fail**
+- [x] **Step 2: Run the tests to confirm they fail**
 
 Run: `python -m pytest tests/test_issues.py -v`
 Expected: the 9 Task 1 tests pass; the 16 new tests FAIL. Task 1's parser either accepts the broken file (exit 0, table printed) or crashes with a traceback that doesn't name the file (`StopIteration`, `KeyError`, `FileNotFoundError`).
 
-- [ ] **Step 3: Implement validation**
+- [x] **Step 3: Implement validation**
 
 In `scripts/issues`, change the imports to:
 ```python
@@ -545,22 +545,22 @@ def load_issues(folder):
     return found, errors
 ```
 
-- [ ] **Step 4: Run the tests to confirm they pass**
+- [x] **Step 4: Run the tests to confirm they pass**
 
 Run: `python -m pytest tests/test_issues.py -v`
 Expected: 25 passed.
 
-- [ ] **Step 5: Look at one error message**
+- [x] **Step 5: Look at one error message**
 
 Run: `mkdir -p /tmp/x && printf -- '---\nstatus: closed\n' > /tmp/x/0001-a.md; scripts/issues --dir /tmp/x; echo "exit $?"; rm -r /tmp/x`
 Expected: `0001-a.md: the header has no closing ---` and `exit 1`. Check that the message tells a person what to fix.
 
-- [ ] **Step 6: Run the whole suite**
+- [x] **Step 6: Run the whole suite**
 
 Run: `scripts/test`
 Expected: 31 passed.
 
-- [ ] **Step 7: Commit**
+- [x] **Step 7: Commit**
 
 ```bash
 git add scripts/issues tests/test_issues.py .claude/project .cc-history
