@@ -237,3 +237,27 @@ def test_runs_from_any_directory(tmp_path):
     result = issues(cwd=tmp_path)
     assert result.returncode == 0, result.stderr
     assert result.stdout.splitlines()[0] == DEFAULT_HEADER
+
+
+def test_unreadable_files_are_named_and_all_reported(tmp_path):
+    (tmp_path / "0001-latin1.md").write_bytes(
+        b"---\nstatus: open\nopened: 2026-09-30\nclosed:\ncommit:\n---\n# Caf\xe9\n"
+    )
+    (tmp_path / "0002-a-folder.md").mkdir()
+    write_issue(tmp_path, "0003-bad-status.md", status="closed")
+    result = issues("--dir", str(tmp_path))
+    assert result.returncode != 0
+    assert "Traceback" not in result.stderr
+    for name in ("0001-latin1.md", "0002-a-folder.md", "0003-bad-status.md"):
+        assert name in result.stderr
+    assert result.stdout == ""
+
+
+def test_byte_order_mark_is_accepted(tmp_path):
+    (tmp_path / "0001-bom.md").write_bytes(
+        b"\xef\xbb\xbf---\nstatus: open\nopened: 2026-09-30\nclosed:\ncommit:\n---\n"
+        b"# Saved with a BOM\n"
+    )
+    result = issues("--dir", str(tmp_path))
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.splitlines()[1:-1] == ["0001  2026-09-30  Saved with a BOM"]

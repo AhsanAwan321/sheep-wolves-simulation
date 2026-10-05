@@ -36,7 +36,8 @@ def check_date(value, key):
 
 def parse_issue(path):
     """Read and check one issue file's header fields and title."""
-    lines = path.read_text(encoding="utf-8").splitlines()
+    # utf-8-sig also reads files that an editor saved with a byte-order mark.
+    lines = path.read_text(encoding="utf-8-sig").splitlines()
     if not lines or lines[0].strip() != "---":
         raise IssueError("no header: the first line must be ---")
     end = next((i for i in range(1, len(lines)) if lines[i].strip() == "---"), None)
@@ -94,6 +95,9 @@ def load_issues(folder):
             issue = parse_issue(path)
         except IssueError as error:
             errors.append(f"{path.name}: {error}")
+            continue
+        except (OSError, UnicodeDecodeError) as error:
+            errors.append(f"{path.name}: cannot read it as a UTF-8 file ({error})")
             continue
         issue["number"] = number
         found.append(issue)
