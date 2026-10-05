@@ -16,7 +16,7 @@
 |---|---|---|---|
 | ✅ | 1. `scripts/issues` lists issues | 2026-10-05 | f29d0f0 |
 | ✅ | 2. `scripts/issues` rejects broken issue files | 2026-10-05 | 8435225 |
-| ⬜ | 3. The `issues/` folder and the first nine issues | | |
+| ⬜ | 3. The `issues/` folder and the first nine issues (all but Step 7) | | 5f31812 |
 
 **Keeping this up to date:** same convention as the sheep-grass plan. Tick
 each step's box as it is finished. When a task's tests pass and its code is
@@ -53,6 +53,11 @@ Inputs the spec doesn't name that are most likely to bite. Each has a test in th
 | `issues/README.md` | Create: how to open, close, park and reopen an issue |
 | `issues/0001-…` to `issues/0009-…` | Create: the first nine issues |
 | `CLAUDE.md` | Modify: add `issues/` to the *Where things live* table |
+
+**After the final review (2026-10-05):** `a598af8` makes unreadable files
+(not UTF-8, or a folder named like an issue) an error that names the file
+instead of a crash, and accepts files saved with a byte-order mark. Two tests;
+the suite is now 35.
 
 ---
 
@@ -581,7 +586,7 @@ git commit -m "scripts/issues: reject broken issue files and name each one"
 - Consumes: `scripts/issues` from Tasks 1–2; `issues()` from the tests.
 - Produces: the real `issues/` folder; `scripts/test` now fails if any issue file is broken.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Append to `tests/test_issues.py`:
 ```python
@@ -596,12 +601,12 @@ def test_runs_from_any_directory(tmp_path):
     assert result.stdout.splitlines()[0] == DEFAULT_HEADER
 ```
 
-- [ ] **Step 2: Run the tests to confirm they fail**
+- [x] **Step 2: Run the tests to confirm they fail**
 
 Run: `python -m pytest tests/test_issues.py -v -k "real or any_directory"`
 Expected: both FAIL with `scripts/issues: no issues folder at /workspaces/cs391-01-awan-a/issues` in the captured stderr.
 
-- [ ] **Step 3: Write `issues/README.md`**
+- [x] **Step 3: Write `issues/README.md`**
 
 ````markdown
 # Issues
@@ -655,7 +660,7 @@ A commit can't contain its own hash, so:
   why it came back.
 ````
 
-- [ ] **Step 4: Write the nine issues**
+- [x] **Step 4: Write the nine issues**
 
 `issues/0001-mesa-needs-networkx.md`:
 ```markdown
@@ -849,12 +854,12 @@ with and without it. If built, it is a spec change first, and
 **Done when:** we decide to build it (reopen it) or to drop it.
 ```
 
-- [ ] **Step 5: Run the tests to confirm they pass**
+- [x] **Step 5: Run the tests to confirm they pass**
 
 Run: `python -m pytest tests/test_issues.py -v`
 Expected: 27 passed.
 
-- [ ] **Step 6: Look at the real list**
+- [x] **Step 6: Look at the real list**
 
 Run: `scripts/issues && scripts/issues --all`
 Expected, for the first command:
@@ -870,19 +875,19 @@ Expected, for the first command:
 ```
 and `--all` lists all nine. Show both to the student.
 
-- [ ] **Step 7: Add the issues folder to CLAUDE.md**
+- [ ] **Step 7: Add the issues folder to CLAUDE.md** (held 2026-10-05: waiting on the student)
 
 In `CLAUDE.md`, in the *Where things live* table, after the `| Specs, plans | …` row, add:
 ```markdown
 | Issues (list: `scripts/issues`) | `issues/` | yes |
 ```
 
-- [ ] **Step 8: Run the whole suite**
+- [x] **Step 8: Run the whole suite**
 
 Run: `scripts/test`
 Expected: 33 passed.
 
-- [ ] **Step 9: Commit**
+- [x] **Step 9: Commit**
 
 ```bash
 git add issues CLAUDE.md tests/test_issues.py .claude/project .cc-history
