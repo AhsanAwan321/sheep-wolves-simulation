@@ -875,7 +875,7 @@ Expected, for the first command:
 ```
 and `--all` lists all nine. Show both to the student.
 
-- [x] **Step 7: Add the issues folder to CLAUDE.md** (replaced 2026-10-05: the student chose a memory note, `.claude/project/memory/issue-tracker.md`, over editing CLAUDE.md)
+- [x] **Step 7: Add the issues folder to CLAUDE.md** (done 2026-10-05, along with a memory note, `.claude/project/memory/issue-tracker.md`)
 
 In `CLAUDE.md`, in the *Where things live* table, after the `| Specs, plans | …` row, add:
 ```markdown

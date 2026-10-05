@@ -9,8 +9,8 @@ metadata:
 ---
 
 Since 2026-10-05 the project tracks issues in `issues/`, one Markdown file per
-issue. The student chose this memory note over a CLAUDE.md row to make sure
-future sessions know about it.
+issue. CLAUDE.md's *Where things live* table also lists it; the student wanted both,
+so future sessions are sure to know about it.
 
 - **List:** `scripts/issues` (open only), `scripts/issues --all` (every issue).
 - **Format and workflow:** `issues/README.md`. The header holds exactly

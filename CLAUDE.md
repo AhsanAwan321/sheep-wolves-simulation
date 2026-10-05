@@ -51,6 +51,7 @@ repository is the record, and the record is what is graded.
 | Your memory | `.claude/project/memory/` | yes |
 | Readable sessions | `.cc-history/` | yes |
 | Specs, plans | `docs/superpowers/specs/`, `docs/superpowers/plans/` | yes |
+| Issues (list: `scripts/issues`) | `issues/` | yes |
 | Studio Logs | not here — uploaded to Kodiak | — |
 | Course guides and rubrics | `docs/course/` | yes |
 | Secrets | `.env` | **no** — and you are denied reading it |
