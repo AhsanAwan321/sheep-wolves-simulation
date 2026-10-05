@@ -18,3 +18,6 @@ lowers total food and risks synchronized die-offs.
 returns to it, treat it as a spec change (spec, then plan, then tests first),
 best done after the plan's Task 6 so `run.py` can compare with and without.
 `test_grown_grass_stays_grown` would need to change.
+
+Tracked as issue `issues/0009-grass-withering.md` (status: parked) since
+2026-10-05; see [[issue-tracker]].

@@ -16,7 +16,7 @@
 |---|---|---|---|
 | ✅ | 1. `scripts/issues` lists issues | 2026-10-05 | f29d0f0 |
 | ✅ | 2. `scripts/issues` rejects broken issue files | 2026-10-05 | 8435225 |
-| ⬜ | 3. The `issues/` folder and the first nine issues (all but Step 7) | | 5f31812 |
+| ✅ | 3. The `issues/` folder and the first nine issues | 2026-10-05 | 5f31812 |
 
 **Keeping this up to date:** same convention as the sheep-grass plan. Tick
 each step's box as it is finished. When a task's tests pass and its code is
@@ -574,7 +574,7 @@ git commit -m "scripts/issues: reject broken issue files and name each one"
 
 ---
 
-### Task 3: The `issues/` folder and the first nine issues
+### Task 3: The `issues/` folder and the first nine issues ✅
 
 **Files:**
 - Create: `issues/README.md`
@@ -875,7 +875,7 @@ Expected, for the first command:
 ```
 and `--all` lists all nine. Show both to the student.
 
-- [ ] **Step 7: Add the issues folder to CLAUDE.md** (held 2026-10-05: waiting on the student)
+- [x] **Step 7: Add the issues folder to CLAUDE.md** (replaced 2026-10-05: the student chose a memory note, `.claude/project/memory/issue-tracker.md`, over editing CLAUDE.md)
 
 In `CLAUDE.md`, in the *Where things live* table, after the `| Specs, plans | …` row, add:
 ```markdown
