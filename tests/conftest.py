@@ -30,3 +30,13 @@ def _make_world(
 @pytest.fixture
 def make_world():
     return _make_world
+
+
+def _grass_on(cell):
+    """The GrassPatch on a cell (every cell in make_world has exactly one)."""
+    return next(a for a in cell.agents if isinstance(a, GrassPatch))
+
+
+@pytest.fixture
+def grass_on():
+    return _grass_on
