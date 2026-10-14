@@ -1,4 +1,4 @@
-from mesa.discrete_space import FixedAgent
+from mesa.discrete_space import CellAgent, FixedAgent
 
 
 class GrassPatch(FixedAgent):
@@ -21,3 +21,26 @@ class GrassPatch(FixedAgent):
     def get_eaten(self):
         self.fully_grown = False
         self.countdown = self.model.regrowth_time
+
+
+class Sheep(CellAgent):
+    """Moves to a random neighbouring cell, eats grass, and starves without it."""
+
+    def __init__(self, model, cell, energy):
+        super().__init__(model)
+        self.cell = cell
+        self.energy = energy
+
+    def step(self):
+        self.cell = self.cell.neighborhood.select_random_cell()
+        self.energy -= 1
+        self.eat()
+        if self.energy <= 0:
+            self.remove()
+            return
+
+    def eat(self):
+        grass = next(a for a in self.cell.agents if isinstance(a, GrassPatch))
+        if grass.fully_grown:
+            grass.get_eaten()
+            self.energy += self.model.grass_energy

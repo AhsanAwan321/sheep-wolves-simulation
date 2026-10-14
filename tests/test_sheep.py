@@ -1,0 +1,62 @@
+from predprey.agents import Sheep
+
+
+def test_sheep_on_grown_grass_eats_it(make_world, grass_on):
+    model = make_world(grown=True, grass_energy=4)
+    cell = model.grid.all_cells.cells[0]
+    sheep = Sheep(model, cell, energy=5)
+    sheep.eat()
+    assert sheep.energy == 9
+    assert grass_on(cell).fully_grown is False
+
+
+def test_sheep_on_ungrown_grass_gains_nothing(make_world):
+    model = make_world(grown=False)
+    sheep = Sheep(model, model.grid.all_cells.cells[0], energy=5)
+    sheep.eat()
+    assert sheep.energy == 5
+
+
+def test_two_sheep_one_patch_only_first_eats(make_world):
+    model = make_world(grown=True, grass_energy=4)
+    cell = model.grid.all_cells.cells[0]
+    first = Sheep(model, cell, energy=5)
+    second = Sheep(model, cell, energy=5)
+    first.eat()
+    second.eat()
+    assert first.energy == 9
+    assert second.energy == 5
+
+
+def test_step_costs_one_energy_without_grass(make_world):
+    model = make_world(grown=False)
+    sheep = Sheep(model, model.grid.all_cells.cells[0], energy=5)
+    sheep.step()
+    assert sheep.energy == 4
+
+
+def test_sheep_that_runs_out_of_energy_is_removed(make_world):
+    model = make_world(grown=False)
+    sheep = Sheep(model, model.grid.all_cells.cells[0], energy=1)
+    sheep.step()
+    assert sheep not in model.agents
+    assert sheep.cell is None
+    assert all(sheep not in cell.agents for cell in model.grid.all_cells)
+
+
+def test_sheep_on_last_energy_that_finds_grass_survives(make_world):
+    # On a 3x3 torus every other cell is a neighbour, and all are grown.
+    model = make_world(grown=True, grass_energy=4)
+    sheep = Sheep(model, model.grid.all_cells.cells[0], energy=1)
+    sheep.step()
+    assert sheep in model.agents
+    assert sheep.energy == 4
+
+
+def test_sheep_only_moves_to_neighbouring_cells(make_world):
+    model = make_world(width=6, height=6, grown=False)
+    sheep = Sheep(model, model.grid.all_cells.cells[0], energy=100)
+    for _ in range(20):
+        before = sheep.cell
+        sheep.step()
+        assert sheep.cell in before.neighborhood.cells
