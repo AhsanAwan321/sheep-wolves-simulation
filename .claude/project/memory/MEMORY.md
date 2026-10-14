@@ -5,3 +5,4 @@ SPDX-License-Identifier: MIT
 - [Environment invariants](environment-invariants.md) — both Codespaces and local Docker; Claude inside the container; sessions and memory committed. Read .devcontainer/README.md before touching .devcontainer/
 - [Deferred: grass withering](deferred-grass-withering.md) — parked idea: uneaten grass dies after a lifespan; don't build unless the student returns to it
 - [Issue tracker](issue-tracker.md) — issues/ + `scripts/issues`; read before logging, closing or listing any issue
+- [Per-task plan files](per-task-plan-files.md) — each task in progress gets its own docs/superpowers/plans/…-task-N.md; master plan updated in step

@@ -16,7 +16,7 @@
 |---|---|---|---|
 | ✅ | 1. Python, Mesa and pytest in the container and CI | 2026-09-30 | 27acdfa, 00a6e46 |
 | ✅ | 2. GrassPatch | 2026-09-30 | 8c2ad64 |
-| ⬜ | 3. Sheep move, eat and starve | | |
+| ⬜ | 3. Sheep move, eat and starve ([working file](2026-10-14-sheep-grass-task-3.md)) | | |
 | ⬜ | 4. Sheep reproduce | | |
 | ⬜ | 5. The SheepGrass model | | |
 | ⬜ | 6. Headless run and the grass-limits-sheep check | | |
@@ -27,6 +27,13 @@ fill in the date and the short hash of the task's code commit, and add ✅ to
 the end of the task's heading. Do this in a follow-up commit right after the
 task's commit (the hash isn't known until then), message
 `Plan: mark Task N done`. A task is only ✅ when `scripts/test` passes.
+
+**One file per task, from Task 3 on:** when a task starts, its section is
+copied into its own working file,
+`docs/superpowers/plans/YYYY-MM-DD-sheep-grass-task-N.md`, with the context
+needed to do it on its own. This plan stays the master: any change to a task's
+steps or code is made in both files in the same commit, and the progress table
+here is the one that counts.
 
 ## Global Constraints
 
@@ -370,26 +377,24 @@ git commit -m "Add GrassPatch: eaten grass regrows after regrowth_time steps"
 
 ### Task 3: Sheep move, eat and starve
 
+**Working file:** `docs/superpowers/plans/2026-10-14-sheep-grass-task-3.md`. Tick steps in both files.
+
 **Files:**
 - Modify: `predprey/agents.py` (add `Sheep`)
 - Test: `tests/test_sheep.py`
 
 **Interfaces:**
-- Consumes: `GrassPatch` and `make_world` from Task 2.
+- Consumes: `GrassPatch` and `make_world` from Task 2; the `grass_on` fixture in `tests/conftest.py` (moved there for issue #5, `764b608`).
 - Produces: `Sheep(model, cell, energy)`, a `CellAgent`. Attribute `energy: float`. Methods `step() -> None` (move, lose 1 energy, `eat()`, die if `energy <= 0`, then reproduce — reproduction arrives in Task 4), `eat() -> None` (eat the grass on the current cell if grown). Reads `model.grass_energy`, `model.reproduce_chance`.
 
 - [ ] **Step 1: Write the failing tests**
 
 `tests/test_sheep.py`:
 ```python
-from predprey.agents import GrassPatch, Sheep
+from predprey.agents import Sheep
 
 
-def grass_on(cell):
-    return next(a for a in cell.agents if isinstance(a, GrassPatch))
-
-
-def test_sheep_on_grown_grass_eats_it(make_world):
+def test_sheep_on_grown_grass_eats_it(make_world, grass_on):
     model = make_world(grown=True, grass_energy=4)
     cell = model.grid.all_cells.cells[0]
     sheep = Sheep(model, cell, energy=5)
@@ -494,7 +499,7 @@ Expected: 7 passed.
 - [ ] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 13 passed.
+Expected: 42 passed (model tests plus the 29 issue-tracker tests added 2026-10-05).
 
 - [ ] **Step 6: Commit**
 
@@ -572,7 +577,7 @@ Expected: 10 passed.
 - [ ] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 16 passed.
+Expected: 45 passed (model tests plus the 29 issue-tracker tests added 2026-10-05).
 
 - [ ] **Step 6: Commit**
 
@@ -746,7 +751,7 @@ If `test_model_stops_running_when_all_sheep_die_and_can_still_step` fails becaus
 - [ ] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 24 passed.
+Expected: 53 passed (model tests plus the 29 issue-tracker tests added 2026-10-05).
 
 - [ ] **Step 6: Commit**
 
@@ -846,7 +851,7 @@ using the real numbers from Step 5, and change the spec's status line to `**Stat
 - [ ] **Step 7: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 27 passed.
+Expected: 56 passed (model tests plus the 29 issue-tracker tests added 2026-10-05).
 
 - [ ] **Step 8: Commit and push**
 
