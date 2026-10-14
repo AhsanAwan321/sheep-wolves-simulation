@@ -499,7 +499,7 @@ Expected: 7 passed.
 - [ ] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 42 passed (model tests plus the 29 issue-tracker tests added 2026-10-05).
+Expected: 43 passed (model and environment tests plus the 29 issue-tracker tests).
 
 - [ ] **Step 6: Commit**
 
@@ -577,7 +577,7 @@ Expected: 10 passed.
 - [ ] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 45 passed (model tests plus the 29 issue-tracker tests added 2026-10-05).
+Expected: 46 passed (model and environment tests plus the 29 issue-tracker tests).
 
 - [ ] **Step 6: Commit**
 
@@ -751,7 +751,7 @@ If `test_model_stops_running_when_all_sheep_die_and_can_still_step` fails becaus
 - [ ] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 53 passed (model tests plus the 29 issue-tracker tests added 2026-10-05).
+Expected: 54 passed (model and environment tests plus the 29 issue-tracker tests).
 
 - [ ] **Step 6: Commit**
 
@@ -851,7 +851,7 @@ using the real numbers from Step 5, and change the spec's status line to `**Stat
 - [ ] **Step 7: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 56 passed (model tests plus the 29 issue-tracker tests added 2026-10-05).
+Expected: 57 passed (model and environment tests plus the 29 issue-tracker tests).
 
 - [ ] **Step 8: Commit and push**
 

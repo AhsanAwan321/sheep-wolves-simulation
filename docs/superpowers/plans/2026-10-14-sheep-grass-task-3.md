@@ -10,7 +10,8 @@
 
 ## Where things stand (2026-10-14)
 
-- Tasks 1 (Python, Mesa, pytest) and 2 (`GrassPatch`) are done; `scripts/test` gives 35 passed (6 model tests, 29 issue-tracker tests).
+- Tasks 1 (Python, Mesa, pytest) and 2 (`GrassPatch`) are done; `scripts/test` gives 36 passed (6 model, 1 plain-pytest check, 29 issue-tracker tests).
+- Issue #10 is closed: plain `pytest` now works too (`pytest.ini` sets `pythonpath = .`).
 - Issue #5 is closed (`764b608`): `grass_on` is a fixture in `tests/conftest.py`, so this task's tests ask for it instead of defining their own copy.
 - The task's code was dry-run against Mesa 3.5.1 outside the repository on 2026-10-14: the 7 new tests pass. `CellAgent.remove()` sets `cell = None`, which also takes the sheep off its cell.
 - Related open issue: #7 (sheep step before grass) belongs to Task 5, not here.
@@ -156,7 +157,7 @@ Expected: 7 passed.
 - [ ] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 42 passed (model tests plus the 29 issue-tracker tests added 2026-10-05).
+Expected: 43 passed (model and environment tests plus the 29 issue-tracker tests).
 
 - [ ] **Step 6: Commit**
 
