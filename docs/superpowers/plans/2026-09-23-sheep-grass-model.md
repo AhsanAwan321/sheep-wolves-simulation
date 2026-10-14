@@ -16,7 +16,7 @@
 |---|---|---|---|
 | ✅ | 1. Python, Mesa and pytest in the container and CI | 2026-09-30 | 27acdfa, 00a6e46 |
 | ✅ | 2. GrassPatch | 2026-09-30 | 8c2ad64 |
-| ⬜ | 3. Sheep move, eat and starve ([working file](2026-10-14-sheep-grass-task-3.md)) | | |
+| ✅ | 3. Sheep move, eat and starve ([working file](2026-10-14-sheep-grass-task-3.md)) | 2026-10-14 | ff15d83 |
 | ⬜ | 4. Sheep reproduce | | |
 | ⬜ | 5. The SheepGrass model | | |
 | ⬜ | 6. Headless run and the grass-limits-sheep check | | |
@@ -375,7 +375,7 @@ git commit -m "Add GrassPatch: eaten grass regrows after regrowth_time steps"
 
 ---
 
-### Task 3: Sheep move, eat and starve
+### Task 3: Sheep move, eat and starve ✅
 
 **Working file:** `docs/superpowers/plans/2026-10-14-sheep-grass-task-3.md`. Tick steps in both files.
 
@@ -387,7 +387,7 @@ git commit -m "Add GrassPatch: eaten grass regrows after regrowth_time steps"
 - Consumes: `GrassPatch` and `make_world` from Task 2; the `grass_on` fixture in `tests/conftest.py` (moved there for issue #5, `764b608`).
 - Produces: `Sheep(model, cell, energy)`, a `CellAgent`. Attribute `energy: float`. Methods `step() -> None` (move, lose 1 energy, `eat()`, die if `energy <= 0`, then reproduce — reproduction arrives in Task 4), `eat() -> None` (eat the grass on the current cell if grown). Reads `model.grass_energy`, `model.reproduce_chance`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `tests/test_sheep.py`:
 ```python
@@ -455,12 +455,12 @@ def test_sheep_only_moves_to_neighbouring_cells(make_world):
         assert sheep.cell in before.neighborhood.cells
 ```
 
-- [ ] **Step 2: Run the tests to confirm they fail**
+- [x] **Step 2: Run the tests to confirm they fail**
 
 Run: `python -m pytest tests/test_sheep.py -v`
 Expected: FAIL with `ImportError: cannot import name 'Sheep'`.
 
-- [ ] **Step 3: Implement Sheep (no reproduction yet)**
+- [x] **Step 3: Implement Sheep (no reproduction yet)**
 
 In `predprey/agents.py`, change the import line to:
 ```python
@@ -491,17 +491,17 @@ class Sheep(CellAgent):
             self.energy += self.model.grass_energy
 ```
 
-- [ ] **Step 4: Run the tests to confirm they pass**
+- [x] **Step 4: Run the tests to confirm they pass**
 
 Run: `python -m pytest tests/test_sheep.py -v`
 Expected: 7 passed.
 
-- [ ] **Step 5: Run the whole suite**
+- [x] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
 Expected: 43 passed (model and environment tests plus the 29 issue-tracker tests).
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add predprey/agents.py tests/test_sheep.py .claude/project .cc-history

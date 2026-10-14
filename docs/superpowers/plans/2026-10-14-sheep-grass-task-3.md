@@ -1,5 +1,7 @@
 # Sheep-Grass Task 3: Sheep move, eat and starve
 
+**Status:** ✅ done 2026-10-14, commit `ff15d83`; `scripts/test` 43 passed.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans (or superpowers:subagent-driven-development) for this task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** Add `Sheep` to `predprey/agents.py`: each step it moves to a random neighbouring cell, loses 1 energy, eats grown grass on its new cell, and is removed when its energy reaches 0. Reproduction comes in Task 4.
@@ -35,7 +37,7 @@ From the master plan's list, the one item this task owns:
 
 ---
 
-### Task 3: Sheep move, eat and starve
+### Task 3: Sheep move, eat and starve ✅
 
 **Files:**
 - Modify: `predprey/agents.py` (add `Sheep`)
@@ -45,7 +47,7 @@ From the master plan's list, the one item this task owns:
 - Consumes: `GrassPatch` and `make_world` from Task 2; the `grass_on` fixture in `tests/conftest.py` (moved there for issue #5, `764b608`).
 - Produces: `Sheep(model, cell, energy)`, a `CellAgent`. Attribute `energy: float`. Methods `step() -> None` (move, lose 1 energy, `eat()`, die if `energy <= 0`, then reproduce — reproduction arrives in Task 4), `eat() -> None` (eat the grass on the current cell if grown). Reads `model.grass_energy`, `model.reproduce_chance`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `tests/test_sheep.py`:
 ```python
@@ -113,12 +115,12 @@ def test_sheep_only_moves_to_neighbouring_cells(make_world):
         assert sheep.cell in before.neighborhood.cells
 ```
 
-- [ ] **Step 2: Run the tests to confirm they fail**
+- [x] **Step 2: Run the tests to confirm they fail**
 
 Run: `python -m pytest tests/test_sheep.py -v`
 Expected: FAIL with `ImportError: cannot import name 'Sheep'`.
 
-- [ ] **Step 3: Implement Sheep (no reproduction yet)**
+- [x] **Step 3: Implement Sheep (no reproduction yet)**
 
 In `predprey/agents.py`, change the import line to:
 ```python
@@ -149,17 +151,17 @@ class Sheep(CellAgent):
             self.energy += self.model.grass_energy
 ```
 
-- [ ] **Step 4: Run the tests to confirm they pass**
+- [x] **Step 4: Run the tests to confirm they pass**
 
 Run: `python -m pytest tests/test_sheep.py -v`
 Expected: 7 passed.
 
-- [ ] **Step 5: Run the whole suite**
+- [x] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
 Expected: 43 passed (model and environment tests plus the 29 issue-tracker tests).
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add predprey/agents.py tests/test_sheep.py .claude/project .cc-history
