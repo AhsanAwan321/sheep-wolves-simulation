@@ -26,6 +26,14 @@ so future sessions are sure to know about it.
 terminal command to see what is open.
 
 **How to apply:** when the student asks to log, add, close or list issues, use
-this workflow. When a real problem comes up mid-task that won't be fixed right
-away, offer to open an issue for it. Design: `docs/superpowers/specs/2026-10-05-issue-tracker-design.md`.
+this workflow. **Log issues automatically (student's instruction, 2026-10-18):**
+whenever writing or testing code turns up a real problem — a bug, failing or
+flaky test, environment breakage, design gap, deprecation warning — that isn't
+fixed in the same change, open an issue for it without asking first. Before
+creating one, run `scripts/issues --all` and check for an existing issue on the
+same problem: if one exists, update/reopen that file; if it is new, create a
+new `NNNN-slug.md` file (never fold a new problem into an old issue). Mention
+the issue number in the reply afterwards so the student knows it was logged.
+Don't log trivia fixed on the spot (typos, a test you just wrote failing first
+in TDD). Design: `docs/superpowers/specs/2026-10-05-issue-tracker-design.md`.
 Related: [[deferred-grass-withering]] is issue 0009 (parked).
