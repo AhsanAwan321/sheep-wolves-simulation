@@ -6,8 +6,8 @@
 | **Session ID** | `3f50db51-655d-4adf-8896-02892f040ff3` |
 | **Working Dir** | `/workspaces/cs391-01-awan-a` |
 | **Started** | 10/18/2026, 10:51:45 PM |
-| **Last Updated** | 10/18/2026, 10:54:47 PM |
-| **Messages** | 7 |
+| **Last Updated** | 10/18/2026, 10:54:55 PM |
+| **Messages** | 11 |
 
 ---
 
@@ -117,6 +117,55 @@ so future sessions are sure to know about it.
 ```
 
 </details>
+
+
+---
+
+## Assistant <sup>10/18/2026, 10:54:49 PM</sup>
+
+<details>
+<summary>Tool: <code>Bash</code></summary>
+
+```json
+{
+  "command": "cd /workspaces/cs391-01-awan-a; git add .claude/project .cc-history && git commit -qm \"Memory: log issues found while coding/testing automatically\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git log --oneline -1",
+  "description": "Commit memory update and session record"
+}
+```
+
+</details>
+
+
+---
+
+## User <sup>10/18/2026, 10:54:49 PM</sup>
+
+<details>
+<summary>Tool Result</summary>
+
+```
+a4c6292 Memory: log issues found while coding/testing automatically
+```
+
+</details>
+
+
+---
+
+## Assistant <sup>10/18/2026, 10:54:55 PM</sup>
+
+
+---
+
+## Assistant <sup>10/18/2026, 10:54:55 PM</sup>
+
+I've set that up. From now on, when I'm writing or testing code and hit a real problem I don't fix in the same change, I'll add it to the issue tracker without asking you first. That covers bugs, failing or flaky tests, environment breakage, design gaps and deprecation warnings.
+
+- **New problem, new file:** before logging, I'll run `scripts/issues --all`. If the problem is new, it gets its own `NNNN-slug.md` file numbered after the current highest, which is 0010, so the next one will be 0011. If an issue already covers the same problem, I'll update or reopen that file instead of making a duplicate. I won't fold a new problem into an old issue.
+- **I'll still tell you afterwards:** I won't ask permission, but my reply will name the issue number so you know it was logged.
+- **What I won't log:** small things I fix on the spot, like typos, or a test failing first on purpose during test-driven development (TDD).
+
+I saved this rule in my memory file for the issue tracker ([.claude/project/memory/issue-tracker.md](.claude/project/memory/issue-tracker.md)), so it applies in future sessions too. It's committed as `a4c6292` along with the session record. I haven't pushed it to `main` yet; tell me if you want me to.
 
 
 ---
