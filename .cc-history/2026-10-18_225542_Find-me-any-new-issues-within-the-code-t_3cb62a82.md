@@ -6,8 +6,8 @@
 | **Session ID** | `3cb62a82-bfb8-48e3-b78c-abd1cf4372f5` |
 | **Working Dir** | `/workspaces/cs391-01-awan-a` |
 | **Started** | 10/18/2026, 10:55:42 PM |
-| **Last Updated** | 10/18/2026, 10:58:06 PM |
-| **Messages** | 23 |
+| **Last Updated** | 10/18/2026, 11:05:55 PM |
+| **Messages** | 28 |
 
 ---
 
@@ -387,6 +387,73 @@ Two mutations survived: eating before moving, and `get_eaten()` not resetting `c
 ```
 
 </details>
+
+
+---
+
+## Assistant <sup>10/18/2026, 10:58:09 PM</sup>
+
+<details>
+<summary>Tool: <code>Bash</code></summary>
+
+```json
+{
+  "command": "git add issues/0011-*.md issues/0012-*.md .claude/project .cc-history && git commit -q -m \"Issues 11, 12: record two test gaps found by mutation\n\nSwapping move/eat in Sheep.step() and dropping the countdown reset in\nGrassPatch.get_eaten() both leave the suite green.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && git log --oneline -1",
+  "description": "Commit the new issues with session record"
+}
+```
+
+</details>
+
+
+---
+
+## User <sup>10/18/2026, 10:58:09 PM</sup>
+
+<details>
+<summary>Tool Result</summary>
+
+```
+493db6b Issues 11, 12: record two test gaps found by mutation
+```
+
+</details>
+
+
+---
+
+## Assistant <sup>10/18/2026, 10:58:17 PM</sup>
+
+
+---
+
+## Assistant <sup>10/18/2026, 10:58:19 PM</sup>
+
+I found two new problems, both in the tests. The model code in [predprey/agents.py](predprey/agents.py) matches the spec, and all 43 tests pass with no warnings. But two kinds of breakage would get past the tests, so I logged them as issues 11 and 12 and committed them in `493db6b` (not pushed).
+
+To find them, I made small deliberate breaks in a scratch copy of the code and re-ran the tests.
+
+**Issue 11: no test checks that a sheep eats on the cell it moved to.** If `Sheep.step()` eats first and then moves, all of [tests/test_sheep.py](tests/test_sheep.py) still passes. Each test has grass on every cell or on none, so which cell the sheep eats on never changes the result. The fix is a test that grows grass only on the sheep's starting cell.
+
+**Issue 12: the check that `get_eaten()` resets `countdown` can never fail.** [test_grass.py:9](tests/test_grass.py#L9) checks `countdown == regrowth_time` after eating. But `make_world` in [conftest.py](tests/conftest.py#L26) already starts every patch at that value, so the check passes even if `get_eaten()` never sets it. Nothing is broken today, because Task 5's planned setup also starts grown patches at that value. The fix is a test that starts a grown patch with a different countdown.
+
+As a control, I also made grass regrow one step late, and two tests failed, as they should.
+
+Three smaller things I noticed but didn't log:
+- **Crash on a cell with no grass:** [agents.py:43](predprey/agents.py#L43) calls `next(...)` with no fallback, so `eat()` would crash if a cell ever had no `GrassPatch`. The spec says every cell has one, so this only matters if that changes, for example when wolves arrive.
+- **Spec layout is out of date:** the spec lists `tests/test_agents.py`, but the tests are actually in `test_grass.py` and `test_sheep.py`. Updating the spec would count toward the Process artifacts part of the rubric.
+- **Task 5's planned code crashes when `regrowth_time=0`:** it calls `randint(1, regrowth_time)`, which raises an error when `regrowth_time` is 0. This goes with issue 6, which covers `regrowth_time=0`. The code isn't written yet, so I left it out of the tracker. I can log it if you want.
+
+Do you want me to write the two missing tests now? We'd do it test-first: check each one fails against the broken version and passes against the real code.
+
+
+---
+
+## User <sup>10/18/2026, 11:05:55 PM</sup>
+
+<ide_opened_file>The user opened the file /workspaces/cs391-01-awan-a/issues/0012-get-eaten-countdown-reset-untested.md in the IDE. This may or may not be related to the current task.</ide_opened_file>
+
+push the changes
 
 
 ---
