@@ -32,9 +32,11 @@ class Sheep(CellAgent):
         self.energy = energy
 
     def step(self):
+        # TEMPORARY, issue #11: eat before moving, to show the new test fails.
+        # The next commit restores move-then-eat.
+        self.eat()
         self.cell = self.cell.neighborhood.select_random_cell()
         self.energy -= 1
-        self.eat()
         if self.energy <= 0:
             self.remove()
             return

@@ -60,3 +60,18 @@ def test_sheep_only_moves_to_neighbouring_cells(make_world):
         before = sheep.cell
         sheep.step()
         assert sheep.cell in before.neighborhood.cells
+
+
+def test_sheep_eats_on_the_cell_it_moves_to(make_world, grass_on):
+    # Only the starting cell is grown. On a 3x3 torus every other cell is a
+    # neighbour and bare, so a sheep that moves and then eats gains nothing.
+    model = make_world(grown=False, grass_energy=4)
+    start = model.grid.all_cells.cells[0]
+    grass_on(start).fully_grown = True
+    sheep = Sheep(model, start, energy=5)
+
+    sheep.step()
+
+    assert sheep.cell is not start
+    assert sheep.energy == 4
+    assert grass_on(start).fully_grown is True
