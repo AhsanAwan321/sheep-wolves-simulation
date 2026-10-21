@@ -6,3 +6,4 @@ SPDX-License-Identifier: MIT
 - [Deferred: grass withering](deferred-grass-withering.md) — parked idea: uneaten grass dies after a lifespan; don't build unless the student returns to it
 - [Issue tracker](issue-tracker.md) — issues/ + `scripts/issues`; log problems found while coding/testing automatically, no asking; new problem = new file
 - [Per-task plan files](per-task-plan-files.md) — each task in progress gets its own docs/superpowers/plans/…-task-N.md; master plan updated in step
+- [Daily session spec and plan](daily-session-spec-and-plan.md) — each work day: docs/superpowers/specs/YYYY-MM-DD-work-session-design.md + plans/…-work-session.md; update if they exist

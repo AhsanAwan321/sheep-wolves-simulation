@@ -1,7 +1,7 @@
 # Work session 2026-10-21: close the sheep test gaps, then reproduction
 
 **Date:** 2026-10-21
-**Status:** draft, awaiting the student's review
+**Status:** approved 2026-10-21
 **Plan:** `docs/superpowers/plans/2026-10-21-work-session.md` (progress is tracked there)
 
 ## Goal
