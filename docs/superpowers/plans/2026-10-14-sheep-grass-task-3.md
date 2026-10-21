@@ -167,3 +167,9 @@ Expected: 43 passed (model and environment tests plus the 29 issue-tracker tests
 git add predprey/agents.py tests/test_sheep.py .claude/project .cc-history
 git commit -m "Add Sheep: move to a neighbour, eat grass, starve at zero energy"
 ```
+
+**Added after the task (2026-10-21, issue #11):** `test_sheep_eats_on_the_cell_it_moves_to`
+in `tests/test_sheep.py` checks that a sheep eats on the cell it moved to, not
+the one it left. Shown failing against eat-then-move in `ae89727`, passing in
+`3933b68`. `tests/test_sheep.py` now has 8 tests; whole-suite counts for later tasks
+are one higher (Task 4: 47, Task 5: 55, Task 6: 58).

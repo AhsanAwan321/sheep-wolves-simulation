@@ -508,6 +508,12 @@ git add predprey/agents.py tests/test_sheep.py .claude/project .cc-history
 git commit -m "Add Sheep: move to a neighbour, eat grass, starve at zero energy"
 ```
 
+**Added after the task (2026-10-21, issue #11):** `test_sheep_eats_on_the_cell_it_moves_to`
+in `tests/test_sheep.py` checks that a sheep eats on the cell it moved to, not
+the one it left. Shown failing against eat-then-move in `ae89727`, passing in
+`3933b68`. `tests/test_sheep.py` now has 8 tests; whole-suite counts for later tasks
+are one higher (Task 4: 47, Task 5: 55, Task 6: 58).
+
 ---
 
 ### Task 4: Sheep reproduce
@@ -577,7 +583,7 @@ Expected: 10 passed.
 - [ ] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 46 passed (model and environment tests plus the 29 issue-tracker tests).
+Expected: 47 passed (model and environment tests plus the 29 issue-tracker tests).
 
 - [ ] **Step 6: Commit**
 
@@ -751,7 +757,7 @@ If `test_model_stops_running_when_all_sheep_die_and_can_still_step` fails becaus
 - [ ] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 54 passed (model and environment tests plus the 29 issue-tracker tests).
+Expected: 55 passed (model and environment tests plus the 29 issue-tracker tests).
 
 - [ ] **Step 6: Commit**
 
@@ -851,7 +857,7 @@ using the real numbers from Step 5, and change the spec's status line to `**Stat
 - [ ] **Step 7: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 57 passed (model and environment tests plus the 29 issue-tracker tests).
+Expected: 58 passed (model and environment tests plus the 29 issue-tracker tests).
 
 - [ ] **Step 8: Commit and push**
 

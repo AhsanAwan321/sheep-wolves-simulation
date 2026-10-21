@@ -6,8 +6,8 @@
 | **Session ID** | `bd06fbf6-f804-46b2-8d0d-22269838e673` |
 | **Working Dir** | `/workspaces/cs391-01-awan-a` |
 | **Started** | 10/5/2026, 10:02:18 AM |
-| **Last Updated** | 10/21/2026, 9:47:30 AM |
-| **Messages** | 286 |
+| **Last Updated** | 10/21/2026, 9:47:39 AM |
+| **Messages** | 289 |
 
 ---
 
@@ -4134,6 +4134,34 @@ Ok do that and let me test it again to ensure it's properly working
 0
 8 passed in 0.03s
 44 passed in 2.43s
+```
+
+</details>
+
+
+---
+
+## Assistant <sup>10/21/2026, 9:47:30 AM</sup>
+
+
+---
+
+## Assistant <sup>10/21/2026, 9:47:30 AM</sup>
+
+`predprey/agents.py` is back to exactly what it was in Task 3's commit. The sheep tests give 8 passed and the full suite 44. I'll commit, then close #11 and add the note to the plan files.
+
+
+---
+
+## Assistant <sup>10/21/2026, 9:47:39 AM</sup>
+
+<details>
+<summary>Tool: <code>Bash</code></summary>
+
+```json
+{
+  "command": "git add predprey/agents.py .claude/project .cc-history && git commit -q -m \"Issue 11 (green): restore move-then-eat in Sheep.step()\n\nRemoves the temporary eat-before-move from ae89727. predprey/agents.py\nis again identical to Task 3's ff15d83, and the new test passes:\nscripts/test 44 passed.\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\" && H=$(git rev-parse --short HEAD) && echo $H && python3 - \"$H\" <<'EOF'\nimport sys\nH=sys.argv[1]\np='issues/0011-sheep-eats-on-new-cell-untested.md'; s=open(p).read()\nfor a,b in [(\"status: open\",\"status: done\"),(\"closed:\\n\",\"closed: 2026-10-21\\n\"),(\"commit:\\n\",f\"commit: {H}\\n\"),\n (\"**Done when:**\",f\"\"\"Fixed 2026-10-21: `test_sheep_eats_on_the_cell_it_moves_to` in\n`tests/test_sheep.py`. `ae89727` committed it with `Sheep.step()` switched to\neat-then-move, and the test failed (`assert 8 == 4`); `{H}` put move-then-eat\nback and it passes.\n\n**Done when:**\"\"\")]:\n    assert s.count(a)==1,a; s=s.replace(a,b,1)\nopen(p,'w').write(s)\nnote=f\"\"\"\n**Added after the task (2026-10-21, issue #11):** `test_sheep_eats_on_the_cell_it_moves_to`\nin `tests/test_sheep.py` checks that a sheep eats on the cell it moved to, not\nthe one it left. Shown failing against eat-then-move in `ae89727`, passing in\n`{H}`. `tests/test_sheep.py` now has 8 tests; whole-suite counts for later tasks\nare one higher (Task 4: 47, Task 5: 55, Task 6: 58).\n\"\"\"\nfor p in ['docs/superpowers/plans/2026-09-23-sheep-grass-model.md','docs/superpowers/plans/2026-10-14-sheep-grass-task-3.md']:\n    s=open(p).read()\n    a='- [x] **Step 6: Commit**'\n    i=s.index(a, s.index('### Task 3:')); j=s.index('```\\n', s.index('```bash', i)+7)+4\n    s=s[:j]+note+s[j:]\n    if 'sheep-grass-model' in p:\n        for x,y in [(46,47),(54,55),(57,58)]:\n            old=f'Expected: {x} passed (model and environment tests plus the 29 issue-tracker tests).'\n            assert s.count(old)==1,old; s=s.replace(old,f'Expe
+...(truncated)
 ```
 
 </details>
