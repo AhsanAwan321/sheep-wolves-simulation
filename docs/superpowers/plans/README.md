@@ -9,12 +9,13 @@ The superpowers writing-plans workflow writes them by default. A plan is a
 living document: tick the steps as they land, and revise it when the spec
 changes.
 
-## Daily work-session plans
+## Work-session plans
 
-Each day a session starts work, it gets a plan, `YYYY-MM-DD-work-session.md`,
-next to that day's spec in `../specs/`. It opens with a progress table (one
-row per item, ✅ or ⬜, with dates and commits) and lists each item's steps.
-One per day, even if that means one every day; later sessions that day update
-it. Feature plans and per-task working files (`…-task-N.md`) are still kept as
-usual; the daily plan links to them rather than copying them.
-First example: `2026-10-21-work-session.md`.
+Every new session that starts by outlining what to do gets a plan,
+`YYYY-MM-DD-work-session.md` (or `…-work-session-2.md` for a second session
+the same date), next to that session's spec in `../specs/`. It opens with a
+progress table (one row per item, ✅ or ⬜, with dates and commits) and lists
+each item's steps. Items left unfinished at the end are marked "carried to"
+the next session's plan, which picks them up. Feature plans and per-task
+working files (`…-task-N.md`) are still kept as usual; the session plan links
+to them rather than copying them. First example: `2026-10-21-work-session.md`.

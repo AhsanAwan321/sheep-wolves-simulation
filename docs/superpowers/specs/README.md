@@ -11,12 +11,14 @@ specs that exist and are revised as understanding changes.
 
 The first one is already here: the design of this repository's environment.
 
-## Daily work-session specs
+## Work-session specs
 
-Each day a session starts work, it gets its own spec,
-`YYYY-MM-DD-work-session-design.md`: the day's goal, the items planned (issues,
-plan tasks), each item's "done when", and what is out of scope. One per day,
-even if that means one every day; a second session on the same day updates
-that day's spec instead of making a new one. It sits beside, not instead of,
-the feature specs. Its plan is `../plans/YYYY-MM-DD-work-session.md`.
-First example: `2026-10-21-work-session-design.md`.
+Every new session that starts by outlining what to do gets its own spec,
+`YYYY-MM-DD-work-session-design.md` (dated the day the session starts): the
+session's goal, the items planned (issues, plan tasks), each item's "done
+when", and what is out of scope. Sessions don't follow a fixed schedule: some
+days have several, and sometimes days pass between them. A second session on
+the same date adds a number: `YYYY-MM-DD-work-session-2-design.md`.
+Unfinished items from the previous session's spec are carried into the new
+one. These sit beside, not instead of, the feature specs. Each has a matching
+plan in `../plans/`. First example: `2026-10-21-work-session-design.md`.
