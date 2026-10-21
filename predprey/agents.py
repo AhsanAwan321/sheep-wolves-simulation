@@ -20,8 +20,7 @@ class GrassPatch(FixedAgent):
 
     def get_eaten(self):
         self.fully_grown = False
-        # TEMPORARY, issue #12: no countdown reset, to show the new test fails.
-        # The next commit puts back: self.countdown = self.model.regrowth_time
+        self.countdown = self.model.regrowth_time
 
 
 class Sheep(CellAgent):

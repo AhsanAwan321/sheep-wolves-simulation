@@ -63,7 +63,7 @@ Run: `python -m pytest tests/test_grass.py -q`
 Expected: 1 failed (the new test: still not grown after 5 steps), 4 passed.
 Commit: `Issue 12 (red): …`. Do not push.
 
-- [ ] **Step 3: Restore the reset (green commit)**
+- [x] **Step 3: Restore the reset (green commit)**
 
 Put the line back; `predprey/agents.py` must match `3933b68`.
 Run: `scripts/test`
