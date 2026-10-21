@@ -518,6 +518,8 @@ are one higher (Task 4: 47, Task 5: 55, Task 6: 58).
 
 ### Task 4: Sheep reproduce
 
+**Note (2026-10-21):** issues #11 and #12 added one test each to `tests/test_sheep.py` and `tests/test_grass.py` after Tasks 2–3; the whole-suite counts below include them.
+
 **Files:**
 - Modify: `predprey/agents.py` (end of `Sheep.step`)
 - Test: `tests/test_sheep.py` (append)
@@ -583,7 +585,7 @@ Expected: 10 passed.
 - [ ] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 47 passed (model and environment tests plus the 29 issue-tracker tests).
+Expected: 48 passed (model and environment tests plus the 29 issue-tracker tests).
 
 - [ ] **Step 6: Commit**
 
@@ -757,7 +759,7 @@ If `test_model_stops_running_when_all_sheep_die_and_can_still_step` fails becaus
 - [ ] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 55 passed (model and environment tests plus the 29 issue-tracker tests).
+Expected: 56 passed (model and environment tests plus the 29 issue-tracker tests).
 
 - [ ] **Step 6: Commit**
 
@@ -857,7 +859,7 @@ using the real numbers from Step 5, and change the spec's status line to `**Stat
 - [ ] **Step 7: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 58 passed (model and environment tests plus the 29 issue-tracker tests).
+Expected: 59 passed (model and environment tests plus the 29 issue-tracker tests).
 
 - [ ] **Step 8: Commit and push**
 

@@ -13,7 +13,7 @@
 | | Item | Done | Commits |
 |---|---|---|---|
 | ✅ | 1. Issue #11: sheep eats on the cell it moves to | 2026-10-21 | ae89727 (red), 3933b68 (green), 4e32c81 (close) |
-| ⬜ | 2. Issue #12: `get_eaten()` resets the countdown | | |
+| ✅ | 2. Issue #12: `get_eaten()` resets the countdown | 2026-10-21 | a6f8c0e (red), cf13e7b (green), close commit after |
 | ⬜ | 3. Sheep-grass Task 4: sheep reproduce | | |
 
 **Keeping this up to date:** tick each step as it is finished. When an item's
@@ -70,7 +70,7 @@ Run: `scripts/test`
 Expected: 45 passed.
 Commit: `Issue 12 (green): …`.
 
-- [ ] **Step 4: Close #12**
+- [x] **Step 4: Close #12**
 
 Set `status: done`, `closed: 2026-10-21`, `commit:` the green hash, with a note naming both commits. Master-plan whole-suite counts for Tasks 4–6 go up by one (48, 56, 59). Commit: `Issue 12: close`.
 
