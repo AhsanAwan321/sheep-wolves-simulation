@@ -36,7 +36,7 @@ file; update all three together.
 
 **Files:** `tests/test_grass.py` (append); `predprey/agents.py` (temporary change only).
 
-- [ ] **Step 1: Write the test**
+- [x] **Step 1: Write the test**
 
 Append to `tests/test_grass.py`:
 ```python
@@ -56,7 +56,7 @@ def test_eating_resets_a_countdown_that_differs_from_regrowth_time(make_world, g
 Run: `python -m pytest tests/test_grass.py -q`
 Expected: 5 passed (the code is already correct).
 
-- [ ] **Step 2: Show it can fail (red commit)**
+- [x] **Step 2: Show it can fail (red commit)**
 
 In `GrassPatch.get_eaten()`, temporarily remove `self.countdown = self.model.regrowth_time`, with a `# TEMPORARY, issue #12` comment.
 Run: `python -m pytest tests/test_grass.py -q`
