@@ -1,5 +1,7 @@
 # Sheep-Grass Task 4: Sheep reproduce
 
+**Status:** ✅ done 2026-10-28, commit `2230bcd`; `scripts/test` 48 passed.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans (or superpowers:subagent-driven-development) for this task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** At the end of `Sheep.step()`, a sheep that is still alive reproduces with probability `reproduce_chance`: its energy is halved and a lamb with the other half is placed on the same cell.
@@ -36,7 +38,7 @@
 
 ---
 
-### Task 4: Sheep reproduce
+### Task 4: Sheep reproduce ✅
 
 **Note (2026-10-21):** issues #11 and #12 added one test each to `tests/test_sheep.py` and `tests/test_grass.py` after Tasks 2–3; the whole-suite counts below include them.
 
@@ -48,7 +50,7 @@
 - Consumes: `Sheep`, `make_world`.
 - Produces: `Sheep.step()` now ends with: with probability `model.reproduce_chance`, halve `energy` and create `Sheep(model, self.cell, energy)` (the lamb).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Append to `tests/test_sheep.py`:
 ```python
@@ -83,12 +85,12 @@ def test_dying_sheep_does_not_reproduce(make_world):
     assert sheep_in(model) == []
 ```
 
-- [ ] **Step 2: Run the tests to confirm they fail**
+- [x] **Step 2: Run the tests to confirm they fail**
 
 Run: `python -m pytest tests/test_sheep.py -v`
 Expected: `test_sheep_always_reproduces_when_chance_is_one` FAILS (`assert 1 == 2`); the other two new tests pass already, since there is no reproduction yet (1 failed, 10 passed).
 
-- [ ] **Step 3: Implement reproduction**
+- [x] **Step 3: Implement reproduction**
 
 In `predprey/agents.py`, at the end of `Sheep.step`, after the `return` inside the death check:
 ```python
@@ -97,17 +99,17 @@ In `predprey/agents.py`, at the end of `Sheep.step`, after the `return` inside t
             Sheep(self.model, self.cell, self.energy)
 ```
 
-- [ ] **Step 4: Run the tests to confirm they pass**
+- [x] **Step 4: Run the tests to confirm they pass**
 
 Run: `python -m pytest tests/test_sheep.py -v`
 Expected: 11 passed (8 from Task 3 and issue #11, plus these 3).
 
-- [ ] **Step 5: Run the whole suite**
+- [x] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
 Expected: 48 passed (model and environment tests plus the 29 issue-tracker tests).
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add predprey/agents.py tests/test_sheep.py .claude/project .cc-history
