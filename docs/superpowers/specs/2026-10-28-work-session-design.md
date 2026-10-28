@@ -23,10 +23,18 @@ sheep reproduction.
 - **Done when:** Task 4's three tests pass (11 sheep tests in all) and
   `scripts/test` gives 48 passed.
 
+### 2. Issue #13: `reproduce_chance` between 0 and 1 (added after the Task 4 review)
+
+- **What:** a test at a chance strictly between 0 and 1, since the existing
+  tests only use 0 and 1.
+- **How it's shown to work:** red/green, with the chance temporarily used as
+  on/off.
+- **Done when:** that on/off bug makes a test fail.
+
 ## Out of scope today
 
 - Sheep-grass Tasks 5–6 (the model and the headless run).
-- The open issues (#3, #4, #6, #7, #8). #7 belongs to Task 5.
+- The other open issues (#3, #4, #6, #7, #8, #14). #7 and #14 belong to Task 5.
 
 ## Rules
 

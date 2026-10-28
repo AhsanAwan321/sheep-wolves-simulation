@@ -38,7 +38,9 @@ class Sheep(CellAgent):
         if self.energy <= 0:
             self.remove()
             return
-        if self.random.random() < self.model.reproduce_chance:
+        # TEMPORARY, issue #13: chance used as on/off, to show the new test fails.
+        # The next commit puts back: self.random.random() < self.model.reproduce_chance
+        if self.model.reproduce_chance:
             self.energy /= 2
             Sheep(self.model, self.cell, self.energy)
 

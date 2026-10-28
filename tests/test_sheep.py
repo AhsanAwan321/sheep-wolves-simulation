@@ -106,3 +106,20 @@ def test_dying_sheep_does_not_reproduce(make_world):
     Sheep(model, model.grid.all_cells.cells[0], energy=1)
     sheep_in(model)[0].step()
     assert sheep_in(model) == []
+
+
+def test_reproduce_chance_between_0_and_1_is_used_as_given(make_world):
+    # At chance 0 or 1, `random() < chance` and wrong versions such as
+    # `random() < 1 - chance` behave the same. At 0.2 they don't (0.5 would
+    # not do: 1 - 0.5 is 0.5). 500 one-step trials should give about 100
+    # lambs; the wide range keeps the test about the formula, not the seed.
+    model = make_world(grown=False, reproduce_chance=0.2)
+    cell = model.grid.all_cells.cells[0]
+    lambs = 0
+    for _ in range(500):
+        Sheep(model, cell, energy=10).step()
+        flock = sheep_in(model)
+        lambs += len(flock) - 1
+        for sheep in flock:
+            sheep.remove()
+    assert 60 <= lambs <= 140, lambs

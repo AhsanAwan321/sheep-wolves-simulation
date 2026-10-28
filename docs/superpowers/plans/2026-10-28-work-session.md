@@ -13,6 +13,7 @@
 | | Item | Done | Commits |
 |---|---|---|---|
 | ✅ | 1. Sheep-grass Task 4: sheep reproduce (carried from 2026-10-21) | 2026-10-28 | 2230bcd |
+| ⬜ | 2. Issue #13: `reproduce_chance` tested between 0 and 1 (added after the Task 4 review) | | |
 
 **Keeping this up to date:** tick each step as it is finished. When the item's
 tests pass and its commits are in, change its row to ✅ with the date and
@@ -27,3 +28,12 @@ working file; update all three together.
 - [x] **Step 2:** Work Task 4's steps in that file: three tests (1 failing, 2 already passing), then reproduction at the end of `Sheep.step()`. Expected: 11 sheep tests, `scripts/test` 48 passed.
 - [x] **Step 3:** Mark Task 4 ✅ in the working file and the master plan, and update the row above.
 - [ ] **Step 4:** Ask the student before pushing.
+
+### Item 2: Issue #13 (added 2026-10-28, after the Task 4 review)
+
+- [x] **Step 1:** Add `test_reproduce_chance_between_0_and_1_is_used_as_given` to `tests/test_sheep.py`: chance 0.2, 500 one-step trials, lambs within 60–140. Passes against the correct code (counts 93–110 over seeds 1–5).
+- [x] **Step 2 (red):** Temporarily use the chance as on/off in `Sheep.step()`; only the new test fails (`AssertionError: 500`). The first mutation tried, `1 - chance`, also broke six existing tests, so it was already covered; issue #13's text corrected.
+- [ ] **Step 3 (green):** Restore `self.random.random() < self.model.reproduce_chance`; `predprey/agents.py` identical to `2230bcd`; `scripts/test` 49 passed.
+- [ ] **Step 4:** Close #13; master-plan counts for Tasks 5–6 become 57, 60.
+
+Issue #14 (lambs wait a step) stays open for Task 5: it needs `SheepGrass.step()`, which doesn't exist yet.
