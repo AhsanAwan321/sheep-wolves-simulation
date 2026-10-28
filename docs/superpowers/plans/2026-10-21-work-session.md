@@ -14,7 +14,7 @@
 |---|---|---|---|
 | ✅ | 1. Issue #11: sheep eats on the cell it moves to | 2026-10-21 | ae89727 (red), 3933b68 (green), 4e32c81 (close) |
 | ✅ | 2. Issue #12: `get_eaten()` resets the countdown | 2026-10-21 | a6f8c0e (red), cf13e7b (green), close commit after |
-| ⬜ | 3. Sheep-grass Task 4: sheep reproduce | | |
+| ➡️ | 3. Sheep-grass Task 4: sheep reproduce | carried to [2026-10-28](2026-10-28-work-session.md) | |
 
 **Keeping this up to date:** tick each step as it is finished. When an item's
 tests pass and its commits are in, change its row to ✅ with the date and
@@ -74,7 +74,9 @@ Commit: `Issue 12 (green): …`.
 
 Set `status: done`, `closed: 2026-10-21`, `commit:` the green hash, with a note naming both commits. Master-plan whole-suite counts for Tasks 4–6 go up by one (48, 56, 59). Commit: `Issue 12: close`.
 
-### Item 3: Sheep-grass Task 4
+### Item 3: Sheep-grass Task 4 (carried to `2026-10-28-work-session.md`)
+
+Not started this session. The 2026-10-28 session picks it up, with its working file named `2026-10-28-sheep-grass-task-4.md` instead of the `2026-10-21-…` name below.
 
 - [ ] **Step 1:** Create `docs/superpowers/plans/2026-10-21-sheep-grass-task-4.md` from the master plan's Task 4 (per-task file convention), with the current test counts.
 - [ ] **Step 2:** Work Task 4's steps in that file: three failing tests, then reproduction at the end of `Sheep.step()`.

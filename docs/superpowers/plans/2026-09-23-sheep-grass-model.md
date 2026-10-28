@@ -17,7 +17,7 @@
 | ✅ | 1. Python, Mesa and pytest in the container and CI | 2026-09-30 | 27acdfa, 00a6e46 |
 | ✅ | 2. GrassPatch | 2026-09-30 | 8c2ad64 |
 | ✅ | 3. Sheep move, eat and starve ([working file](2026-10-14-sheep-grass-task-3.md)) | 2026-10-14 | ff15d83 |
-| ⬜ | 4. Sheep reproduce | | |
+| ⬜ | 4. Sheep reproduce ([working file](2026-10-28-sheep-grass-task-4.md)) | | |
 | ⬜ | 5. The SheepGrass model | | |
 | ⬜ | 6. Headless run and the grass-limits-sheep check | | |
 
@@ -518,6 +518,8 @@ are one higher (Task 4: 47, Task 5: 55, Task 6: 58).
 
 ### Task 4: Sheep reproduce
 
+**Working file:** `docs/superpowers/plans/2026-10-28-sheep-grass-task-4.md`. Tick steps in both files.
+
 **Note (2026-10-21):** issues #11 and #12 added one test each to `tests/test_sheep.py` and `tests/test_grass.py` after Tasks 2–3; the whole-suite counts below include them.
 
 **Files:**
@@ -566,7 +568,7 @@ def test_dying_sheep_does_not_reproduce(make_world):
 - [ ] **Step 2: Run the tests to confirm they fail**
 
 Run: `python -m pytest tests/test_sheep.py -v`
-Expected: `test_sheep_always_reproduces_when_chance_is_one` FAILS (`assert 1 == 2`); the other two pass already, since there is no reproduction yet.
+Expected: `test_sheep_always_reproduces_when_chance_is_one` FAILS (`assert 1 == 2`); the other two new tests pass already, since there is no reproduction yet (1 failed, 10 passed).
 
 - [ ] **Step 3: Implement reproduction**
 
@@ -580,7 +582,7 @@ In `predprey/agents.py`, at the end of `Sheep.step`, after the `return` inside t
 - [ ] **Step 4: Run the tests to confirm they pass**
 
 Run: `python -m pytest tests/test_sheep.py -v`
-Expected: 10 passed.
+Expected: 11 passed (8 from Task 3 and issue #11, plus these 3).
 
 - [ ] **Step 5: Run the whole suite**
 
