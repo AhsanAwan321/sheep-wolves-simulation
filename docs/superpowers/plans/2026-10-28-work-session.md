@@ -33,7 +33,7 @@ working file; update all three together.
 
 - [x] **Step 1:** Add `test_reproduce_chance_between_0_and_1_is_used_as_given` to `tests/test_sheep.py`: chance 0.2, 500 one-step trials, lambs within 60–140. Passes against the correct code (counts 93–110 over seeds 1–5).
 - [x] **Step 2 (red):** Temporarily use the chance as on/off in `Sheep.step()`; only the new test fails (`AssertionError: 500`). The first mutation tried, `1 - chance`, also broke six existing tests, so it was already covered; issue #13's text corrected.
-- [ ] **Step 3 (green):** Restore `self.random.random() < self.model.reproduce_chance`; `predprey/agents.py` identical to `2230bcd`; `scripts/test` 49 passed.
+- [x] **Step 3 (green):** Restore `self.random.random() < self.model.reproduce_chance`; `predprey/agents.py` identical to `2230bcd`; `scripts/test` 49 passed.
 - [ ] **Step 4:** Close #13; master-plan counts for Tasks 5–6 become 57, 60.
 
 Issue #14 (lambs wait a step) stays open for Task 5: it needs `SheepGrass.step()`, which doesn't exist yet.
