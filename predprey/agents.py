@@ -38,6 +38,9 @@ class Sheep(CellAgent):
         if self.energy <= 0:
             self.remove()
             return
+        if self.random.random() < self.model.reproduce_chance:
+            self.energy /= 2
+            Sheep(self.model, self.cell, self.energy)
 
     def eat(self):
         grass = next(a for a in self.cell.agents if isinstance(a, GrassPatch))

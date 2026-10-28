@@ -75,3 +75,34 @@ def test_sheep_eats_on_the_cell_it_moves_to(make_world, grass_on):
     assert sheep.cell is not start
     assert sheep.energy == 4
     assert grass_on(start).fully_grown is True
+
+
+def sheep_in(model):
+    return [a for a in model.agents if isinstance(a, Sheep)]
+
+
+def test_sheep_always_reproduces_when_chance_is_one(make_world):
+    model = make_world(grown=False, reproduce_chance=1.0)
+    parent = Sheep(model, model.grid.all_cells.cells[0], energy=10)
+    parent.step()  # 10 - 1 = 9 energy, then split
+    flock = sheep_in(model)
+    assert len(flock) == 2
+    lamb = next(s for s in flock if s is not parent)
+    assert lamb.cell is parent.cell
+    assert parent.energy + lamb.energy == 9
+    assert parent.energy == lamb.energy
+
+
+def test_sheep_never_reproduces_when_chance_is_zero(make_world):
+    model = make_world(grown=False, reproduce_chance=0.0)
+    Sheep(model, model.grid.all_cells.cells[0], energy=10)
+    for sheep in sheep_in(model):
+        sheep.step()
+    assert len(sheep_in(model)) == 1
+
+
+def test_dying_sheep_does_not_reproduce(make_world):
+    model = make_world(grown=False, reproduce_chance=1.0)
+    Sheep(model, model.grid.all_cells.cells[0], energy=1)
+    sheep_in(model)[0].step()
+    assert sheep_in(model) == []
