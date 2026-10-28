@@ -1,4 +1,4 @@
-mesa>=3.5,<4
+mesa==3.5.1
 # Mesa 3.5.1 imports networkx on `import mesa` but only lists it as an
 # optional extra, so plain `pip install mesa` fails to import without it.
 networkx

@@ -14,6 +14,7 @@
 |---|---|---|---|
 | ✅ | 1. Sheep-grass Task 4: sheep reproduce (carried from 2026-10-21) | 2026-10-28 | 2230bcd |
 | ✅ | 2. Issue #13: `reproduce_chance` tested between 0 and 1 (added after the Task 4 review) | 2026-10-28 | 1da5825 (red), a1674cc (green), close commit after |
+| ⬜ | 3. Issue #3: pin Mesa to an exact version (added 2026-10-28) | | |
 
 **Keeping this up to date:** tick each step as it is finished. When the item's
 tests pass and its commits are in, change its row to ✅ with the date and
@@ -37,6 +38,19 @@ working file; update all three together.
 - [x] **Step 4:** Close #13; master-plan counts for Tasks 5–6 become 57, 60.
 
 Issue #14 (lambs wait a step) stays open for Task 5: it needs `SheepGrass.step()`, which doesn't exist yet.
+
+### Item 3: Issue #3 (added 2026-10-28)
+
+Decision (student, 2026-10-28): pin only Mesa (`mesa==3.5.1`), the dependency
+most likely to change under us; `networkx` and `pytest` stay unpinned. Pinning
+all 13 installed packages plus a test was judged more than the project needs.
+A config change, so no new test: it is checked by installing and running the
+suite, locally and in CI.
+
+- [x] **Step 1:** `requirements.txt`: `mesa>=3.5,<4` → `mesa==3.5.1`. Installed Mesa is already 3.5.1, so no rebuild is needed.
+- [x] **Step 2:** Local checks: `pip show mesa` 3.5.1; `pip install -r requirements.txt` changes nothing; `scripts/test` 49 passed.
+- [ ] **Step 3:** Push; CI (fresh install from the file) green.
+- [ ] **Step 4:** Close #3.
 
 ## End of session (2026-10-28)
 
