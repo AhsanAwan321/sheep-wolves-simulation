@@ -7,3 +7,4 @@ SPDX-License-Identifier: MIT
 - [Issue tracker](issue-tracker.md) — issues/ + `scripts/issues`; log problems found while coding/testing automatically, no asking; new problem = new file
 - [Per-task plan files](per-task-plan-files.md) — each task in progress gets its own docs/superpowers/plans/…-task-N.md; master plan updated in step
 - [Session spec and plan](daily-session-spec-and-plan.md) — every new session that outlines its work: specs/YYYY-MM-DD-work-session-design.md + plans/…-work-session.md; carry over unfinished items
+- [Unpinned dependency breakage](unpinned-dependency-breakage.md) — only Mesa pinned; CI/rebuild breaks with no code change → compare versions, pin last good one
