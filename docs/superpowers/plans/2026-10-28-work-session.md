@@ -14,7 +14,7 @@
 |---|---|---|---|
 | ✅ | 1. Sheep-grass Task 4: sheep reproduce (carried from 2026-10-21) | 2026-10-28 | 2230bcd |
 | ✅ | 2. Issue #13: `reproduce_chance` tested between 0 and 1 (added after the Task 4 review) | 2026-10-28 | 1da5825 (red), a1674cc (green), close commit after |
-| ⬜ | 3. Issue #3: pin Mesa to an exact version (added 2026-10-28) | | |
+| ✅ | 3. Issue #3: pin Mesa to an exact version (added 2026-10-28) | 2026-10-28 | 4d4098a, close commit after |
 
 **Keeping this up to date:** tick each step as it is finished. When the item's
 tests pass and its commits are in, change its row to ✅ with the date and
@@ -49,10 +49,10 @@ suite, locally and in CI.
 
 - [x] **Step 1:** `requirements.txt`: `mesa>=3.5,<4` → `mesa==3.5.1`. Installed Mesa is already 3.5.1, so no rebuild is needed.
 - [x] **Step 2:** Local checks: `pip show mesa` 3.5.1; `pip install -r requirements.txt` changes nothing; `scripts/test` 49 passed.
-- [ ] **Step 3:** Push; CI (fresh install from the file) green.
-- [ ] **Step 4:** Close #3.
+- [x] **Step 3:** Push; CI (fresh install from the file) green on `4d4098a`: installed `mesa-3.5.1`, 49 passed. It also installed newer pandas, numpy, pytest and python-dateutil than the container has (unpinned, as decided); recorded in #3.
+- [x] **Step 4:** Close #3.
 
 ## End of session (2026-10-28)
 
-Both items done. `scripts/test` 49 passed; 6 open issues. Next session: sheep-grass
+All three items done. `scripts/test` 49 passed; 5 open issues. Next session: sheep-grass
 Task 5 (the `SheepGrass` model), which should also close issues #7 and #14.

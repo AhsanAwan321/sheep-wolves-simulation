@@ -31,10 +31,16 @@ sheep reproduction.
   on/off.
 - **Done when:** that on/off bug makes a test fail.
 
+### 3. Issue #3: pin Mesa (added 2026-10-28)
+
+- **What:** `mesa>=3.5,<4` → `mesa==3.5.1`; other packages stay unpinned (the
+  student's decision).
+- **Done when:** CI installs from the file on a fresh machine and passes.
+
 ## Out of scope today
 
 - Sheep-grass Tasks 5–6 (the model and the headless run).
-- The other open issues (#3, #4, #6, #7, #8, #14). #7 and #14 belong to Task 5.
+- The other open issues (#4, #6, #7, #8, #14). #7 and #14 belong to Task 5.
 
 ## Rules
 
