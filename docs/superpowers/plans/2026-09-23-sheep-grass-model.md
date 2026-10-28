@@ -601,6 +601,8 @@ git commit -m "Sheep reproduce: split energy with a lamb on the same cell"
 
 ### Task 5: The SheepGrass model
 
+**Note (2026-10-28):** issue #13 added a sheep test after Task 4, so the whole-suite counts below are one higher. Open issues #7 (sheep step before grass) and #14 (lambs wait a step) both belong to this task.
+
 **Files:**
 - Create: `predprey/model.py`
 - Test: `tests/test_model.py`
@@ -762,7 +764,7 @@ If `test_model_stops_running_when_all_sheep_die_and_can_still_step` fails becaus
 - [ ] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 56 passed (model and environment tests plus the 29 issue-tracker tests).
+Expected: 57 passed (model and environment tests plus the 29 issue-tracker tests).
 
 - [ ] **Step 6: Commit**
 
@@ -862,7 +864,7 @@ using the real numbers from Step 5, and change the spec's status line to `**Stat
 - [ ] **Step 7: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 59 passed (model and environment tests plus the 29 issue-tracker tests).
+Expected: 60 passed (model and environment tests plus the 29 issue-tracker tests).
 
 - [ ] **Step 8: Commit and push**
 
