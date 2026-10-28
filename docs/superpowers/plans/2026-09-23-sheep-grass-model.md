@@ -512,7 +512,8 @@ git commit -m "Add Sheep: move to a neighbour, eat grass, starve at zero energy"
 in `tests/test_sheep.py` checks that a sheep eats on the cell it moved to, not
 the one it left. Shown failing against eat-then-move in `ae89727`, passing in
 `3933b68`. `tests/test_sheep.py` now has 8 tests; whole-suite counts for later tasks
-are one higher (Task 4: 47, Task 5: 55, Task 6: 58).
+are one higher (Task 4: 47, Task 5: 55, Task 6: 58; issue #12 then added one more:
+48, 56, 59).
 
 ---
 
