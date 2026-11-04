@@ -618,7 +618,7 @@ git commit -m "Sheep reproduce: split energy with a lamb on the same cell"
   - `count_sheep(model) -> int`, `count_grown_grass(model) -> int`.
   - `model.datacollector.get_model_vars_dataframe()` has columns `Sheep`, `Grass` and one row per `step()` (none at construction).
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `tests/test_model.py`:
 ```python
@@ -729,7 +729,7 @@ def test_regrowth_time_below_one_is_rejected():
         SheepGrass(regrowth_time=0, rng=1)
 ```
 
-- [ ] **Step 2: Run the tests to confirm they fail**
+- [x] **Step 2: Run the tests to confirm they fail**
 
 Run: `python -m pytest tests/test_model.py -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'predprey.model'`.
