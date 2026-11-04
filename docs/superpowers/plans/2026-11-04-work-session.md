@@ -15,6 +15,7 @@
 | ✅ | 1. Issue #8: Python-version test (decision: exactly 3.12) | 2026-11-04 | db8b10d (fix), cb39d98 (close) |
 | ✅ | 2. Issue #6: `regrowth_time=0` (decision: at least one step) | 2026-11-04 | 0de50ec (decision), 800ab6b (fix) |
 | ✅ | 3. Sheep-grass Task 5: the SheepGrass model (closes #6, #7, #14, #15) | 2026-11-04 | d1fb501, 657f35f (red), 800ab6b |
+| ⬜ | 4. Issue #18: CI actions off Node.js 20 (added 2026-11-04) | | |
 
 **Keeping this up to date:** tick each step as it is finished. When an item's
 tests pass and its commits are in, change its row to ✅ with the date and
@@ -42,3 +43,14 @@ working file; update all three together.
 - [x] **Step 2:** (2026-11-04, before the model: a fresh review of the planned code found it ready; its gaps became issues #15 and #16. #15's four tests were added to Task 5 at the student's request: 15 model tests, suite 64, Task 6 suite 67.) Work Task 5's steps in that file: failing tests (`No module named 'predprey.model'`), then `predprey/model.py`.
 - [x] **Step 3:** Mark Task 5 ✅ in the working file and the master plan; close #7, #14 (and #6); update the row above.
 - [ ] **Step 4:** Ask the student before pushing.
+
+### Item 4: Issue #18 (added 2026-11-04, after the push)
+
+The push of `150527e` warned that `actions/checkout@v4` and
+`actions/setup-python@v5` run on deprecated Node.js 20. Each action's
+`action.yml` was checked: checkout uses node24 from v5, setup-python from v6;
+the latest are v7.0.1 and v7.1.0.
+
+- [x] **Step 1:** `.github/workflows/test.yml`: `actions/checkout@v4` → `@v7`, `actions/setup-python@v5` → `@v7`. Nothing else changes.
+- [ ] **Step 2:** Push; CI green with no Node.js 20 warning in the log.
+- [ ] **Step 3:** Close #18.
