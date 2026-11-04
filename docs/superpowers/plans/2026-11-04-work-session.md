@@ -12,7 +12,7 @@
 
 | | Item | Done | Commits |
 |---|---|---|---|
-| ⬜ | 1. Issue #8: Python-version test (decision) | | |
+| ✅ | 1. Issue #8: Python-version test (decision: exactly 3.12) | 2026-11-04 | db8b10d, close commit after |
 | ⬜ | 2. Issue #6: `regrowth_time=0` (decision) | | |
 | ⬜ | 3. Sheep-grass Task 5: the SheepGrass model (closes #7, #14) | | |
 
@@ -25,9 +25,9 @@ working file; update all three together.
 
 ### Item 1: Issue #8
 
-- [ ] **Step 1:** Get the student's decision (recommended: exactly 3.12).
-- [ ] **Step 2:** If "exactly 3.12": add a comment to `test_python_is_3_12` saying why (container and CI pin 3.12; the test catches drift). If "3.12 or newer": change the assertion to `sys.version_info[:2] >= (3, 12)` and rename the test.
-- [ ] **Step 3:** `scripts/test` 49 passed; write the decision and reason in issue #8; commit; close #8.
+- [x] **Step 1:** Get the student's decision: **exactly 3.12** ("I don't want newer versions breaking the whole code and tests").
+- [x] **Step 2:** If "exactly 3.12": add a comment to `test_python_is_3_12` saying why (container and CI pin 3.12; the test catches drift). If "3.12 or newer": change the assertion to `sys.version_info[:2] >= (3, 12)` and rename the test.
+- [x] **Step 3:** `scripts/test` 49 passed; write the decision and reason in issue #8; commit; close #8.
 
 ### Item 2: Issue #6
 
