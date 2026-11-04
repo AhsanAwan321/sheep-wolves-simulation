@@ -6,6 +6,9 @@ import mesa
 
 
 def test_python_is_3_12():
+    # Exactly 3.12 on purpose (issue #8): the dev container Feature and CI
+    # both pin 3.12, and this fails if either drifts to another version. A
+    # newer Python is a deliberate upgrade: change all three together.
     assert sys.version_info[:2] == (3, 12)
 
 
