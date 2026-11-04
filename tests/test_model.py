@@ -103,3 +103,46 @@ def test_regrowth_time_below_one_is_rejected():
     # setting (it would also crash in randint(1, 0) below).
     with pytest.raises(ValueError, match="regrowth_time"):
         SheepGrass(regrowth_time=0, rng=1)
+
+
+def test_about_half_the_grass_starts_grown():
+    # Issue #15. 400 patches, each grown with chance 0.5.
+    model = SheepGrass(rng=1)
+    assert 120 <= count_grown_grass(model) <= 280
+
+
+def test_ungrown_grass_starts_with_staggered_countdowns():
+    # Issue #15. So the field doesn't all regrow on the same step.
+    model = SheepGrass(regrowth_time=30, rng=1)
+    countdowns = [g.countdown for g in model.agents_by_type[GrassPatch] if not g.fully_grown]
+    assert all(1 <= c <= 30 for c in countdowns)
+    assert len(set(countdowns)) > 1
+
+
+def test_sheep_start_with_varied_energy_and_places():
+    # Issue #15. Energy is drawn at random and sheep go on random cells.
+    model = SheepGrass(initial_sheep=50, rng=1)
+    flock = list(model.agents_by_type[Sheep])
+    assert len({s.energy for s in flock}) > 1
+    assert len({s.cell for s in flock}) > 1
+
+
+def test_sheep_act_in_a_new_random_order_each_step(monkeypatch):
+    # Issue #15. Record which sheep steps when, over two model steps, and
+    # compare the order of the sheep that took part in both.
+    order = []
+    original_step = Sheep.step
+
+    def recording_step(self):
+        order.append(self.unique_id)
+        original_step(self)
+
+    monkeypatch.setattr(Sheep, "step", recording_step)
+    model = SheepGrass(initial_sheep=20, reproduce_chance=0.0, rng=1)
+    model.step()
+    first, order[:] = order[:], []
+    model.step()
+    second = order
+    both = set(first) & set(second)
+    assert len(both) > 1
+    assert [u for u in first if u in both] != [u for u in second if u in both]
