@@ -1,0 +1,44 @@
+# Work Session 2026-11-04 Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to work through this plan item by item. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Decide issues #8 and #6, then build sheep-grass Task 5 (the `SheepGrass` model), closing #7 and #14.
+
+**Spec:** `docs/superpowers/specs/2026-11-04-work-session-design.md`
+
+**Starting point:** `0778037` on `main`, CI green, `scripts/test` 49 passed, 5 open issues.
+
+## Progress
+
+| | Item | Done | Commits |
+|---|---|---|---|
+| ⬜ | 1. Issue #8: Python-version test (decision) | | |
+| ⬜ | 2. Issue #6: `regrowth_time=0` (decision) | | |
+| ⬜ | 3. Sheep-grass Task 5: the SheepGrass model (closes #7, #14) | | |
+
+**Keeping this up to date:** tick each step as it is finished. When an item's
+tests pass and its commits are in, change its row to ✅ with the date and
+hashes, in the next commit. Task 5 is also tracked in the master plan and its
+working file; update all three together.
+
+---
+
+### Item 1: Issue #8
+
+- [ ] **Step 1:** Get the student's decision (recommended: exactly 3.12).
+- [ ] **Step 2:** If "exactly 3.12": add a comment to `test_python_is_3_12` saying why (container and CI pin 3.12; the test catches drift). If "3.12 or newer": change the assertion to `sys.version_info[:2] >= (3, 12)` and rename the test.
+- [ ] **Step 3:** `scripts/test` 49 passed; write the decision and reason in issue #8; commit; close #8.
+
+### Item 2: Issue #6
+
+- [ ] **Step 1:** Get the student's decision (recommended: at least one step; the model rejects `regrowth_time < 1`).
+- [ ] **Step 2:** Write it in the sheep-grass spec's parameter section.
+- [ ] **Step 3:** Add the matching test to Task 5 (in the master plan and Task 5's working file): for the recommendation, `SheepGrass(regrowth_time=0)` raises `ValueError` mentioning `regrowth_time`, plus the check in `SheepGrass.__init__`. Task 5's counts go up by one.
+- [ ] **Step 4:** #6 is closed when Task 5's commit lands with that test.
+
+### Item 3: Sheep-grass Task 5
+
+- [x] **Step 1:** Create `docs/superpowers/plans/2026-11-04-sheep-grass-task-5.md`; add the #7 and #14 tests to Task 5 in the master plan (dry-run: all pass; each fails when its rule is broken). Counts: 10 model tests, suite 59; Task 6 suite 62.
+- [ ] **Step 2:** Work Task 5's steps in that file: failing tests (`No module named 'predprey.model'`), then `predprey/model.py`.
+- [ ] **Step 3:** Mark Task 5 ✅ in the working file and the master plan; close #7, #14 (and #6); update the row above.
+- [ ] **Step 4:** Ask the student before pushing.

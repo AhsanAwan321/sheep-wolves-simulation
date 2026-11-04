@@ -13,5 +13,12 @@ grown until its next step, so 0 behaves like 1. No test covers it.
 Either that is fine (and the spec should say regrowth takes at least one
 step), or `get_eaten()` should leave the grass grown when `regrowth_time` is 0.
 
+Found 2026-11-04, while dry-running sheep-grass Task 5: the planned
+`SheepGrass` gives ungrown patches a starting countdown of
+`randint(1, regrowth_time)`, so `SheepGrass(regrowth_time=0)` raises
+`ValueError: empty range in randrange(1, 1)` while being built. So the
+decision here also decides what the model does with 0 (reject it with a clear
+message, or handle it).
+
 **Done when:** the intended behaviour is written in the sheep-grass spec and a
 test in `tests/test_grass.py` pins it.

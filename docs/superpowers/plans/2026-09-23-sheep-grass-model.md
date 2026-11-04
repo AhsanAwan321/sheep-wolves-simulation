@@ -18,7 +18,7 @@
 | ✅ | 2. GrassPatch | 2026-09-30 | 8c2ad64 |
 | ✅ | 3. Sheep move, eat and starve ([working file](2026-10-14-sheep-grass-task-3.md)) | 2026-10-14 | ff15d83 |
 | ✅ | 4. Sheep reproduce ([working file](2026-10-28-sheep-grass-task-4.md)) | 2026-10-28 | 2230bcd |
-| ⬜ | 5. The SheepGrass model | | |
+| ⬜ | 5. The SheepGrass model ([working file](2026-11-04-sheep-grass-task-5.md)) | | |
 | ⬜ | 6. Headless run and the grass-limits-sheep check | | |
 
 **Keeping this up to date:** as each step is finished, tick its box
@@ -603,6 +603,10 @@ git commit -m "Sheep reproduce: split energy with a lamb on the same cell"
 
 **Note (2026-10-28):** issue #13 added a sheep test after Task 4, so the whole-suite counts below are one higher. Open issues #7 (sheep step before grass) and #14 (lambs wait a step) both belong to this task.
 
+**Note (2026-11-04):** the last two tests in Step 1 close #7 and #14 (dry-run outside the repository: each fails when its rule is broken — grass stepped before sheep, or lambs stepped in their birth step — and passes otherwise). Step 4 and 5 counts include them. Also found: `SheepGrass(regrowth_time=0)` raises `ValueError` in `randint(1, regrowth_time)`; see issue #6, decided before this task.
+
+**Working file:** `docs/superpowers/plans/2026-11-04-sheep-grass-task-5.md`. Tick steps in both files.
+
 **Files:**
 - Create: `predprey/model.py`
 - Test: `tests/test_model.py`
@@ -682,6 +686,38 @@ def test_model_stops_running_when_all_sheep_die_and_can_still_step():
     assert model.running is False
     model.step()
     assert model.datacollector.get_model_vars_dataframe()["Sheep"].tolist() == [0, 0]
+
+
+def test_sheep_step_before_grass_within_a_step():
+    # Issue #7. One sheep on a 3x3 world where every patch is bare but due to
+    # regrow this step. Sheep first: it finds no grass (energy 10 - 1 = 9),
+    # then the grass regrows. Grass first would let it eat (9 + 4 = 13).
+    model = SheepGrass(width=3, height=3, initial_sheep=1, grass_energy=4,
+                       reproduce_chance=0.0, rng=1)
+    for grass in model.agents_by_type[GrassPatch]:
+        grass.fully_grown = False
+        grass.countdown = 1
+    (sheep,) = model.agents_by_type[Sheep]
+    sheep.energy = 10
+    model.step()
+    assert sheep.energy == 9
+    assert count_grown_grass(model) == 9
+
+
+def test_lamb_does_not_act_in_the_step_it_is_born():
+    # Issue #14. One sheep that always reproduces, no grass to eat. After one
+    # step there are exactly 2 sheep with 4.5 energy each: the lamb did not
+    # move, lose energy or reproduce in its birth step.
+    model = SheepGrass(width=3, height=3, initial_sheep=1, reproduce_chance=1.0, rng=1)
+    for grass in model.agents_by_type[GrassPatch]:
+        grass.fully_grown = False
+        grass.countdown = 1000
+    (sheep,) = model.agents_by_type[Sheep]
+    sheep.energy = 10
+    model.step()
+    flock = list(model.agents_by_type[Sheep])
+    assert len(flock) == 2
+    assert [s.energy for s in flock] == [4.5, 4.5]
 ```
 
 - [ ] **Step 2: Run the tests to confirm they fail**
@@ -757,14 +793,14 @@ class SheepGrass(Model):
 - [ ] **Step 4: Run the tests to confirm they pass**
 
 Run: `python -m pytest tests/test_model.py -v`
-Expected: 8 passed.
+Expected: 10 passed.
 
 If `test_model_stops_running_when_all_sheep_die_and_can_still_step` fails because a sheep survived step 1: with `grass_energy=0` every sheep starts at energy 1 and eating adds 0, so all must die in step 1. A survivor means the order in `Sheep.step` is wrong. Debug that; do not loosen the test.
 
 - [ ] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 57 passed (model and environment tests plus the 29 issue-tracker tests).
+Expected: 59 passed (model and environment tests plus the 29 issue-tracker tests).
 
 - [ ] **Step 6: Commit**
 
@@ -864,7 +900,7 @@ using the real numbers from Step 5, and change the spec's status line to `**Stat
 - [ ] **Step 7: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 60 passed (model and environment tests plus the 29 issue-tracker tests).
+Expected: 62 passed (model and environment tests plus the 29 issue-tracker tests).
 
 - [ ] **Step 8: Commit and push**
 
