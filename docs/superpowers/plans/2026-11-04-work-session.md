@@ -15,7 +15,7 @@
 | ✅ | 1. Issue #8: Python-version test (decision: exactly 3.12) | 2026-11-04 | db8b10d (fix), cb39d98 (close) |
 | ✅ | 2. Issue #6: `regrowth_time=0` (decision: at least one step) | 2026-11-04 | 0de50ec (decision), 800ab6b (fix) |
 | ✅ | 3. Sheep-grass Task 5: the SheepGrass model (closes #6, #7, #14, #15) | 2026-11-04 | d1fb501, 657f35f (red), 800ab6b |
-| ⬜ | 4. Issue #18: CI actions off Node.js 20 (added 2026-11-04) | | |
+| ✅ | 4. Issue #18: CI actions off Node.js 20 (added 2026-11-04) | 2026-11-04 | 805ff27, close commit after |
 
 **Keeping this up to date:** tick each step as it is finished. When an item's
 tests pass and its commits are in, change its row to ✅ with the date and
@@ -52,5 +52,5 @@ The push of `150527e` warned that `actions/checkout@v4` and
 the latest are v7.0.1 and v7.1.0.
 
 - [x] **Step 1:** `.github/workflows/test.yml`: `actions/checkout@v4` → `@v7`, `actions/setup-python@v5` → `@v7`. Nothing else changes.
-- [ ] **Step 2:** Push; CI green with no Node.js 20 warning in the log.
-- [ ] **Step 3:** Close #18.
+- [x] **Step 2:** Push; CI green on `805ff27` (64 passed), no Node.js 20 warning in the log.
+- [x] **Step 3:** Close #18.

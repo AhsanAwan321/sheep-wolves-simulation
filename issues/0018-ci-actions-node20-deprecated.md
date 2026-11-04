@@ -1,8 +1,8 @@
 ---
-status: open
+status: done
 opened: 2026-11-04
-closed:
-commit:
+closed: 2026-11-04
+commit: 805ff27
 ---
 # CI actions run on deprecated Node.js 20
 
@@ -15,6 +15,10 @@ GitHub may stop running Node 20 actions entirely.
 A fix: move both to their current major versions (check each action's
 releases page for the one that runs on Node 24), push, and confirm CI is green
 with no Node 20 warning.
+
+Fixed 2026-11-04 in `805ff27`: `actions/checkout@v7` and
+`actions/setup-python@v7` (both run on Node 24, per their `action.yml`). The CI
+run for `805ff27` passed (64) and its log has no Node.js 20 warning.
 
 **Done when:** a CI run on `main` passes without the Node.js 20 deprecation
 warning.
