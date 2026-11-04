@@ -12,7 +12,7 @@
 
 | | Item | Done | Commits |
 |---|---|---|---|
-| ✅ | 1. Issue #8: Python-version test (decision: exactly 3.12) | 2026-11-04 | db8b10d, close commit after |
+| ✅ | 1. Issue #8: Python-version test (decision: exactly 3.12) | 2026-11-04 | db8b10d (fix), cb39d98 (close) |
 | ✅ | 2. Issue #6: `regrowth_time=0` (decision: at least one step) | 2026-11-04 | 0de50ec (decision), 800ab6b (fix) |
 | ✅ | 3. Sheep-grass Task 5: the SheepGrass model (closes #6, #7, #14, #15) | 2026-11-04 | d1fb501, 657f35f (red), 800ab6b |
 

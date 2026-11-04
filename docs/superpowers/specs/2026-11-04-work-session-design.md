@@ -1,7 +1,7 @@
 # Work session 2026-11-04: two small decisions, then the SheepGrass model
 
 **Date:** 2026-11-04
-**Status:** draft, awaiting the student's review
+**Status:** approved 2026-11-04; revised the same day (see *Revisions*)
 **Plan:** `docs/superpowers/plans/2026-11-04-work-session.md` (progress is tracked there)
 **Previous session:** `2026-10-28-work-session-design.md` (all items done; nothing carried over)
 
@@ -46,6 +46,17 @@ because it decides what the model does with `regrowth_time=0`.
   Working file: `docs/superpowers/plans/2026-11-04-sheep-grass-task-5.md`.
 - **Done when:** Task 5's 10 model tests pass (including the two for #7 and
   #14, plus any added for #6) and `scripts/test` passes.
+
+## Revisions (2026-11-04)
+
+- **Item 1:** decided exactly 3.12; done.
+- **Item 2:** decided (a), at least one step. The test went into Task 5
+  (`tests/test_model.py`), so #6 closed with Task 5.
+- **Item 3:** a fresh review of the planned model before it was written found
+  it correct, plus two gaps, logged as issues #15 and #16. The student had #15's
+  four tests added to Task 5 first. Task 5 therefore has **15** model tests
+  (not 10) and closed **#6, #7, #14 and #15**. `scripts/test` 64 passed. #16
+  stays open.
 
 ## Out of scope today
 

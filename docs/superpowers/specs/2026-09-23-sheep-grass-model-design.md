@@ -114,8 +114,8 @@ reproducible runs.
 
 `regrowth_time` must be at least 1: eaten grass always takes at least one step
 to regrow (decided 2026-11-04, issue #6). `SheepGrass` raises `ValueError`
-for a `regrowth_time` below 1 instead of building a field the sheep can never
-use up.
+for a `regrowth_time` below 1. Otherwise 0 would silently behave like 1 for
+eaten grass, and starting countdowns (`randint(1, regrowth_time)`) would crash.
 
 Initial sheep go on random cells with energy drawn from
 `[1, 2 * grass_energy]`. If `2 * grass_energy` is below 1, sheep start with
