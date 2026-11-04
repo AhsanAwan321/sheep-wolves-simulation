@@ -1,8 +1,8 @@
 ---
-status: open
+status: done
 opened: 2026-11-04
-closed:
-commit:
+closed: 2026-11-04
+commit: 800ab6b
 ---
 # Random order, starting grass and starting sheep aren't tested
 
@@ -22,6 +22,8 @@ grown fraction between 0.3 and 0.7; ungrown countdowns all in
 `[1, regrowth_time]` and not all equal; more than one starting energy and more
 than one starting cell; two steps step the sheep in different orders (record
 `unique_id` in a patched `Sheep.step`).
+
+Fixed 2026-11-04 in `800ab6b`: four tests in `tests/test_model.py` (`test_about_half_the_grass_starts_grown`, `test_ungrown_grass_starts_with_staggered_countdowns`, `test_sheep_start_with_varied_energy_and_places`, `test_sheep_act_in_a_new_random_order_each_step`). Committed failing first (`657f35f`); a dry run showed each of the five changes above fails at least one of them.
 
 **Done when:** each of the five changes above makes a test in
 `tests/test_model.py` fail.

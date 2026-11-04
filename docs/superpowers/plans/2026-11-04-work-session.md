@@ -13,8 +13,8 @@
 | | Item | Done | Commits |
 |---|---|---|---|
 | ✅ | 1. Issue #8: Python-version test (decision: exactly 3.12) | 2026-11-04 | db8b10d, close commit after |
-| ⬜ | 2. Issue #6: `regrowth_time=0` (decision) | | |
-| ⬜ | 3. Sheep-grass Task 5: the SheepGrass model (closes #6, #7, #14, #15) | | |
+| ✅ | 2. Issue #6: `regrowth_time=0` (decision: at least one step) | 2026-11-04 | 0de50ec (decision), 800ab6b (fix) |
+| ✅ | 3. Sheep-grass Task 5: the SheepGrass model (closes #6, #7, #14, #15) | 2026-11-04 | d1fb501, 657f35f (red), 800ab6b |
 
 **Keeping this up to date:** tick each step as it is finished. When an item's
 tests pass and its commits are in, change its row to ✅ with the date and
@@ -34,11 +34,11 @@ working file; update all three together.
 - [x] **Step 1:** Get the student's decision: **(a) at least one step**; the model rejects `regrowth_time < 1`.
 - [x] **Step 2:** Write it in the sheep-grass spec's parameter section.
 - [x] **Step 3:** Add the matching test to Task 5 (in the master plan and Task 5's working file): for the recommendation, `SheepGrass(regrowth_time=0)` raises `ValueError` mentioning `regrowth_time`, plus the check in `SheepGrass.__init__`. Task 5's counts go up by one.
-- [ ] **Step 4:** #6 is closed when Task 5's commit lands with that test.
+- [x] **Step 4:** #6 is closed when Task 5's commit lands with that test.
 
 ### Item 3: Sheep-grass Task 5
 
 - [x] **Step 1:** Create `docs/superpowers/plans/2026-11-04-sheep-grass-task-5.md`; add the #7 and #14 tests to Task 5 in the master plan (dry-run: all pass; each fails when its rule is broken). Counts: 10 model tests, suite 59; Task 6 suite 62 (11, 60 and 63 after issue #6's test).
-- [ ] **Step 2:** (2026-11-04, before the model: a fresh review of the planned code found it ready; its gaps became issues #15 and #16. #15's four tests were added to Task 5 at the student's request: 15 model tests, suite 64, Task 6 suite 67.) Work Task 5's steps in that file: failing tests (`No module named 'predprey.model'`), then `predprey/model.py`.
-- [ ] **Step 3:** Mark Task 5 ✅ in the working file and the master plan; close #7, #14 (and #6); update the row above.
+- [x] **Step 2:** (2026-11-04, before the model: a fresh review of the planned code found it ready; its gaps became issues #15 and #16. #15's four tests were added to Task 5 at the student's request: 15 model tests, suite 64, Task 6 suite 67.) Work Task 5's steps in that file: failing tests (`No module named 'predprey.model'`), then `predprey/model.py`.
+- [x] **Step 3:** Mark Task 5 ✅ in the working file and the master plan; close #7, #14 (and #6); update the row above.
 - [ ] **Step 4:** Ask the student before pushing.

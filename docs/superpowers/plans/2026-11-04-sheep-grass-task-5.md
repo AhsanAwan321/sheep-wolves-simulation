@@ -1,5 +1,7 @@
 # Sheep-Grass Task 5: The SheepGrass model
 
+**Status:** ✅ done 2026-11-04, commit `800ab6b`; `scripts/test` 64 passed. Closed issues #6, #7, #14, #15.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans (or superpowers:subagent-driven-development) for this task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** `predprey/model.py` with `SheepGrass`: a 20×20 wrapping grid with one grass patch per cell (about half grown), 100 sheep placed at random, and a `step()` that steps every sheep (in random order) and then every grass patch, recording the sheep and grown-grass counts.
@@ -39,7 +41,7 @@ From the master plan's list, the items this task owns:
 
 ---
 
-### Task 5: The SheepGrass model
+### Task 5: The SheepGrass model ✅
 
 **Note (2026-10-28):** issue #13 added a sheep test after Task 4, so the whole-suite counts below are one higher. Open issues #7 (sheep step before grass) and #14 (lambs wait a step) both belong to this task.
 
@@ -215,7 +217,7 @@ def test_sheep_act_in_a_new_random_order_each_step(monkeypatch):
 Run: `python -m pytest tests/test_model.py -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'predprey.model'`.
 
-- [ ] **Step 3: Implement the model**
+- [x] **Step 3: Implement the model**
 
 `predprey/model.py`:
 ```python
@@ -282,19 +284,19 @@ class SheepGrass(Model):
         self.running = count_sheep(self) > 0
 ```
 
-- [ ] **Step 4: Run the tests to confirm they pass**
+- [x] **Step 4: Run the tests to confirm they pass**
 
 Run: `python -m pytest tests/test_model.py -v`
 Expected: 15 passed.
 
 If `test_model_stops_running_when_all_sheep_die_and_can_still_step` fails because a sheep survived step 1: with `grass_energy=0` every sheep starts at energy 1 and eating adds 0, so all must die in step 1. A survivor means the order in `Sheep.step` is wrong. Debug that; do not loosen the test.
 
-- [ ] **Step 5: Run the whole suite**
+- [x] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
 Expected: 64 passed (model and environment tests plus the 29 issue-tracker tests).
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add predprey/model.py tests/test_model.py .claude/project .cc-history

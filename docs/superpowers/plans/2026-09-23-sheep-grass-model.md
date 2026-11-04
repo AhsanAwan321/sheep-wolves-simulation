@@ -18,7 +18,7 @@
 | ✅ | 2. GrassPatch | 2026-09-30 | 8c2ad64 |
 | ✅ | 3. Sheep move, eat and starve ([working file](2026-10-14-sheep-grass-task-3.md)) | 2026-10-14 | ff15d83 |
 | ✅ | 4. Sheep reproduce ([working file](2026-10-28-sheep-grass-task-4.md)) | 2026-10-28 | 2230bcd |
-| ⬜ | 5. The SheepGrass model ([working file](2026-11-04-sheep-grass-task-5.md)) | | |
+| ✅ | 5. The SheepGrass model ([working file](2026-11-04-sheep-grass-task-5.md)) | 2026-11-04 | 800ab6b |
 | ⬜ | 6. Headless run and the grass-limits-sheep check | | |
 
 **Keeping this up to date:** as each step is finished, tick its box
@@ -599,7 +599,7 @@ git commit -m "Sheep reproduce: split energy with a lamb on the same cell"
 
 ---
 
-### Task 5: The SheepGrass model
+### Task 5: The SheepGrass model ✅
 
 **Note (2026-10-28):** issue #13 added a sheep test after Task 4, so the whole-suite counts below are one higher. Open issues #7 (sheep step before grass) and #14 (lambs wait a step) both belong to this task.
 
@@ -777,7 +777,7 @@ def test_sheep_act_in_a_new_random_order_each_step(monkeypatch):
 Run: `python -m pytest tests/test_model.py -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'predprey.model'`.
 
-- [ ] **Step 3: Implement the model**
+- [x] **Step 3: Implement the model**
 
 `predprey/model.py`:
 ```python
@@ -844,19 +844,19 @@ class SheepGrass(Model):
         self.running = count_sheep(self) > 0
 ```
 
-- [ ] **Step 4: Run the tests to confirm they pass**
+- [x] **Step 4: Run the tests to confirm they pass**
 
 Run: `python -m pytest tests/test_model.py -v`
 Expected: 15 passed.
 
 If `test_model_stops_running_when_all_sheep_die_and_can_still_step` fails because a sheep survived step 1: with `grass_energy=0` every sheep starts at energy 1 and eating adds 0, so all must die in step 1. A survivor means the order in `Sheep.step` is wrong. Debug that; do not loosen the test.
 
-- [ ] **Step 5: Run the whole suite**
+- [x] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
 Expected: 64 passed (model and environment tests plus the 29 issue-tracker tests).
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add predprey/model.py tests/test_model.py .claude/project .cc-history

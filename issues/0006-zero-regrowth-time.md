@@ -1,8 +1,8 @@
 ---
-status: open
+status: done
 opened: 2026-10-05
-closed:
-commit:
+closed: 2026-11-04
+commit: 800ab6b
 ---
 # regrowth_time=0 still takes one step to regrow
 
@@ -26,6 +26,8 @@ Decided 2026-11-04 (student): **(a) regrowth always takes at least one step.**
 `test_regrowth_time_below_one_is_rejected` in `tests/test_model.py` (sheep-grass
 Task 5), not in `tests/test_grass.py` as first written: the model is where the
 setting comes in.
+
+Fixed 2026-11-04 in `800ab6b`: `SheepGrass` raises `ValueError` for `regrowth_time < 1`; `test_regrowth_time_below_one_is_rejected` was committed failing first (`d1fb501`) and passes now.
 
 **Done when:** the intended behaviour is written in the sheep-grass spec and a
 test pins it (`test_regrowth_time_below_one_is_rejected` in
