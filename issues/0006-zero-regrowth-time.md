@@ -20,5 +20,12 @@ Found 2026-11-04, while dry-running sheep-grass Task 5: the planned
 decision here also decides what the model does with 0 (reject it with a clear
 message, or handle it).
 
+Decided 2026-11-04 (student): **(a) regrowth always takes at least one step.**
+`regrowth_time` below 1 is not a valid setting; `SheepGrass` raises
+`ValueError` for it, and the sheep-grass spec says so. The test is therefore
+`test_regrowth_time_below_one_is_rejected` in `tests/test_model.py` (sheep-grass
+Task 5), not in `tests/test_grass.py` as first written: the model is where the
+setting comes in.
+
 **Done when:** the intended behaviour is written in the sheep-grass spec and a
 test in `tests/test_grass.py` pins it.

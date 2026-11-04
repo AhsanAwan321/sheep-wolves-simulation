@@ -112,6 +112,11 @@ starting point; expect to tune them):
 Mesa 3.5 deprecates `seed=` in favour of `rng=`; an integer `rng` gives
 reproducible runs.
 
+`regrowth_time` must be at least 1: eaten grass always takes at least one step
+to regrow (decided 2026-11-04, issue #6). `SheepGrass` raises `ValueError`
+for a `regrowth_time` below 1 instead of building a field the sheep can never
+use up.
+
 Initial sheep go on random cells with energy drawn from
 `[1, 2 * grass_energy]`. If `2 * grass_energy` is below 1, sheep start with
 energy 1.

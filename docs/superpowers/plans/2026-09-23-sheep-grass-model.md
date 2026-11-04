@@ -603,7 +603,7 @@ git commit -m "Sheep reproduce: split energy with a lamb on the same cell"
 
 **Note (2026-10-28):** issue #13 added a sheep test after Task 4, so the whole-suite counts below are one higher. Open issues #7 (sheep step before grass) and #14 (lambs wait a step) both belong to this task.
 
-**Note (2026-11-04):** the last two tests in Step 1 close #7 and #14 (dry-run outside the repository: each fails when its rule is broken — grass stepped before sheep, or lambs stepped in their birth step — and passes otherwise). Step 4 and 5 counts include them. Also found: `SheepGrass(regrowth_time=0)` raises `ValueError` in `randint(1, regrowth_time)`; see issue #6, decided before this task.
+**Note (2026-11-04):** the last two tests in Step 1 close #7 and #14 (dry-run outside the repository: each fails when its rule is broken — grass stepped before sheep, or lambs stepped in their birth step — and passes otherwise). Step 4 and 5 counts include them. Issue #6 was decided the same day (regrowth takes at least one step): `test_regrowth_time_below_one_is_rejected` and the check at the top of `SheepGrass.__init__` close it. Also found: `SheepGrass(regrowth_time=0)` raises `ValueError` in `randint(1, regrowth_time)`; see issue #6, decided before this task.
 
 **Working file:** `docs/superpowers/plans/2026-11-04-sheep-grass-task-5.md`. Tick steps in both files.
 
@@ -622,6 +622,8 @@ git commit -m "Sheep reproduce: split energy with a lamb on the same cell"
 
 `tests/test_model.py`:
 ```python
+import pytest
+
 from predprey.agents import GrassPatch, Sheep
 from predprey.model import SheepGrass, count_grown_grass, count_sheep
 
@@ -718,6 +720,13 @@ def test_lamb_does_not_act_in_the_step_it_is_born():
     flock = list(model.agents_by_type[Sheep])
     assert len(flock) == 2
     assert [s.energy for s in flock] == [4.5, 4.5]
+
+
+def test_regrowth_time_below_one_is_rejected():
+    # Issue #6: regrowth always takes at least one step, so 0 is not a valid
+    # setting (it would also crash in randint(1, 0) below).
+    with pytest.raises(ValueError, match="regrowth_time"):
+        SheepGrass(regrowth_time=0, rng=1)
 ```
 
 - [ ] **Step 2: Run the tests to confirm they fail**
@@ -759,6 +768,8 @@ class SheepGrass(Model):
         rng=None,
     ):
         super().__init__(rng=rng)
+        if regrowth_time < 1:
+            raise ValueError(f"regrowth_time must be at least 1, not {regrowth_time}")
         self.grass_energy = grass_energy
         self.regrowth_time = regrowth_time
         self.reproduce_chance = reproduce_chance
@@ -793,14 +804,14 @@ class SheepGrass(Model):
 - [ ] **Step 4: Run the tests to confirm they pass**
 
 Run: `python -m pytest tests/test_model.py -v`
-Expected: 10 passed.
+Expected: 11 passed.
 
 If `test_model_stops_running_when_all_sheep_die_and_can_still_step` fails because a sheep survived step 1: with `grass_energy=0` every sheep starts at energy 1 and eating adds 0, so all must die in step 1. A survivor means the order in `Sheep.step` is wrong. Debug that; do not loosen the test.
 
 - [ ] **Step 5: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 59 passed (model and environment tests plus the 29 issue-tracker tests).
+Expected: 60 passed (model and environment tests plus the 29 issue-tracker tests).
 
 - [ ] **Step 6: Commit**
 
@@ -900,7 +911,7 @@ using the real numbers from Step 5, and change the spec's status line to `**Stat
 - [ ] **Step 7: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 62 passed (model and environment tests plus the 29 issue-tracker tests).
+Expected: 63 passed (model and environment tests plus the 29 issue-tracker tests).
 
 - [ ] **Step 8: Commit and push**
 

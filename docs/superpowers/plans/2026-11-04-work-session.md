@@ -31,14 +31,14 @@ working file; update all three together.
 
 ### Item 2: Issue #6
 
-- [ ] **Step 1:** Get the student's decision (recommended: at least one step; the model rejects `regrowth_time < 1`).
-- [ ] **Step 2:** Write it in the sheep-grass spec's parameter section.
-- [ ] **Step 3:** Add the matching test to Task 5 (in the master plan and Task 5's working file): for the recommendation, `SheepGrass(regrowth_time=0)` raises `ValueError` mentioning `regrowth_time`, plus the check in `SheepGrass.__init__`. Task 5's counts go up by one.
+- [x] **Step 1:** Get the student's decision: **(a) at least one step**; the model rejects `regrowth_time < 1`.
+- [x] **Step 2:** Write it in the sheep-grass spec's parameter section.
+- [x] **Step 3:** Add the matching test to Task 5 (in the master plan and Task 5's working file): for the recommendation, `SheepGrass(regrowth_time=0)` raises `ValueError` mentioning `regrowth_time`, plus the check in `SheepGrass.__init__`. Task 5's counts go up by one.
 - [ ] **Step 4:** #6 is closed when Task 5's commit lands with that test.
 
 ### Item 3: Sheep-grass Task 5
 
-- [x] **Step 1:** Create `docs/superpowers/plans/2026-11-04-sheep-grass-task-5.md`; add the #7 and #14 tests to Task 5 in the master plan (dry-run: all pass; each fails when its rule is broken). Counts: 10 model tests, suite 59; Task 6 suite 62.
+- [x] **Step 1:** Create `docs/superpowers/plans/2026-11-04-sheep-grass-task-5.md`; add the #7 and #14 tests to Task 5 in the master plan (dry-run: all pass; each fails when its rule is broken). Counts: 10 model tests, suite 59; Task 6 suite 62 (11, 60 and 63 after issue #6's test).
 - [ ] **Step 2:** Work Task 5's steps in that file: failing tests (`No module named 'predprey.model'`), then `predprey/model.py`.
 - [ ] **Step 3:** Mark Task 5 ✅ in the working file and the master plan; close #7, #14 (and #6); update the row above.
 - [ ] **Step 4:** Ask the student before pushing.
