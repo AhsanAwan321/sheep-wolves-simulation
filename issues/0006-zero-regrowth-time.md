@@ -28,4 +28,6 @@ Task 5), not in `tests/test_grass.py` as first written: the model is where the
 setting comes in.
 
 **Done when:** the intended behaviour is written in the sheep-grass spec and a
-test in `tests/test_grass.py` pins it.
+test pins it (`test_regrowth_time_below_one_is_rejected` in
+`tests/test_model.py`; first written as `tests/test_grass.py`, changed by the
+decision above).

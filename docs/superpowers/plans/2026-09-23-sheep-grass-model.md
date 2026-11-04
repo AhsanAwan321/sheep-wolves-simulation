@@ -824,6 +824,8 @@ git commit -m "Add SheepGrass model: grid, grass, sheep, population data"
 
 ### Task 6: Headless run and the grass-limits-sheep check
 
+**Note (2026-11-04, from the Task 5 pre-review):** with the default parameters, seeds 1–40 all keep sheep alive for 200 steps, but several runs dip to 6–8 sheep (rng=42: low 8, high 101). The defaults are close to dying out; say so in the spec's *Open questions* in Step 6.
+
 **Files:**
 - Create: `run.py`
 - Test: `tests/test_run.py`
