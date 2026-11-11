@@ -105,12 +105,21 @@ starting point; expect to tune them):
 | `width`, `height` | 20, 20 |
 | `initial_sheep` | 100 |
 | `grass_energy` | 4 |
-| `regrowth_time` | 30 |
+| `regrowth_time` | 15 (was 30 until 2026-11-11; see below) |
 | `reproduce_chance` | 0.04 |
 | `rng` | `None` |
 
 Mesa 3.5 deprecates `seed=` in favour of `rng=`; an integer `rng` gives
 reproducible runs.
+
+`regrowth_time` defaults to 15 (changed from 30 on 2026-11-11, the student's
+decision). With 30, the starting sheep crashed to a handful before eaten grass
+came back (median low over 20 seeds: 11; 8 at `rng=42`). Trying the three
+ways to give the sheep more grass in a scratch copy: more grass grown at the
+start made the crash *worse* (it is all eaten at once and all regrows 30 steps
+later), `grass_energy` 6 helped (median low 37), and faster regrowth helped
+most (20: 33; 15: 52). The student chose 15 because wolves, added later, will
+pull the sheep count down further, so the sheep need the headroom.
 
 `regrowth_time` must be at least 1: eaten grass always takes at least one step
 to regrow (decided 2026-11-04, issue #6). `SheepGrass` raises `ValueError`

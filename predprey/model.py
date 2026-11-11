@@ -25,7 +25,7 @@ class SheepGrass(Model):
         height=20,
         initial_sheep=100,
         grass_energy=4,
-        regrowth_time=30,
+        regrowth_time=15,
         reproduce_chance=0.04,
         rng=None,
     ):
