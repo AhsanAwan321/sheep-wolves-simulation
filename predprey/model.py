@@ -1,3 +1,5 @@
+import operator
+
 from mesa import Model
 from mesa.datacollection import DataCollector
 from mesa.discrete_space import OrthogonalMooreGrid
@@ -28,6 +30,11 @@ class SheepGrass(Model):
         rng=None,
     ):
         super().__init__(rng=rng)
+        for name, value in (("regrowth_time", regrowth_time), ("grass_energy", grass_energy)):
+            try:
+                operator.index(value)
+            except TypeError:
+                raise ValueError(f"{name} must be an integer, not {value!r}") from None
         if regrowth_time < 1:
             raise ValueError(f"regrowth_time must be at least 1, not {regrowth_time}")
         self.grass_energy = grass_energy
