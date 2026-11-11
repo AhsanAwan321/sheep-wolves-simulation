@@ -12,7 +12,7 @@
 
 | | Item | Done | Commits |
 |---|---|---|---|
-| ⬜ | 1. Issue #16: integer settings | | |
+| ✅ | 1. Issue #16: integer settings | 2026-11-11 | 5aba96d (red), 0b05f6b (green), close commit after |
 
 ---
 
@@ -43,7 +43,7 @@ def test_numpy_integer_settings_still_build(setting):
 ```
 Run: `python -m pytest tests/test_model.py -q`
 Expected: 4 failed (the rejection tests: `TypeError`, not `ValueError`), 17 passed (15 existing + 2 numpy tests, which already pass). Commit (red). Do not push.
-- [ ] **Step 3: Check.** In `SheepGrass.__init__`, after `super().__init__(rng=rng)` and before the `regrowth_time < 1` check:
+- [x] **Step 3: Check.** In `SheepGrass.__init__`, after `super().__init__(rng=rng)` and before the `regrowth_time < 1` check:
 ```python
         for name, value in (("regrowth_time", regrowth_time), ("grass_energy", grass_energy)):
             try:
@@ -52,5 +52,5 @@ Expected: 4 failed (the rejection tests: `TypeError`, not `ValueError`), 17 pass
                 raise ValueError(f"{name} must be an integer, not {value!r}") from None
 ```
 with `import operator` at the top. Run: `python -m pytest tests/test_model.py -q` → 21 passed; `scripts/test` → 70 passed. Commit (green).
-- [ ] **Step 4: Mutation check.** In a scratch copy, replace `operator.index(value)` with `if not isinstance(value, int): raise TypeError` → the numpy tests fail. Record the result.
-- [ ] **Step 5: Records.** Close #16. Add a note to Task 5 in the master plan and its working file (6 tests added after the task; whole-suite count for Task 6 becomes 73). Update the row above.
+- [x] **Step 4: Mutation check.** Result: with `isinstance(value, int)`, exactly the 2 numpy tests fail (19 passed). In a scratch copy, replace `operator.index(value)` with `if not isinstance(value, int): raise TypeError` → the numpy tests fail. Record the result.
+- [x] **Step 5: Records.** Close #16. Add a note to Task 5 in the master plan and its working file (6 tests added after the task; whole-suite count for Task 6 becomes 73). Update the row above.

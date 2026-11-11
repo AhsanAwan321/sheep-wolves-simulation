@@ -302,3 +302,8 @@ Expected: 64 passed (model and environment tests plus the 29 issue-tracker tests
 git add predprey/model.py tests/test_model.py .claude/project .cc-history
 git commit -m "Add SheepGrass model: grid, grass, sheep, population data"
 ```
+
+**Added after the task (2026-11-11, issue #16):** `SheepGrass` rejects non-integer
+`regrowth_time` and `grass_energy` with a clear `ValueError` (`0b05f6b`). Six tests
+were added to `tests/test_model.py` (21 model tests in all); the whole-suite count
+for Task 6 is six higher (73).
