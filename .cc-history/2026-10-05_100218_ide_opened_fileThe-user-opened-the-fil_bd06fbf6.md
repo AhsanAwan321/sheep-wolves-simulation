@@ -6,8 +6,8 @@
 | **Session ID** | `bd06fbf6-f804-46b2-8d0d-22269838e673` |
 | **Working Dir** | `/workspaces/cs391-01-awan-a` |
 | **Started** | 10/5/2026, 10:02:18 AM |
-| **Last Updated** | 11/11/2026, 9:47:30 AM |
-| **Messages** | 676 |
+| **Last Updated** | 11/11/2026, 9:51:56 AM |
+| **Messages** | 680 |
 
 ---
 
@@ -9730,6 +9730,63 @@ FAILED tests/test_model.py::test_numpy_integer_settings_still_build[grass_energy
 ```
 
 </details>
+
+
+---
+
+## User <sup>11/11/2026, 9:47:35 AM</sup>
+
+<details>
+<summary>Tool Result</summary>
+
+```
+959:Expected: 67 passed (model and environment tests plus the 29 issue-tracker tests).
+70 passed in 2.89s
+2 open · 15 done · 1 parked  (scripts/issues --all to list them)
+8b9c88b Issue 16: close; note it in Task 5's plans (Task 6 suite now 73)
+0b05f6b Issue 16 (green): SheepGrass rejects non-integer settings clearly
+5aba96d Issue 16 (red): non-integer settings must give a clear error
+## main...origin/main [ahead 3]
+```
+
+</details>
+
+
+---
+
+## Assistant <sup>11/11/2026, 9:47:43 AM</sup>
+
+
+---
+
+## Assistant <sup>11/11/2026, 9:47:43 AM</sup>
+
+Issue #16 is fixed and closed. Giving the model a decimal for `regrowth_time` or `grass_energy` now fails with a clear error that names the setting:
+```
+ValueError: grass_energy must be an integer, not 2.5
+```
+
+**Decision:** whole numbers only (option a). [The sheep-grass spec](docs/superpowers/specs/2026-09-23-sheep-grass-model-design.md) now says both settings must be integers.
+
+**Two things I found before writing the test:**
+- **`3.0` crashed too, not just `2.5`.** Python 3.12's `randint` refuses any decimal value, so the rule has to be "an integer" rather than "a value with nothing after the decimal point".
+- **numpy integers such as `np.int64(4)` worked, and still do.** A simple `isinstance(x, int)` check would have broken them. The code uses `operator.index` instead, the same test `randint` itself applies.
+
+**The commits:**
+1. **Red (`5aba96d`):** six new tests in [tests/test_model.py](tests/test_model.py). The four decimal cases (`2.5` and `3.0` for each setting) failed with the old `TypeError`. The two numpy cases already passed.
+2. **Green (`0b05f6b`):** the check in [predprey/model.py](predprey/model.py). All 21 model tests pass, and `scripts/test` gives 70 passed.
+3. **Close (`8b9c88b`):** #16 is closed, with both commits recorded. [Today's plan](docs/superpowers/plans/2026-11-11-work-session.md) shows ✅. Task 5's plan files note the added tests, and the master plan now expects Task 6's suite to total 73.
+
+**Proving the numpy tests matter:** in a scratch copy I swapped in the `isinstance` version, and exactly those 2 tests failed.
+
+Two issues are still open: #4 (`gh` in the container) and #17 (the starting-energy test). Nothing is pushed yet; three commits are waiting, and the last one is green. Should I push?
+
+
+---
+
+## User <sup>11/11/2026, 9:51:56 AM</sup>
+
+leave the other two issues and you can push
 
 
 ---
