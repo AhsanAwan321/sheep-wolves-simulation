@@ -24,9 +24,19 @@ not a whole number, instead of a `TypeError` from deep inside `randint`.
   for `2.5` without the check and passes with it; a test shows `np.int64`
   values still build.
 
+### 2. Sheep-grass Task 6: headless run (added 2026-11-11, after #16)
+
+- **What:** `run.py` with `run(model, steps)` and a printed 200-step run at
+  `rng=42`; a test that grass keeps the sheep alive but limited; the
+  answer to the spec's open question about the defaults, from the run.
+- **Source of truth:** the sheep-grass spec and Task 6 of the master plan.
+  Working file: `docs/superpowers/plans/2026-11-11-sheep-grass-task-6.md`.
+- **Done when:** Task 6's 3 tests pass, `scripts/test` 73 passed, the spec's
+  open question is answered with the run's real numbers (the student reads
+  the run), and the spec is marked implemented.
+
 ## Out of scope today
 
-- Sheep-grass Task 6 (headless run).
 - Issues #4 (`gh`, needs a rebuild) and #17 (starting-energy range test).
 
 ## Rules

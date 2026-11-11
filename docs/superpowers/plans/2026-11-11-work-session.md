@@ -13,6 +13,7 @@
 | | Item | Done | Commits |
 |---|---|---|---|
 | ✅ | 1. Issue #16: integer settings | 2026-11-11 | 5aba96d (red), 0b05f6b (green), close commit after |
+| ⬜ | 2. Sheep-grass Task 6: headless run (added 2026-11-11) | | |
 
 ---
 
@@ -54,3 +55,10 @@ Expected: 4 failed (the rejection tests: `TypeError`, not `ValueError`), 17 pass
 with `import operator` at the top. Run: `python -m pytest tests/test_model.py -q` → 21 passed; `scripts/test` → 70 passed. Commit (green).
 - [x] **Step 4: Mutation check.** Result: with `isinstance(value, int)`, exactly the 2 numpy tests fail (19 passed). In a scratch copy, replace `operator.index(value)` with `if not isinstance(value, int): raise TypeError` → the numpy tests fail. Record the result.
 - [x] **Step 5: Records.** Close #16. Add a note to Task 5 in the master plan and its working file (6 tests added after the task; whole-suite count for Task 6 becomes 73). Update the row above.
+
+### Item 2: Sheep-grass Task 6 (added 2026-11-11)
+
+- [x] **Step 1:** Create `docs/superpowers/plans/2026-11-11-sheep-grass-task-6.md`; dry-run (3 pass; the check fails when grass is never used up); fix Step 8's CI count (27 → 73).
+- [ ] **Step 2:** Work Task 6's Steps 1–4 in that file: failing tests (`No module named 'run'`), then `run.py`.
+- [ ] **Step 3:** Show the student `python run.py` (Step 5) and record their reading in the spec (Step 6).
+- [ ] **Step 4:** Mark Task 6 ✅ in the working file and the master plan; ask before pushing.

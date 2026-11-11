@@ -19,7 +19,7 @@
 | ✅ | 3. Sheep move, eat and starve ([working file](2026-10-14-sheep-grass-task-3.md)) | 2026-10-14 | ff15d83 |
 | ✅ | 4. Sheep reproduce ([working file](2026-10-28-sheep-grass-task-4.md)) | 2026-10-28 | 2230bcd |
 | ✅ | 5. The SheepGrass model ([working file](2026-11-04-sheep-grass-task-5.md)) | 2026-11-04 | 800ab6b |
-| ⬜ | 6. Headless run and the grass-limits-sheep check | | |
+| ⬜ | 6. Headless run and the grass-limits-sheep check ([working file](2026-11-11-sheep-grass-task-6.md)) | | |
 
 **Keeping this up to date:** as each step is finished, tick its box
 (`- [ ]` → `- [x]`). When a task's tests pass, change its row here to ✅ and
@@ -872,6 +872,8 @@ for Task 6 is six higher (73).
 
 ### Task 6: Headless run and the grass-limits-sheep check
 
+**Working file:** `docs/superpowers/plans/2026-11-11-sheep-grass-task-6.md`. Tick steps in both files.
+
 **Note (2026-11-04, from the Task 5 pre-review):** with the default parameters, seeds 1–40 all keep sheep alive for 200 steps, but several runs dip to 6–8 sheep (rng=42: low 8, high 101). The defaults are close to dying out; say so in the spec's *Open questions* in Step 6.
 
 **Files:**
@@ -970,4 +972,4 @@ git add run.py tests/test_run.py docs/superpowers/specs/2026-09-23-sheep-grass-m
 git commit -m "Add headless run.py; check that grass limits the sheep"
 git push origin main   # ask the student first
 ```
-Then check the Actions tab: CI should be green with 27 tests.
+Then check the Actions tab: CI should be green with 73 tests.
