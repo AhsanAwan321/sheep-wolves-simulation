@@ -1,0 +1,38 @@
+# Work session 2026-11-11: whole-number settings (issue #16)
+
+**Date:** 2026-11-11
+**Status:** approved 2026-11-11 (the student: "Yup that's fine we can work on this issue", after option (a) was recommended)
+**Plan:** `docs/superpowers/plans/2026-11-11-work-session.md` (progress is tracked there)
+**Previous session:** `2026-11-04-work-session-design.md` (all items done; nothing carried over)
+
+## Goal
+
+Close issue #16: give a clear error when `regrowth_time` or `grass_energy` is
+not a whole number, instead of a `TypeError` from deep inside `randint`.
+
+## Items
+
+### 1. Issue #16: `regrowth_time` and `grass_energy` must be integers
+
+- **Decision (option a):** both settings are counts (steps, energy points), so
+  both must be integers. `SheepGrass` raises `ValueError` naming the setting
+  for anything else, including `2.5` and `3.0`.
+- **Keep working:** integer-like values such as numpy's `np.int64(4)`, which
+  build today. The check uses `operator.index` (what `randint` itself
+  accepts), not `isinstance(x, int)`.
+- **Done when:** the sheep-grass spec says both are integers; a test fails
+  for `2.5` without the check and passes with it; a test shows `np.int64`
+  values still build.
+
+## Out of scope today
+
+- Sheep-grass Task 6 (headless run).
+- Issues #4 (`gh`, needs a rebuild) and #17 (starting-energy range test).
+
+## Rules
+
+- Tests first, watched failing; `scripts/test` passes before anything is
+  marked done.
+- Problems found along the way that aren't fixed in the same change are logged
+  as issues.
+- Push only when the student says so.

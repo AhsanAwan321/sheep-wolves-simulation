@@ -146,3 +146,19 @@ def test_sheep_act_in_a_new_random_order_each_step(monkeypatch):
     both = set(first) & set(second)
     assert len(both) > 1
     assert [u for u in first if u in both] != [u for u in second if u in both]
+
+
+@pytest.mark.parametrize("setting", ["regrowth_time", "grass_energy"])
+@pytest.mark.parametrize("value", [2.5, 3.0])
+def test_non_integer_settings_are_rejected(setting, value):
+    # Issue #16: both are counts. Without a check, randint raises a TypeError
+    # that doesn't name the setting.
+    with pytest.raises(ValueError, match=setting):
+        SheepGrass(**{setting: value}, rng=1)
+
+
+@pytest.mark.parametrize("setting", ["regrowth_time", "grass_energy"])
+def test_numpy_integer_settings_still_build(setting):
+    # Issue #16: the check must not reject integer-like values such as numpy's.
+    numpy = pytest.importorskip("numpy")
+    SheepGrass(**{setting: numpy.int64(4)}, rng=1)

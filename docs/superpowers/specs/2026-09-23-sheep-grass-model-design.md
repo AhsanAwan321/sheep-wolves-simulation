@@ -117,6 +117,11 @@ to regrow (decided 2026-11-04, issue #6). `SheepGrass` raises `ValueError`
 for a `regrowth_time` below 1. Otherwise 0 would silently behave like 1 for
 eaten grass, and starting countdowns (`randint(1, regrowth_time)`) would crash.
 
+`regrowth_time` and `grass_energy` must be integers: they count steps and
+energy points (decided 2026-11-11, issue #16). `SheepGrass` raises
+`ValueError` naming the setting for anything else, including `2.5` and `3.0`.
+Integer-like values such as numpy integers are accepted.
+
 Initial sheep go on random cells with energy drawn from
 `[1, 2 * grass_energy]`. If `2 * grass_energy` is below 1, sheep start with
 energy 1.
