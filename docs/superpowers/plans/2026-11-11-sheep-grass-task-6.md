@@ -43,7 +43,7 @@
 - Consumes: `SheepGrass`, `count_sheep`.
 - Produces: `run.run(model, steps: int) -> pandas.DataFrame` (steps until `steps` or until `model.running` is `False`, returns the data table); `python run.py` prints the last 10 rows of a 200-step run with `rng=42`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `tests/test_run.py`:
 ```python
@@ -69,12 +69,12 @@ def test_grass_keeps_sheep_alive_but_limited():
     assert table["Sheep"].max() <= 1000
 ```
 
-- [ ] **Step 2: Run the tests to confirm they fail**
+- [x] **Step 2: Run the tests to confirm they fail**
 
 Run: `python -m pytest tests/test_run.py -v`
 Expected: FAIL with `ModuleNotFoundError: No module named 'run'`.
 
-- [ ] **Step 3: Implement run.py**
+- [x] **Step 3: Implement run.py**
 
 `run.py`:
 ```python
@@ -96,7 +96,7 @@ if __name__ == "__main__":
     print(table.tail(10))
 ```
 
-- [ ] **Step 4: Run the tests to confirm they pass**
+- [x] **Step 4: Run the tests to confirm they pass**
 
 Run: `python -m pytest tests/test_run.py -v`
 Expected: 3 passed.

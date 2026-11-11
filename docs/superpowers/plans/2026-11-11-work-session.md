@@ -59,6 +59,6 @@ with `import operator` at the top. Run: `python -m pytest tests/test_model.py -q
 ### Item 2: Sheep-grass Task 6 (added 2026-11-11)
 
 - [x] **Step 1:** Create `docs/superpowers/plans/2026-11-11-sheep-grass-task-6.md`; dry-run (3 pass; the check fails when grass is never used up); fix Step 8's CI count (27 → 73).
-- [ ] **Step 2:** Work Task 6's Steps 1–4 in that file: failing tests (`No module named 'run'`), then `run.py`.
+- [x] **Step 2:** Work Task 6's Steps 1–4 in that file: failing tests (`No module named 'run'`), then `run.py`.
 - [ ] **Step 3:** Show the student `python run.py` (Step 5) and record their reading in the spec (Step 6).
 - [ ] **Step 4:** Mark Task 6 ✅ in the working file and the master plan; ask before pushing.
