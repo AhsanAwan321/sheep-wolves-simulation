@@ -18,3 +18,12 @@ def test_grass_keeps_sheep_alive_but_limited():
     assert len(table) == 200, "sheep died out before step 200"
     assert table["Sheep"].iloc[-1] > 0
     assert table["Sheep"].max() <= 1000
+
+
+def test_default_run_has_a_soft_early_crash():
+    # Decided 2026-11-11: regrowth_time defaults to 15, not 30, so the
+    # starting sheep don't crash to a handful before the grass comes back
+    # (30 gave a low of 8 at rng=42; 15 gives 55). Wolves, added later, will
+    # pull the population down further, so the sheep need the headroom.
+    table = run(SheepGrass(rng=42), steps=50)
+    assert table["Sheep"].min() >= 40, table["Sheep"].min()
