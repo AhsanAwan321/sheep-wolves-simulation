@@ -19,7 +19,7 @@
 | ✅ | 3. Sheep move, eat and starve ([working file](2026-10-14-sheep-grass-task-3.md)) | 2026-10-14 | ff15d83 |
 | ✅ | 4. Sheep reproduce ([working file](2026-10-28-sheep-grass-task-4.md)) | 2026-10-28 | 2230bcd |
 | ✅ | 5. The SheepGrass model ([working file](2026-11-04-sheep-grass-task-5.md)) | 2026-11-04 | 800ab6b |
-| ⬜ | 6. Headless run and the grass-limits-sheep check ([working file](2026-11-11-sheep-grass-task-6.md)) | | |
+| ✅ | 6. Headless run and the grass-limits-sheep check ([working file](2026-11-11-sheep-grass-task-6.md)) | 2026-11-11 | d9558ec, 79a4b32 |
 
 **Keeping this up to date:** as each step is finished, tick its box
 (`- [ ]` → `- [x]`). When a task's tests pass, change its row here to ✅ and
@@ -42,7 +42,7 @@ here is the one that counts.
 - Randomness only through the model's generator (`self.random` / `agent.random`), seeded with `rng=<int>`. Never `import random` in model code. Mesa 3.5 deprecates `seed=`; use `rng=`.
 - `scripts/test` is the one test command; it must exit non-zero when a test fails.
 - Grid: `OrthogonalMooreGrid`, `torus=True`, default capacity (unlimited agents per cell).
-- Defaults: 20×20 grid, 100 sheep, `grass_energy=4`, `regrowth_time=30`, `reproduce_chance=0.04`.
+- Defaults: 20×20 grid, 100 sheep, `grass_energy=4`, `regrowth_time=30`, `reproduce_chance=0.04`. (2026-11-11: `regrowth_time` default changed to 15 in Task 6, `79a4b32`; the code blocks in Tasks 2–5 show 30 as they were written.)
 - Do not change the three environment invariants (see `.devcontainer/README.md`). Run `bash .devcontainer/verify.sh` after touching `.devcontainer/`.
 - Commit `.claude/project/` and `.cc-history/` with each commit. Push to `main` only when the student says so (the plan pushes at the end of Tasks 1 and 6).
 
@@ -870,7 +870,7 @@ for Task 6 is six higher (73).
 
 ---
 
-### Task 6: Headless run and the grass-limits-sheep check
+### Task 6: Headless run and the grass-limits-sheep check ✅
 
 **Working file:** `docs/superpowers/plans/2026-11-11-sheep-grass-task-6.md`. Tick steps in both files.
 
@@ -945,12 +945,12 @@ Expected: 3 passed.
 
 If `test_grass_keeps_sheep_alive_but_limited` fails, that is a finding about the parameters, not a coding bug to hide. Stop and show the student the output of `python run.py` and the failing numbers. The student decides whether to change the defaults (and the spec) or the check.
 
-- [ ] **Step 5: Look at the run**
+- [x] **Step 5: Look at the run**
 
 Run: `python run.py`
 Expected: a 10-row table, steps 190–199, with `Sheep` and `Grass` columns. Show it to the student: does the sheep count level off, swing, or drift?
 
-- [ ] **Step 6: Record the answer in the spec**
+- [x] **Step 6: Record the answer in the spec**
 
 In the spec's *Open questions* section, replace the bullet with what `python run.py` showed, e.g.:
 ```markdown
@@ -960,16 +960,25 @@ In the spec's *Open questions* section, replace the bullet with what `python run
 ```
 using the real numbers from Step 5, and change the spec's status line to `**Status:** implemented 2026-MM-DD` with the real date.
 
-- [ ] **Step 7: Run the whole suite**
+**What happened at Steps 5–6 (2026-11-11):** the student read the run (sheep crash
+to 8 by step 24 at `rng=42`) and asked for a softer crash. In a scratch copy, more
+starting grass made it worse and faster regrowth softened it most; the student
+chose `regrowth_time` 15 (`79a4b32`), with wolves in mind. A fourth test,
+`test_default_run_has_a_soft_early_crash` (sheep ≥ 40 for the first 50 steps at
+`rng=42`), was committed failing first (`db85922`, low 8) and passes with 15
+(low 55). So Step 4 has 4 tests and Step 7 74 passed. The spec's open question is
+answered with both runs.
+
+- [x] **Step 7: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 73 passed (model and environment tests plus the 29 issue-tracker tests).
+Expected: 73 passed (model and environment tests plus the 29 issue-tracker tests); 74 after the soft-crash test.
 
-- [ ] **Step 8: Commit and push**
+- [x] **Step 8: Commit and push**
 
 ```bash
 git add run.py tests/test_run.py docs/superpowers/specs/2026-09-23-sheep-grass-model-design.md .claude/project .cc-history
 git commit -m "Add headless run.py; check that grass limits the sheep"
 git push origin main   # ask the student first
 ```
-Then check the Actions tab: CI should be green with 73 tests.
+Then check the Actions tab: CI should be green with 73 tests (74 after the soft-crash test).

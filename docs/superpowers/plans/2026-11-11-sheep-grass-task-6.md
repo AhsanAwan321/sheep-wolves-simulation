@@ -1,5 +1,7 @@
 # Sheep-Grass Task 6: Headless run and the grass-limits-sheep check
 
+**Status:** ✅ done 2026-11-11, commits `d9558ec`, `db85922` (red), `79a4b32`; `scripts/test` 74 passed. The sheep-grass plan is complete.
+
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans (or superpowers:subagent-driven-development) for this task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
 **Goal:** `run.py`: a `run(model, steps)` function that steps the model until `steps` or until the sheep die out and returns the data table, and `python run.py`, which prints the last 10 rows of a 200-step run with `rng=42`. A test checks that grass keeps the sheep alive but limited.
@@ -30,7 +32,7 @@
 
 ---
 
-### Task 6: Headless run and the grass-limits-sheep check
+### Task 6: Headless run and the grass-limits-sheep check ✅
 
 **Note (2026-11-04, from the Task 5 pre-review):** with the default parameters, seeds 1–40 all keep sheep alive for 200 steps, but several runs dip to 6–8 sheep (rng=42: low 8, high 101). The defaults are close to dying out; say so in the spec's *Open questions* in Step 6.
 
@@ -103,12 +105,12 @@ Expected: 3 passed.
 
 If `test_grass_keeps_sheep_alive_but_limited` fails, that is a finding about the parameters, not a coding bug to hide. Stop and show the student the output of `python run.py` and the failing numbers. The student decides whether to change the defaults (and the spec) or the check.
 
-- [ ] **Step 5: Look at the run**
+- [x] **Step 5: Look at the run**
 
 Run: `python run.py`
 Expected: a 10-row table, steps 190–199, with `Sheep` and `Grass` columns. Show it to the student: does the sheep count level off, swing, or drift?
 
-- [ ] **Step 6: Record the answer in the spec**
+- [x] **Step 6: Record the answer in the spec**
 
 In the spec's *Open questions* section, replace the bullet with what `python run.py` showed, e.g.:
 ```markdown
@@ -118,16 +120,25 @@ In the spec's *Open questions* section, replace the bullet with what `python run
 ```
 using the real numbers from Step 5, and change the spec's status line to `**Status:** implemented 2026-MM-DD` with the real date.
 
-- [ ] **Step 7: Run the whole suite**
+**What happened at Steps 5–6 (2026-11-11):** the student read the run (sheep crash
+to 8 by step 24 at `rng=42`) and asked for a softer crash. In a scratch copy, more
+starting grass made it worse and faster regrowth softened it most; the student
+chose `regrowth_time` 15 (`79a4b32`), with wolves in mind. A fourth test,
+`test_default_run_has_a_soft_early_crash` (sheep ≥ 40 for the first 50 steps at
+`rng=42`), was committed failing first (`db85922`, low 8) and passes with 15
+(low 55). So Step 4 has 4 tests and Step 7 74 passed. The spec's open question is
+answered with both runs.
+
+- [x] **Step 7: Run the whole suite**
 
 Run: `scripts/test`
-Expected: 73 passed (model and environment tests plus the 29 issue-tracker tests).
+Expected: 73 passed (model and environment tests plus the 29 issue-tracker tests); 74 after the soft-crash test.
 
-- [ ] **Step 8: Commit and push**
+- [x] **Step 8: Commit and push**
 
 ```bash
 git add run.py tests/test_run.py docs/superpowers/specs/2026-09-23-sheep-grass-model-design.md .claude/project .cc-history
 git commit -m "Add headless run.py; check that grass limits the sheep"
 git push origin main   # ask the student first
 ```
-Then check the Actions tab: CI should be green with 73 tests.
+Then check the Actions tab: CI should be green with 73 tests (74 after the soft-crash test).

@@ -13,7 +13,7 @@
 | | Item | Done | Commits |
 |---|---|---|---|
 | ✅ | 1. Issue #16: integer settings | 2026-11-11 | 5aba96d (red), 0b05f6b (green), close commit after |
-| ⬜ | 2. Sheep-grass Task 6: headless run (added 2026-11-11) | | |
+| ✅ | 2. Sheep-grass Task 6: headless run (added 2026-11-11) | 2026-11-11 | d9558ec, db85922 (red), 79a4b32 |
 
 ---
 
@@ -60,5 +60,10 @@ with `import operator` at the top. Run: `python -m pytest tests/test_model.py -q
 
 - [x] **Step 1:** Create `docs/superpowers/plans/2026-11-11-sheep-grass-task-6.md`; dry-run (3 pass; the check fails when grass is never used up); fix Step 8's CI count (27 → 73).
 - [x] **Step 2:** Work Task 6's Steps 1–4 in that file: failing tests (`No module named 'run'`), then `run.py`.
-- [ ] **Step 3:** Show the student `python run.py` (Step 5) and record their reading in the spec (Step 6).
-- [ ] **Step 4:** Mark Task 6 ✅ in the working file and the master plan; ask before pushing.
+- [x] **Step 3:** Show the student `python run.py` (Step 5) and record their reading in the spec (Step 6).
+- [x] **Step 4:** Mark Task 6 ✅ in the working file and the master plan; ask before pushing.
+
+Steps 3 in detail: the student wanted a softer early crash. Three ways to add
+grass were compared in a scratch copy over 20 seeds; the student chose
+`regrowth_time` 15 (with wolves coming). Red test `db85922`, default change
+`79a4b32`; `scripts/test` 74 passed.

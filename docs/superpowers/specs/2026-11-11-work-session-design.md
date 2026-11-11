@@ -35,6 +35,12 @@ not a whole number, instead of a `TypeError` from deep inside `randint`.
   open question is answered with the run's real numbers (the student reads
   the run), and the spec is marked implemented.
 
+## Revisions (2026-11-11)
+
+- **Item 2:** after reading the run, the student asked for a softer early
+  crash: `regrowth_time` default 30 → 15, pinned by a fourth Task 6 test.
+  `scripts/test` 74 passed (not 73). The sheep-grass plan is complete.
+
 ## Out of scope today
 
 - Issues #4 (`gh`, needs a rebuild) and #17 (starting-energy range test).

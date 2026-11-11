@@ -1,7 +1,7 @@
 # Sheep and grass: the first predator-prey slice
 
 **Date:** 2026-09-23
-**Status:** approved 2026-09-23
+**Status:** implemented 2026-11-11
 
 ## Goal
 
@@ -188,5 +188,14 @@ column, and wolves act after sheep in `step()`.
 
 ## Open questions
 
-- Are the default parameters any good? Settled by running `run.py` and
-  looking at the table, then revising this spec.
+- Are the default parameters any good? Answered 2026-11-11 by running
+  `run.py`. With the first defaults (`regrowth_time` 30) and `rng=42`, the
+  sheep crashed from 98 to 8 by step 24, recovered to about 50 around steps
+  120-140, and levelled off at about 25 (197 of 400 patches grown). Grass
+  limited the sheep as intended, but the early crash was too deep for the
+  student, so `regrowth_time` became 15 (see the parameter notes). With 15
+  and `rng=42`: a low of 55 in the first 50 steps, then the sheep swing
+  between about 65 and 90 and are at 89 at step 199 (120 patches grown).
+  Over seeds 1-20: none die out, median early low 52, median settled level
+  80, peak about 100. Pinned by `test_default_run_has_a_soft_early_crash`.
+  Other defaults kept.
