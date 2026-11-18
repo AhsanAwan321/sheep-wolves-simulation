@@ -14,6 +14,7 @@
 |---|---|---|---|
 | ✅ | 1. Wolves spec | 2026-11-18 | 6c55a11 (draft), approval commit after |
 | ✅ | 2. Commit the `.superpowers/` ignore line | 2026-11-18 | 6c55a11 |
+| ⬜ | 3. Wolves implementation plan (added 2026-11-18) | | |
 
 ---
 
@@ -27,3 +28,8 @@
 ### Item 2: `.gitignore`
 
 - [x] **Step 1:** Commit `.superpowers/` in `.gitignore` with this session's docs.
+
+### Item 3: Wolves implementation plan (added 2026-11-18)
+
+- [x] **Step 1:** Write `docs/superpowers/plans/2026-11-18-wolves.md` (4 tasks). Dry-run outside the repository: 115 tests, 114 pass with the starting `WOLF_RUN`; the `rng=42` example run has only 1 boom, and the starting values pass 16 of seeds 1–20 but only 24 of seeds 21–60. So Task 4 tunes before pinning, also judges seeds 21–60, and the student picks the values.
+- [ ] **Step 2:** The student reviews the plan and picks how it is executed.
