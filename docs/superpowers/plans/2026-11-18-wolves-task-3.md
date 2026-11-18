@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans for this task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+**Status:** ✅ done 2026-11-18, commit `7e8b8a6`.
+
 **Master plan:** `docs/superpowers/plans/2026-11-18-wolves.md`, Task 3. This file is the working copy of that task. Any change to the steps here is made in the master plan too, in the same commit; tick steps in both. The master plan's progress table is the one that counts.
 
 **Spec:** `docs/superpowers/specs/2026-11-18-wolves-design.md`
@@ -28,7 +30,7 @@
 
 ---
 
-### Task 3: Wolves in the model, and `WOLF_RUN`
+### Task 3: Wolves in the model, and `WOLF_RUN` ✅
 
 **Files:**
 - Modify: `predprey/model.py`
@@ -44,7 +46,7 @@
   - `count_wolves(model) -> int`; data table columns `Sheep`, `Wolves`, `Grass` in that order.
   - `WOLF_RUN`: module-level dict with the values in *Global Constraints*.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Edit `test_data_table_has_one_row_per_step`: `["Sheep", "Wolves", "Grass"]`. Append (importing `Wolf` and `WOLF_RUN`):
 
@@ -60,15 +62,15 @@ Edit `test_data_table_has_one_row_per_step`: `["Sheep", "Wolves", "Grass"]`. App
 | `test_same_rng_gives_identical_runs_with_wolves` | `SheepGrass(**WOLF_RUN, rng=…)`, 120 steps | rng 1 twice equal; rng 1 and 2 differ; `Wolves` max > 0 |
 | `test_wolf_settings_are_checked` (parametrized) | `(wolf_gain, 2.5)`, `(wolf_gain, 0)`, `(initial_wolves, 2.5)`, `(initial_wolves, -1)`, `(wolves_arrive, 2.5)`, `(wolves_arrive, -1)` | `pytest.raises(ValueError, match=setting)` |
 
-- [ ] **Step 2: Run them to confirm they fail**
+- [x] **Step 2: Run them to confirm they fail**
 
 Run: `python -m pytest tests/test_model.py -q`
 Expected: collection fails (`cannot import name 'WOLF_RUN'`). With that name present but nothing else, the column test and all 14 new tests fail (the model doesn't accept the wolf settings yet). *(Corrected 2026-11-18: first written as "all but two".)*
 
-- [ ] **Step 3: Implement** per the Interfaces block.
+- [x] **Step 3: Implement** per the Interfaces block.
 
-- [ ] **Step 4: Run everything**
+- [x] **Step 4: Run everything**
 
 Run: `scripts/test` → 102 passed. Also `python run.py` still prints the sheep-only run (now with a `Wolves` column of 0).
 
-- [ ] **Step 5: Commit** — `Add wolves to the model: arrival, step order, Wolves column, WOLF_RUN`.
+- [x] **Step 5: Commit** — `Add wolves to the model: arrival, step order, Wolves column, WOLF_RUN`.
