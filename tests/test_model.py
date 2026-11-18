@@ -1,7 +1,7 @@
 import pytest
 
-from predprey.agents import GrassPatch, Sheep
-from predprey.model import SheepGrass, count_grown_grass, count_sheep
+from predprey.agents import GrassPatch, Sheep, Wolf
+from predprey.model import WOLF_RUN, SheepGrass, count_grown_grass, count_sheep
 
 
 def test_construction_places_sheep_and_one_grass_per_cell():
@@ -28,7 +28,7 @@ def test_data_table_has_one_row_per_step():
         model.step()
     table = model.datacollector.get_model_vars_dataframe()
     assert len(table) == 5
-    assert list(table.columns) == ["Sheep", "Grass"]
+    assert list(table.columns) == ["Sheep", "Wolves", "Grass"]
 
 
 def test_grass_column_counts_grown_patches():
@@ -179,3 +179,82 @@ def test_sheep_only_run_is_unchanged():
     table = table_after(SheepGrass(rng=42), 40)
     assert table["Sheep"].tolist() == SHEEP_ONLY_RNG42_SHEEP
     assert table["Grass"].tolist() == SHEEP_ONLY_RNG42_GRASS
+
+
+def test_wolf_settings_do_nothing_without_wolves():
+    model = SheepGrass(wolves_arrive=0, wolf_gain=99, wolf_reproduce=1.0, rng=42)
+    table = table_after(model, 40)
+    assert table["Sheep"].tolist() == SHEEP_ONLY_RNG42_SHEEP
+    assert table["Grass"].tolist() == SHEEP_ONLY_RNG42_GRASS
+    assert set(table["Wolves"]) == {0}
+
+
+def test_wolves_arrive_at_the_set_step():
+    model = SheepGrass(width=5, height=5, initial_sheep=0, initial_wolves=4,
+                       wolves_arrive=3, wolf_gain=50, wolf_reproduce=0.0, rng=1)
+    assert table_after(model, 5)["Wolves"].tolist() == [0, 0, 0, 4, 4]
+
+
+def test_wolves_can_arrive_at_step_zero():
+    model = SheepGrass(width=5, height=5, initial_sheep=0, initial_wolves=4,
+                       wolves_arrive=0, wolf_gain=50, wolf_reproduce=0.0, rng=1)
+    assert table_after(model, 1)["Wolves"].tolist() == [4]
+
+
+def test_wolves_arriving_after_the_run_ends_never_appear():
+    model = SheepGrass(initial_wolves=5, wolves_arrive=1000, rng=1)
+    assert set(table_after(model, 30)["Wolves"]) == {0}
+
+
+def test_released_wolves_start_with_energy_between_1_and_twice_wolf_gain():
+    model = SheepGrass(initial_wolves=50, wolf_gain=3, rng=1)
+    model.release_wolves()
+    energies = [w.energy for w in model.agents_by_type[Wolf]]
+    assert len(energies) == 50
+    assert all(1 <= e <= 6 for e in energies)
+    assert len(set(energies)) > 1
+
+
+def test_sheep_step_before_wolves_within_a_step(monkeypatch):
+    order = []
+    for kind in (Sheep, Wolf):
+        original = kind.step
+        def recording(self, original=original):
+            order.append(type(self).__name__)
+            original(self)
+        monkeypatch.setattr(kind, "step", recording)
+    model = SheepGrass(width=5, height=5, initial_sheep=10, initial_wolves=5,
+                       wolves_arrive=0, reproduce_chance=0.0, wolf_reproduce=0.0, rng=1)
+    model.step()
+    assert "Wolf" in order
+    first_wolf = order.index("Wolf")
+    assert set(order[:first_wolf]) == {"Sheep"}
+    assert set(order[first_wolf:]) == {"Wolf"}
+
+
+def test_cub_does_not_act_in_the_step_it_is_born():
+    model = SheepGrass(width=3, height=3, initial_sheep=0, initial_wolves=1,
+                       wolves_arrive=0, wolf_gain=50, wolf_reproduce=1.0, rng=1)
+    model.step()
+    pack = list(model.agents_by_type[Wolf])
+    assert len(pack) == 2
+    assert pack[0].energy == pack[1].energy
+
+
+def test_same_rng_gives_identical_runs_with_wolves():
+    def run(rng):
+        return table_after(SheepGrass(**WOLF_RUN, rng=rng), 120)
+
+    assert run(1).equals(run(1))
+    assert not run(1).equals(run(2))
+    assert run(1)["Wolves"].max() > 0
+
+
+@pytest.mark.parametrize(
+    "setting, value",
+    [("wolf_gain", 2.5), ("wolf_gain", 0), ("initial_wolves", 2.5),
+     ("initial_wolves", -1), ("wolves_arrive", 2.5), ("wolves_arrive", -1)],
+)
+def test_wolf_settings_are_checked(setting, value):
+    with pytest.raises(ValueError, match=setting):
+        SheepGrass(**{setting: value}, rng=1)
