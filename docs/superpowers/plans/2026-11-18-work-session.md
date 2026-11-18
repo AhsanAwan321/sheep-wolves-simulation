@@ -12,8 +12,8 @@
 
 | | Item | Done | Commits |
 |---|---|---|---|
-| ⬜ | 1. Wolves spec | | |
-| ⬜ | 2. Commit the `.superpowers/` ignore line | | |
+| ✅ | 1. Wolves spec | 2026-11-18 | 6c55a11 (draft), approval commit after |
+| ✅ | 2. Commit the `.superpowers/` ignore line | 2026-11-18 | 6c55a11 |
 
 ---
 
@@ -22,8 +22,8 @@
 - [x] **Step 1:** Brainstorm with the student (carried on from 2026-11-11): sheep settle first, then wolves; a dramatic cycle; example B chosen from four real runs; 30×30 field with 225 sheep; success = ≥2 wolf booms, sheep swing below half, both alive at step 500, in ≥15 of 20 seeds.
 - [x] **Step 2:** Draft `docs/superpowers/specs/2026-11-18-wolves-design.md`.
 - [x] **Step 3:** Builder check by a fresh reviewer. It asked (1) whether the spec is approved (answered: the student's review is next) and (2) exactly how a wolf boom is counted. (2) was settled as Claude's call: the experiment's counter, written out with worked examples; the "median 2.25" was really an average and is corrected. Re-checked with that counter: the starting values pass 16 of 20 seeds. Nothing left for the student but approval.
-- [ ] **Step 4:** Student approves the spec; commit; then the implementation plan (writing-plans).
+- [x] **Step 4:** Student approves the spec (calls 1–5 approved; existing tests must not be affected, so the model's defaults stay and the wolves get their own settings, `WOLF_RUN`). Commit. The implementation plan (writing-plans) is next.
 
 ### Item 2: `.gitignore`
 
-- [ ] **Step 1:** Commit `.superpowers/` in `.gitignore` with this session's docs.
+- [x] **Step 1:** Commit `.superpowers/` in `.gitignore` with this session's docs.

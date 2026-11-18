@@ -1,7 +1,7 @@
 # Wolves: a dramatic predator-prey cycle
 
 **Date:** 2026-11-18
-**Status:** draft, awaiting the student's review
+**Status:** approved 2026-11-18 (the student approved Claude's calls 1–5 and asked that the existing tests not be affected; the wolves therefore got their own settings, `WOLF_RUN`, "That's fine")
 **Builds on:** `docs/superpowers/specs/2026-09-23-sheep-grass-model-design.md`
 (implemented 2026-11-11), whose *Extending to wolves* section this spec
 fulfils.
@@ -34,7 +34,7 @@ up gradually by eating, rather than flooding in.
 1. Wolves that move, get hungry, eat sheep, starve and breed, following the
    same loop as sheep.
 2. Wolves arrive after the sheep settle: a few of them, at a set step.
-3. With the defaults, runs show repeating big swings that last 500 steps (the
+3. With the wolves run's settings (`WOLF_RUN`), runs show repeating big swings that last 500 steps (the
    three checks in *Success*), pinned by a test.
 4. `python run.py` shows a `Wolves` column next to `Sheep` and `Grass`.
 5. Everything that works today keeps working: the sheep-only model is still
@@ -92,26 +92,40 @@ The existing `SheepGrass` model gains wolves. *(Claude's call: keep the class
 name rather than rename it, so `run.py`, the tests and the plans don't churn;
 a rename can come later.)*
 
+**The model's defaults don't change (the student's decision, 2026-11-18).**
+`SheepGrass()` with no settings stays exactly today's sheep-only model:
+20×20, 100 sheep, `grass_energy` 4, `regrowth_time` 15, `reproduce_chance`
+0.04, and **no wolves**. The wolves get their own named set of settings
+instead (below), so the existing tests keep testing the sheep-only model
+untouched.
+
 **New parameters:**
 
 | Parameter | Default | Meaning |
 |---|---|---|
-| `initial_wolves` | 5 | wolves that arrive |
+| `initial_wolves` | 0 | wolves that arrive (0 = the sheep-only model) |
 | `wolves_arrive` | 50 | the step at which they arrive |
-| `wolf_gain` | 12 (to tune) | energy a wolf gains per sheep eaten |
-| `wolf_reproduce` | 0.05 (to tune) | a wolf's chance to breed each step |
+| `wolf_gain` | 12 | energy a wolf gains per sheep eaten |
+| `wolf_reproduce` | 0.05 | a wolf's chance to breed each step |
 
-**Changed defaults (the student approved the bigger field for example B):**
+**The wolves run:** a named set of settings, `WOLF_RUN` in
+`predprey/model.py`, a plain dict passed as `SheepGrass(**WOLF_RUN, rng=…)`.
+`run.py`, the cycle test and (later) the browser view all use it. Tuning
+changes only this dict.
 
-| Parameter | Was | Now | Why |
-|---|---|---|---|
-| `width`, `height` | 20, 20 | 30, 30 | room for enough animals to survive each crash |
-| `initial_sheep` | 100 | 225 | same space per sheep as before |
+| Setting | Value | Why |
+|---|---|---|
+| `width`, `height` | 30, 30 | room for enough animals to survive each crash (the student approved the bigger field for example B) |
+| `initial_sheep` | 225 | same space per sheep as on 20×20 with 100 |
+| `initial_wolves` | 5 | 5 survived far more often than 15 in the experiment |
+| `wolves_arrive` | 50 | the sheep settle first (the student's choice) |
+| `wolf_gain` | 12 (to tune) | Mesa's 20 made wolves overshoot |
+| `wolf_reproduce` | 0.05 (to tune) | Mesa's value |
 
-Other defaults stay: `grass_energy` 4, `regrowth_time` 15,
-`reproduce_chance` 0.04. Checked 2026-11-18 without wolves: 30×30 with 225
-sheep behaves like 20×20 with 100, scaled up (median early low 56% of the
-start, settles around 177, none of 20 seeds die out).
+The sheep and grass settings not listed take the model's defaults. Checked
+2026-11-18 without wolves: 30×30 with 225 sheep behaves like 20×20 with 100,
+scaled up (median early low 56% of the start, settles around 177, none of 20
+seeds die out).
 
 **Arrival:** steps are numbered from 0 (the first `step()` call is step 0,
 and its row in the data table is row 0). At the start of step
@@ -133,14 +147,16 @@ integers (`operator.index`, as for `grass_energy`, issue #16), with
 naming the setting. `wolf_reproduce` is a probability like
 `reproduce_chance` and is not checked, matching it.
 
-**No wolves means no change:** with `initial_wolves=0`, no random draws are
-added, so a run gives exactly the same `Sheep` and `Grass` columns as the
-sheep-only model with the same settings and seed (and a `Wolves` column of 0).
+**No wolves means no change:** with `initial_wolves=0` (the default), no
+random draws are added, so a run gives exactly the same `Sheep` and `Grass`
+columns as today's model with the same settings and seed, plus a `Wolves`
+column of 0. The `Wolves` column is always there, so the table has the same
+shape whatever the settings.
 
 ## Success: what "dramatic but lasting" means
 
-Measured over 500 steps on one fixed list of 20 seeds (1–20), with the
-defaults. A seed **passes** if all three hold:
+Measured over 500 steps on one fixed list of 20 seeds (1–20), with
+`WOLF_RUN`. A seed **passes** if all three hold:
 
 1. **At least 2 wolf booms**, counted over the whole run by this rule
    *(Claude's call; it is the counter the experiment used)*:
@@ -161,22 +177,24 @@ defaults. A seed **passes** if all three hold:
 3. **Both species are alive at step 500.**
 
 **At least 15 of the 20 seeds must pass.** That is the test that pins the
-tuned defaults. It allows some bad luck. Checked 2026-11-18 with the
+tuned `WOLF_RUN` values. It allows some bad luck. Checked 2026-11-18 with the
 experiment's code: the starting values in *The model* pass **16 of 20**, and
 both species are alive at step 500 in all 20 (the 4 failures had 1 boom or a
 sheep swing just short of half). So the bar is reachable without tuning, but
 only just.
 
-`python run.py` shows the 500-step run at `rng=42` (the last 10 rows), and
-that run must be one of the passing kind.
+`python run.py` shows the 500-step `WOLF_RUN` at `rng=42` (the last 10 rows),
+and that run must be one of the passing kind. `run.run(model, steps)` itself
+is unchanged.
 
 ## Tuning
 
-The wolf defaults above already pass *Success*, by one seed (16 of 20 against
+The `WOLF_RUN` values above already pass *Success*, by one seed (16 of 20 against
 15). Tuning means looking for values of `wolf_gain`, `wolf_reproduce`,
 `initial_wolves` and `wolves_arrive` that pass with more room, so a small
 change elsewhere doesn't tip the test over; the grid stays 30×30. If nothing
-does better, the starting values are kept.
+does better, the starting values are kept. Tuning edits `WOLF_RUN` only, never
+the model's defaults.
 
 - A small sweep script, committed, tries combinations over the 20 seeds and
   prints a ranked table, so tuning is "find settings that pass", not
@@ -210,12 +228,12 @@ columns; the settings checks raise `ValueError` naming the setting;
 
 **The cycle:** the *Success* check above.
 
-**Existing tests that assume the 20×20 defaults** keep their meaning by
-either passing the old settings explicitly or scaling their numbers: the
-grown-grass range (120–280 of 400 → about 270–630 of 900), the soft early
-crash (sheep at 40 or more → about 100 or more, before the wolves arrive), the
-alive-but-limited check, and the data-table columns. Which of the two is the
-builder's call per test; none may be loosened to pass.
+**Existing tests stay as they are** (the student's decision): they test the
+sheep-only model, whose defaults don't change. The one exception is
+`test_data_table_has_one_row_per_step`, whose column list gains `Wolves`
+(`["Sheep", "Wolves", "Grass"]`). A new test checks that `SheepGrass()` with
+no settings gives the same `Sheep` and `Grass` columns as before wolves
+existed, for a fixed seed.
 
 **Run time:** the cycle check runs 20 runs of 500 steps on 30×30 (about 10–15
 seconds). `scripts/test` should stay under about 30 seconds in all.
@@ -244,5 +262,4 @@ Not project code. Wolves as above, sheep and grass as today.
 - File layout (where `Wolf` and `Animal` live, the sweep script's place).
 - How the boom counter is written, as long as it gives the worked examples'
   answers in *Success*.
-- Whether each 20×20-era test passes old settings or scales its numbers.
 - The exact tuned wolf values, within *Tuning*.

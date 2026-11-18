@@ -6,8 +6,8 @@
 | **Session ID** | `bd06fbf6-f804-46b2-8d0d-22269838e673` |
 | **Working Dir** | `/workspaces/cs391-01-awan-a` |
 | **Started** | 10/5/2026, 10:02:18 AM |
-| **Last Updated** | 11/18/2026, 9:52:42 AM |
-| **Messages** | 836 |
+| **Last Updated** | 11/18/2026, 10:05:47 AM |
+| **Messages** | 853 |
 
 ---
 
@@ -11910,6 +11910,208 @@ seed 17: booms 3, sheep 88-183, alive True -> PASS
 seed 18: booms 2, sheep 87-185, alive True -> PASS
 seed 19: bo
 ...(truncated)
+```
+
+</details>
+
+
+---
+
+## Assistant <sup>11/18/2026, 9:52:42 AM</sup>
+
+
+---
+
+## Assistant <sup>11/18/2026, 9:52:42 AM</sup>
+
+
+---
+
+## Assistant <sup>11/18/2026, 9:52:56 AM</sup>
+
+<details>
+<summary>Tool: <code>Bash</code></summary>
+
+```json
+{
+  "command": "python3 - <<'EOF'\np='docs/superpowers/specs/2026-11-18-wolves-design.md'; s=open(p).read()\ndef r(a,b):\n    global s; assert s.count(a)==1,a; s=s.replace(a,b)\nr('''1. **At least 2 wolf booms.** A boom is the wolf count rising to a peak of at\n   least 10 and then falling below half of that peak.''','''1. **At least 2 wolf booms**, counted over the whole run by this rule\n   *(Claude's call; it is the counter the experiment used)*:\n   - While rising, track the highest wolf count so far (the peak). When the\n     peak is at least 10 and the count falls below half of it, that is one\n     boom; switch to falling.\n   - While falling, track the lowest count so far (the trough). Only when the\n     count climbs above `2 × trough + 5` does a new rise begin, with the peak\n     starting from that count.\n\n   So a small wobble doesn't count twice. Worked examples:\n   `[2, 10, 4, 11, 5]` is **1** boom (after the fall to 4, 11 is not above\n   2 × 4 + 5 = 13, so the dip to 5 isn't a second boom);\n   `[0, 12, 5, 20, 9]` is **2** booms (12 → 5 is one; 20 is above 15, so a new\n   rise starts, and 20 → 9 is the second).''')\nr('''**At least 15 of the 20 seeds must pass.** That is the test that pins the\ntuned defaults. It allows some bad luck: the experiment's B settings had all 8\nof 8 seeds alive at step 500.''','''**At least 15 of the 20 seeds must pass.** That is the test that pins the\ntuned defaults. It allows some bad luck. Checked 2026-11-18 with the\nexperiment's code: the starting values in *The model* pass **16 of 20**, and\nboth species are alive at step 500 in all 20 (the 4 failures had 1 boom or a\nsheep swing just short of half). So the bar is reachable without tuning, but\nonly just.''')\nr('''The wolf defaults above are a starting point, not the answer. Tuning means\nfinding values of `wolf_gain`, `wolf_reproduce`, `initial_wolves` and\n`wolves_arrive` that pass *Success*; the grid stays 30×30.''','''The wolf defaults above already pass *S
+...(truncated)
+```
+
+</details>
+
+
+---
+
+## User <sup>11/18/2026, 9:52:57 AM</sup>
+
+<details>
+<summary>Tool Result</summary>
+
+```
+6c55a11 Wolves spec (draft) and session 2026-11-18
+```
+
+</details>
+
+
+---
+
+## Assistant <sup>11/18/2026, 9:53:07 AM</sup>
+
+The wolves spec is ready for you to review: [docs/superpowers/specs/2026-11-18-wolves-design.md](docs/superpowers/specs/2026-11-18-wolves-design.md). It's committed as `6c55a11` but not pushed, and marked as a draft until you approve it.
+
+**What it says, in short:**
+- **The goal:** a dramatic cycle that lasts, like example B. Wolves boom, sheep fall hard, wolves crash, sheep bounce back, and it repeats with neither species dying out.
+- **The story of a run:** the sheep have the field alone first, then 5 wolves arrive at step 50.
+- **How a wolf behaves:** the same loop as a sheep. Each step it moves, loses 1 energy, eats one sheep if any are on its cell, starves at 0, and sometimes breeds. The shared part moves into an `Animal` class.
+- **The field:** 30×30 with 225 sheep. Everything else about sheep and grass stays as it is.
+- **Success:** at least 2 wolf booms, the sheep swinging below half their high, and both species alive at step 500, in at least 15 of 20 seeds.
+- **No wolves means no change:** with no wolves, the model behaves exactly as today.
+- **Tuning:** a small sweep script tries wolf settings. If nothing on 30×30 works, I stop and show you before changing anything bigger.
+
+**The reviewer's check:** a fresh reviewer read it as if they had to build from it. They asked one real question: exactly how a "wolf boom" is counted. That was my gap, so I wrote out the exact rule, with examples showing a small wobble doesn't count twice. I also corrected a figure I had mislabelled: the "2.25 booms" in the evidence was an average, not a median.
+
+**The good news from re-checking:** with that rule, B's starting settings already pass your bar, with 16 of 20 seeds passing and both species alive at step 500 in all 20. That's only one seed over the line, so tuning is about finding more room, not rescuing the design.
+
+**The decisions I made myself, so you can check them as you read:**
+1. **The model keeps its name, `SheepGrass`,** rather than being renamed, so `run.py`, the tests and the plans don't all have to change.
+2. **The boom-counting rule:** a boom is the wolves reaching at least 10 and then falling below half that peak. A new boom only starts once they climb back well above the low.
+3. **When the wolves arrive:** they're placed at the start of step 50, before any animal moves, and they act in that same step.
+4. **When the run stops:** the model stops when the sheep are gone. If only the wolves die out, it carries on as a sheep-only run.
+5. **The new settings get the same clear-error checks** as `grass_energy`: whole numbers, with a message naming the setting.
+6. **Old tests written for the 20×20 field** either keep the old settings or scale their numbers. None of them gets loosened.
+
+Read it over, and tell me if you approve or what to change. Once you approve, I'll write the implementation plan.
+
+
+---
+
+## User <sup>11/18/2026, 10:02:40 AM</sup>
+
+i think 1-5 are good, but for the old tests, they won't be used or affected in this new run
+
+
+---
+
+## Assistant <sup>11/18/2026, 10:02:49 AM</sup>
+
+
+---
+
+## Assistant <sup>11/18/2026, 10:02:55 AM</sup>
+
+That's only true if the new run leaves the old settings alone. As the spec is written now, the old tests *would* be affected, because it changes the model's defaults. I checked which tests rely on them:
+- **`test_about_half_the_grass_starts_grown`** builds the default model and expects 120–280 grown patches out of 400. On a 30×30 default there are 900 patches, so it would fail.
+- **`test_default_run_has_a_soft_early_crash`** uses the defaults. It would still pass, but it would be checking 225 sheep against a threshold set for 100.
+- **`test_grass_keeps_sheep_alive_but_limited`** would now run with wolves in it.
+- **`test_data_table_has_one_row_per_step`** expects exactly the columns `Sheep` and `Grass`. A new `Wolves` column changes that regardless of grid size.
+
+There's a way to make what you said true, which I think is what you're after:
+
+**Keep the old model's defaults exactly as they are (20×20, 100 sheep, and 0 wolves by default), and give the wolves run its own settings.**
+- **`SheepGrass()` with no arguments stays the sheep-only model,** byte for byte as today. The old sheep, grass, model and run tests keep testing it, untouched.
+- **The wolf scenario becomes a named set of settings:** 30×30, 225 sheep, and 5 wolves arriving at step 50. `run.py` and the new cycle test use it, and later the browser view would too.
+- **The only old test that changes is the column check,** which gains `Wolves` next to `Sheep` and `Grass`. It reads 0 when there are no wolves. The alternative is showing that column only when wolves exist, but then the table's shape would change depending on the settings, which is messier for the browser view later.
+
+The other option is the current spec's: change the defaults to the wolf scenario, then rewrite or scale the four tests above.
+
+Shall I change the spec to the first option
+
+
+---
+
+## User <sup>11/18/2026, 10:02:55 AM</sup>
+
+[Request interrupted by user]
+
+
+---
+
+## User <sup>11/18/2026, 10:04:59 AM</sup>
+
+so would that be what you're implying to give the wolves their own settings or no?
+
+
+---
+
+## Assistant <sup>11/18/2026, 10:05:01 AM</sup>
+
+
+---
+
+## Assistant <sup>11/18/2026, 10:05:05 AM</sup>
+
+Yes. Giving the wolves their own settings is what I recommend.
+
+**What it means in practice:**
+- **`SheepGrass()` with no settings stays exactly today's sheep-only model:** 20×20, 100 sheep, no wolves. All the old tests keep testing that, unchanged.
+- **The wolves run is a separate, named set of settings:** 30×30, 225 sheep, 5 wolves arriving at step 50, and the wolf energy and breeding values. `run.py`, the new wolf cycle test, and later the browser view all use that set.
+- **One old test still needs a small edit:** the data table gains a `Wolves` column, which reads 0 when there are no wolves, so the test that lists the columns adds it.
+
+**Why I recommend it:**
+- **It matches what you said:** the old tests aren't touched by the wolves work.
+- **The sheep-only model stays easy to test on its own,** which helps if a wolf problem ever needs ruling out.
+- **The wolf settings live in one place,** so tuning them never ripples into the sheep tests.
+
+If you're happy with that, I'll update the spec to say so, replacing decision 6 and the "changed defaults" table, and send it back to you for approval.
+
+
+---
+
+## User <sup>11/18/2026, 10:05:14 AM</sup>
+
+That's fine
+
+
+---
+
+## Assistant <sup>11/18/2026, 10:05:24 AM</sup>
+
+
+---
+
+## Assistant <sup>11/18/2026, 10:05:24 AM</sup>
+
+I'll update the spec to give the wolves their own settings.
+
+
+---
+
+## Assistant <sup>11/18/2026, 10:05:43 AM</sup>
+
+<details>
+<summary>Tool: <code>Bash</code></summary>
+
+```json
+{
+  "command": "python3 - <<'EOF'\np='docs/superpowers/specs/2026-11-18-wolves-design.md'; s=open(p).read()\ndef r(a,b):\n    global s; assert s.count(a)==1,a[:80]; s=s.replace(a,b)\nr('''**New parameters:**\n\n| Parameter | Default | Meaning |\n|---|---|---|\n| `initial_wolves` | 5 | wolves that arrive |\n| `wolves_arrive` | 50 | the step at which they arrive |\n| `wolf_gain` | 12 (to tune) | energy a wolf gains per sheep eaten |\n| `wolf_reproduce` | 0.05 (to tune) | a wolf's chance to breed each step |\n\n**Changed defaults (the student approved the bigger field for example B):**\n\n| Parameter | Was | Now | Why |\n|---|---|---|---|\n| `width`, `height` | 20, 20 | 30, 30 | room for enough animals to survive each crash |\n| `initial_sheep` | 100 | 225 | same space per sheep as before |\n\nOther defaults stay: `grass_energy` 4, `regrowth_time` 15,\n`reproduce_chance` 0.04. Checked 2026-11-18 without wolves: 30×30 with 225\nsheep behaves like 20×20 with 100, scaled up (median early low 56% of the\nstart, settles around 177, none of 20 seeds die out).''','''**The model's defaults don't change (the student's decision, 2026-11-18).**\n`SheepGrass()` with no settings stays exactly today's sheep-only model:\n20×20, 100 sheep, `grass_energy` 4, `regrowth_time` 15, `reproduce_chance`\n0.04, and **no wolves**. The wolves get their own named set of settings\ninstead (below), so the existing tests keep testing the sheep-only model\nuntouched.\n\n**New parameters:**\n\n| Parameter | Default | Meaning |\n|---|---|---|\n| `initial_wolves` | 0 | wolves that arrive (0 = the sheep-only model) |\n| `wolves_arrive` | 50 | the step at which they arrive |\n| `wolf_gain` | 12 | energy a wolf gains per sheep eaten |\n| `wolf_reproduce` | 0.05 | a wolf's chance to breed each step |\n\n**The wolves run:** a named set of settings, `WOLF_RUN` in\n`predprey/model.py`, a plain dict passed as `SheepGrass(**WOLF_RUN, rng=…)`.\n`run.py`, the cycle test and (later) the browser view all use it. Tun
+...(truncated)
+```
+
+</details>
+
+
+---
+
+## User <sup>11/18/2026, 10:05:44 AM</sup>
+
+<details>
+<summary>Tool Result</summary>
+
+```
+13:around 75–85 on a 20×20 field. This spec adds the predator.
+37:3. With the defaults, runs show repeating big swings that last 500 steps (the
+95:**The model's defaults don't change (the student's decision, 2026-11-18).**
+97:20×20, 100 sheep, `grass_energy` 4, `regrowth_time` 15, `reproduce_chance`
+119:| `initial_sheep` | 225 | same space per sheep as on 20×20 with 100 |
+125:The sheep and grass settings not listed take the model's defaults. Checked
+126:2026-11-18 without wolves: 30×30 with 225 sheep behaves like 20×20 with 100,
+180:tuned defaults. It allows some bad luck. Checked 2026-11-18 with the
+197:the model's defaults.
+232:sheep-only model, whose defaults don't change. The one exception is
+250:  20×20 mostly gave one boom and a wolf die-out (example A).
+251:- On 30×30 with 225 sheep, `wolf_gain` 12 and `wolf_reproduce` 0.05, 5 wolves
 ```
 
 </details>
