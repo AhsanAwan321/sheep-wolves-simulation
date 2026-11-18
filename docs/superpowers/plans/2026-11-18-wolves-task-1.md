@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans for this task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+**Status:** ✅ done 2026-11-18, commit `9748691`.
+
 **Master plan:** `docs/superpowers/plans/2026-11-18-wolves.md`, Task 1. This file is the working copy of that task. Any change to the steps here is made in the master plan too, in the same commit; tick steps in both. The master plan's progress table is the one that counts.
 
 **Spec:** `docs/superpowers/specs/2026-11-18-wolves-design.md`
@@ -22,7 +24,7 @@
 
 ---
 
-### Task 1: `Animal` base class (no behaviour change)
+### Task 1: `Animal` base class (no behaviour change) ✅
 
 **Files:**
 - Modify: `predprey/agents.py` (`Sheep`)
@@ -32,7 +34,7 @@
 - Produces: `Animal(CellAgent)` with `__init__(model, cell, energy)`, `step() -> None` (move to a random neighbour, `energy -= 1`, `eat()`, remove and return if `energy <= 0`, else with probability `breed_chance()` halve energy and create `type(self)(model, cell, energy)`), and two methods each subclass provides: `eat() -> None`, `breed_chance() -> float`. `Sheep(Animal)`: `eat()` as today; `breed_chance()` returns `model.reproduce_chance`.
 - Test helpers in `tests/test_model.py`: `SHEEP_ONLY_RNG42_SHEEP`, `SHEEP_ONLY_RNG42_GRASS` (lists), `table_after(model, steps) -> DataFrame`.
 
-- [ ] **Step 1: Write the guard test (it passes now)**
+- [x] **Step 1: Write the guard test (it passes now)**
 
 Append to `tests/test_model.py`:
 ```python
@@ -55,13 +57,13 @@ def test_sheep_only_run_is_unchanged():
 Run: `python -m pytest tests/test_model.py -q`
 Expected: 22 passed. This is a refactor guard, not a red test: it must pass before and after.
 
-- [ ] **Step 2: Show the guard can fail.** Temporarily change the 0.5 grown-grass chance in `SheepGrass.__init__` to 0.6; the guard must fail. Put it back.
+- [x] **Step 2: Show the guard can fail.** Temporarily change the 0.5 grown-grass chance in `SheepGrass.__init__` to 0.6; the guard must fail. Put it back.
 
-- [ ] **Step 3: Move the loop into `Animal`** per the Interfaces block. `Sheep` keeps its docstring's meaning and its `eat()`; the random draws must happen in the same order as today (move, then the breeding draw), or the guard fails.
+- [x] **Step 3: Move the loop into `Animal`** per the Interfaces block. `Sheep` keeps its docstring's meaning and its `eat()`; the random draws must happen in the same order as today (move, then the breeding draw), or the guard fails.
 
-- [ ] **Step 4: Run everything**
+- [x] **Step 4: Run everything**
 
 Run: `scripts/test`
 Expected: 75 passed (all 12 sheep tests unchanged, and the guard).
 
-- [ ] **Step 5: Commit** — `Move the sheep's loop into an Animal base class`.
+- [x] **Step 5: Commit** — `Move the sheep's loop into an Animal base class`.
