@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Try wolf settings for the wolves run and rank them (wolves spec, Tuning).
+
+Usage: scripts/sweep-wolves
+
+For each combination below, the rest of WOLF_RUN is kept and each seed runs
+500 steps. Every combination is scored on seeds 1-20 (the test's seeds); the
+best few are also scored on seeds 21-60, to spot settings that only pass on
+lucky seeds, and on rng=42 (the run.py example). Takes several minutes. Not
+part of scripts/test.
+"""
+
+import itertools
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from predprey.cycle import passes_cycle_checks  # noqa: E402
+from predprey.model import WOLF_RUN, SheepGrass  # noqa: E402
+from run import run  # noqa: E402
+
+WOLF_GAIN = (10, 12, 14, 16)
+WOLF_REPRODUCE = (0.04, 0.05, 0.06)
+INITIAL_WOLVES = (5, 10)
+SHORTLIST = 5
+STEPS = 500
+
+
+def passes(settings, seeds):
+    return sum(
+        passes_cycle_checks(run(SheepGrass(**settings, rng=seed), STEPS), settings["wolves_arrive"], STEPS)
+        for seed in seeds
+    )
+
+
+def main():
+    rows = []
+    for gain, reproduce, wolves in itertools.product(WOLF_GAIN, WOLF_REPRODUCE, INITIAL_WOLVES):
+        settings = dict(WOLF_RUN, wolf_gain=gain, wolf_reproduce=reproduce, initial_wolves=wolves)
+        rows.append([passes(settings, range(1, 21)), settings])
+        print(f"  tried wolf_gain={gain} wolf_reproduce={reproduce} initial_wolves={wolves}: "
+              f"{rows[-1][0]}/20", file=sys.stderr, flush=True)
+    rows.sort(key=lambda row: -row[0])
+    print(f"{'wolf_gain':>9} {'wolf_reproduce':>14} {'initial_wolves':>14} {'seeds 1-20':>10} "
+          f"{'seeds 21-60':>11} {'rng=42':>6}")
+    for i, (score, settings) in enumerate(rows):
+        if i < SHORTLIST:
+            held_out = f"{passes(settings, range(21, 61))}/40"
+            example = "pass" if passes(settings, [42]) else "fail"
+        else:
+            held_out, example = "", ""
+        print(f"{settings['wolf_gain']:>9} {settings['wolf_reproduce']:>14} {settings['initial_wolves']:>14} "
+              f"{str(score) + '/20':>10} {held_out:>11} {example:>6}", flush=True)
+
+
+if __name__ == "__main__":
+    main()
