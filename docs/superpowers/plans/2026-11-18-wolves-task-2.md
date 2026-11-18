@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans for this task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+**Status:** ✅ done 2026-11-18, commit `af27a3a`.
+
 **Master plan:** `docs/superpowers/plans/2026-11-18-wolves.md`, Task 2. This file is the working copy of that task. Any change to the steps here is made in the master plan too, in the same commit; tick steps in both. The master plan's progress table is the one that counts.
 
 **Spec:** `docs/superpowers/specs/2026-11-18-wolves-design.md`
@@ -26,7 +28,7 @@
 
 ---
 
-### Task 2: `Wolf`
+### Task 2: `Wolf` ✅
 
 **Files:**
 - Modify: `predprey/agents.py` (add `Wolf`)
@@ -37,7 +39,7 @@
 - Consumes: `Animal`, `Sheep` (Task 1); `make_world`.
 - Produces: `Wolf(Animal)`, `Wolf(model, cell, energy)`. `eat()`: if any `Sheep` are on its cell, remove one chosen with `self.random.choice` and add `model.wolf_gain`. `breed_chance()` returns `model.wolf_reproduce`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 `tests/test_wolf.py`, with helpers `wolves_in(model)` and `sheep_in(model)` (lists of that type in `model.agents`) and `sheep_on_every_cell_but(model, cell)` (one `Sheep(energy=5)` on every other cell). On the default 3×3 torus every other cell is a neighbour.
 
@@ -57,15 +59,15 @@
 | `test_starving_wolf_does_not_breed` | `wolf_reproduce=1.0`, energy 1, one step | no wolves |
 | `test_wolf_reproduce_between_0_and_1_is_used_as_given` | `wolf_reproduce=0.2`; 500 trials of one new wolf (energy 10) stepping once, counting cubs, then removing all wolves | `60 <= cubs <= 140` (as the sheep's issue #13 test) |
 
-- [ ] **Step 2: Run them to confirm they fail**
+- [x] **Step 2: Run them to confirm they fail**
 
 Run: `python -m pytest tests/test_wolf.py -q`
 Expected: collection fails with `ImportError: cannot import name 'Wolf'`.
 
-- [ ] **Step 3: Add `Wolf`** per the Interfaces block, and the two `make_world` settings.
+- [x] **Step 3: Add `Wolf`** per the Interfaces block, and the two `make_world` settings.
 
-- [ ] **Step 4: Run everything**
+- [x] **Step 4: Run everything**
 
 Run: `python -m pytest tests/test_wolf.py -q` → 13 passed; `scripts/test` → 88 passed.
 
-- [ ] **Step 5: Commit** — `Add Wolf: move, eat a sheep, starve, breed`.
+- [x] **Step 5: Commit** — `Add Wolf: move, eat a sheep, starve, breed`.
