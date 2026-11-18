@@ -8,14 +8,16 @@ from predprey.agents import GrassPatch, Sheep, Wolf
 
 # The wolves run (wolves spec): a bigger field, and 5 wolves arriving at step
 # 50 once the sheep have settled. The model's own defaults stay sheep-only.
+# Wolf values tuned 2026-11-18 with scripts/sweep-wolves; the student chose
+# them (20 of seeds 1-20 and 37 of seeds 21-60 pass the cycle checks).
 WOLF_RUN = dict(
     width=30,
     height=30,
     initial_sheep=225,
     initial_wolves=5,
     wolves_arrive=50,
-    wolf_gain=12,
-    wolf_reproduce=0.05,
+    wolf_gain=14,
+    wolf_reproduce=0.06,
 )
 
 

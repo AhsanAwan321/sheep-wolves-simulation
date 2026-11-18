@@ -1,6 +1,6 @@
-"""Run the sheep and grass model with no graphics and print the populations."""
+"""Run the wolves, sheep and grass model with no graphics and print the populations."""
 
-from predprey.model import SheepGrass
+from predprey.model import WOLF_RUN, SheepGrass
 
 
 def run(model, steps):
@@ -12,5 +12,5 @@ def run(model, steps):
 
 
 if __name__ == "__main__":
-    table = run(SheepGrass(rng=42), steps=200)
+    table = run(SheepGrass(**WOLF_RUN, rng=42), steps=500)
     print(table.tail(10))
