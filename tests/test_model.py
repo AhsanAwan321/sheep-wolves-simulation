@@ -162,3 +162,20 @@ def test_numpy_integer_settings_still_build(setting):
     # Issue #16: the check must not reject integer-like values such as numpy's.
     numpy = pytest.importorskip("numpy")
     SheepGrass(**{setting: numpy.int64(4)}, rng=1)
+
+
+# Recorded 2026-11-18 from the sheep-only model, before wolves existed.
+SHEEP_ONLY_RNG42_SHEEP = [98, 101, 97, 93, 89, 95, 88, 85, 82, 78, 76, 71, 67, 66, 62, 60, 60, 59, 58, 60, 62, 61, 62, 61, 60, 59, 60, 57, 55, 58, 55, 61, 62, 59, 61, 60, 57, 61, 63, 64]
+SHEEP_ONLY_RNG42_GRASS = [168, 145, 131, 118, 106, 93, 88, 77, 83, 77, 77, 80, 88, 89, 137, 158, 164, 165, 168, 171, 174, 175, 167, 163, 162, 159, 149, 145, 146, 150, 155, 166, 179, 174, 170, 174, 173, 183, 186, 183]
+
+
+def table_after(model, steps):
+    for _ in range(steps):
+        model.step()
+    return model.datacollector.get_model_vars_dataframe()
+
+
+def test_sheep_only_run_is_unchanged():
+    table = table_after(SheepGrass(rng=42), 40)
+    assert table["Sheep"].tolist() == SHEEP_ONLY_RNG42_SHEEP
+    assert table["Grass"].tolist() == SHEEP_ONLY_RNG42_GRASS

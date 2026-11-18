@@ -23,8 +23,12 @@ class GrassPatch(FixedAgent):
         self.countdown = self.model.regrowth_time
 
 
-class Sheep(CellAgent):
-    """Moves to a random neighbouring cell, eats grass, and starves without it."""
+class Animal(CellAgent):
+    """Moves to a random neighbouring cell, loses 1 energy, eats, starves at 0
+    energy, and sometimes breeds by splitting its energy with a newborn.
+
+    Subclasses say what they eat (eat) and how often they breed (breed_chance).
+    """
 
     def __init__(self, model, cell, energy):
         super().__init__(model)
@@ -38,12 +42,25 @@ class Sheep(CellAgent):
         if self.energy <= 0:
             self.remove()
             return
-        if self.random.random() < self.model.reproduce_chance:
+        if self.random.random() < self.breed_chance():
             self.energy /= 2
-            Sheep(self.model, self.cell, self.energy)
+            type(self)(self.model, self.cell, self.energy)
+
+    def eat(self):
+        raise NotImplementedError
+
+    def breed_chance(self):
+        raise NotImplementedError
+
+
+class Sheep(Animal):
+    """Eats the grass on its cell if it is grown; starves without it."""
 
     def eat(self):
         grass = next(a for a in self.cell.agents if isinstance(a, GrassPatch))
         if grass.fully_grown:
             grass.get_eaten()
             self.energy += self.model.grass_energy
+
+    def breed_chance(self):
+        return self.model.reproduce_chance
