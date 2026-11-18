@@ -26,6 +26,9 @@
 __pycache__/
 .pytest_cache/
 
+# superpowers scratch: plan workspaces and brainstorming mockups
+.superpowers/
+
 # OS noise
 .DS_Store
 Thumbs.db

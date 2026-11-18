@@ -1,0 +1,29 @@
+# Work Session 2026-11-18 Plan
+
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to work through this plan item by item. Steps use checkbox (`- [ ]`) syntax for tracking.
+
+**Goal:** Write and get approval for the wolves spec.
+
+**Spec:** `docs/superpowers/specs/2026-11-18-work-session-design.md`
+
+**Starting point:** `c139c1f` on `main`, CI green, `scripts/test` 74 passed, 2 open issues; `.gitignore` change uncommitted.
+
+## Progress
+
+| | Item | Done | Commits |
+|---|---|---|---|
+| ⬜ | 1. Wolves spec | | |
+| ⬜ | 2. Commit the `.superpowers/` ignore line | | |
+
+---
+
+### Item 1: Wolves spec
+
+- [x] **Step 1:** Brainstorm with the student (carried on from 2026-11-11): sheep settle first, then wolves; a dramatic cycle; example B chosen from four real runs; 30×30 field with 225 sheep; success = ≥2 wolf booms, sheep swing below half, both alive at step 500, in ≥15 of 20 seeds.
+- [x] **Step 2:** Draft `docs/superpowers/specs/2026-11-18-wolves-design.md`.
+- [x] **Step 3:** Builder check by a fresh reviewer. It asked (1) whether the spec is approved (answered: the student's review is next) and (2) exactly how a wolf boom is counted. (2) was settled as Claude's call: the experiment's counter, written out with worked examples; the "median 2.25" was really an average and is corrected. Re-checked with that counter: the starting values pass 16 of 20 seeds. Nothing left for the student but approval.
+- [ ] **Step 4:** Student approves the spec; commit; then the implementation plan (writing-plans).
+
+### Item 2: `.gitignore`
+
+- [ ] **Step 1:** Commit `.superpowers/` in `.gitignore` with this session's docs.
