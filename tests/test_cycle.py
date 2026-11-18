@@ -43,3 +43,14 @@ def test_passes_cycle_checks(sheep, wolves, passes):
 def test_passes_cycle_checks_needs_the_full_run():
     assert passes_cycle_checks(table(GOOD_SHEEP, GOOD_WOLVES), wolves_arrive=0, steps=7) is False
 
+
+
+def test_wolf_run_cycles_dramatically_in_most_seeds():
+    from predprey.model import WOLF_RUN, SheepGrass
+    from run import run
+
+    passing = sum(
+        passes_cycle_checks(run(SheepGrass(**WOLF_RUN, rng=seed), 500), WOLF_RUN["wolves_arrive"])
+        for seed in range(1, 21)
+    )
+    assert passing >= 15, passing

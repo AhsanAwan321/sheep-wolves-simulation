@@ -27,3 +27,11 @@ def test_default_run_has_a_soft_early_crash():
     # pull the population down further, so the sheep need the headroom.
     table = run(SheepGrass(rng=42), steps=50)
     assert table["Sheep"].min() >= 40, table["Sheep"].min()
+
+
+def test_example_wolf_run_is_a_dramatic_one():
+    from predprey.cycle import passes_cycle_checks
+    from predprey.model import WOLF_RUN
+
+    table = run(SheepGrass(**WOLF_RUN, rng=42), steps=500)
+    assert passes_cycle_checks(table, WOLF_RUN["wolves_arrive"])

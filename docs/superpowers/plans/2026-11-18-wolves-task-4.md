@@ -89,7 +89,7 @@ def test_example_wolf_run_is_a_dramatic_one():
     table = run(SheepGrass(**WOLF_RUN, rng=42), steps=500)
     assert passes_cycle_checks(table, WOLF_RUN["wolves_arrive"])
 ```
-Run them with the starting `WOLF_RUN`: the `rng=42` test fails (1 boom, as found while planning). Commit (red). Then set `WOLF_RUN` to the chosen values; both pass. Change `run.py`'s `__main__` to `run(SheepGrass(**WOLF_RUN, rng=42), steps=500)` and print the last 10 rows.
+Run them with the starting `WOLF_RUN`: the `rng=42` test fails (1 boom, as found while planning). Commit (red). *(2026-11-18, as built: the `rng=42` test passed and the 20-seed test failed instead, 10 of 20; `release_wolves()` draws energy before the cell, so the random stream differs from the dry run.)* Then set `WOLF_RUN` to the chosen values; both pass. Change `run.py`'s `__main__` to `run(SheepGrass(**WOLF_RUN, rng=42), steps=500)` and print the last 10 rows.
 
 - [ ] **Step 6: Run everything**
 
