@@ -276,6 +276,18 @@ The starting values passed only 10 of 20 in the built model (16 in the
 experiment): the model draws a new wolf's energy before its cell, which
 changes the random luck. That fragility is why tuning mattered.
 
+**The margin is smaller than 20/20 suggests** (found by the final review,
+2026-11-18). Small, unrelated changes to the random stream (1–7 extra draws
+before the wolves are released, or drawing the cell before the energy) gave
+15, 18, 20, 20, 16, 18, 19 and 19 of seeds 1–20. So about 90% of seeds pass
+(matching 37 of 40 on seeds 21–60), and 15 of the 20 passing seeds have
+exactly the minimum 2 booms, as does `rng=42`. A later change that adds a
+random draw anywhere can move the cycle test to around 15, or occasionally
+below, and the single-seed `rng=42` test fails for roughly 1 stream in 13.
+**If either test fails just under the bar after a change that adds random
+draws, re-run `scripts/sweep-wolves` before changing the model**: that is the
+random luck moving, not the cycle breaking.
+
 **The student chose `wolf_gain` 14, `wolf_reproduce` 0.06, 5 wolves:** the
 wolves still come in slowly from a small group, and the swings repeat. The
 runner-up (16, 0.06, 10 wolves) was more dramatic but the wolves flooded in

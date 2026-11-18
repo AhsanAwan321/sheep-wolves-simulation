@@ -46,6 +46,10 @@ def test_passes_cycle_checks_needs_the_full_run():
 
 
 def test_wolf_run_cycles_dramatically_in_most_seeds():
+    # About 90% of seeds pass (wolves spec, Tuning result), so this sits a few
+    # seeds above the bar and moves when the random stream changes. If it
+    # fails just under 15 after a change that adds random draws, re-run
+    # scripts/sweep-wolves before changing the model.
     from predprey.model import WOLF_RUN, SheepGrass
     from run import run
 

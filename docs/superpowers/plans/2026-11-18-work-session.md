@@ -15,7 +15,7 @@
 | ✅ | 1. Wolves spec | 2026-11-18 | 6c55a11 (draft), approval commit after |
 | ✅ | 2. Commit the `.superpowers/` ignore line | 2026-11-18 | 6c55a11 |
 | ✅ | 3. Wolves implementation plan (added 2026-11-18) | 2026-11-18 | 89c4df6 |
-| ⬜ | 4. Build the wolves plan (added 2026-11-18; the student chose native) | | |
+| ✅ | 4. Build the wolves plan (added 2026-11-18; the student chose native) | 2026-11-18 | 9748691 … 75c54ea, review fixes after |
 
 ---
 
@@ -38,4 +38,4 @@
 ### Item 4: Build the wolves plan (added 2026-11-18)
 
 - [x] Tasks 1–4 of `docs/superpowers/plans/2026-11-18-wolves.md`, each with its working file. The student chose the tuned wolf values (14, 0.06, 5 wolves) from the sweep. `scripts/test` 115 passed.
-- [ ] Final whole-plan review by a fresh reviewer; fix what it finds; ask before pushing.
+- [x] Final whole-plan review by a fresh reviewer: no critical findings; one important (the cycle test's margin is smaller than 20/20 suggests), fixed by saying so in the spec and on both tests; three test gaps logged as issues #19–#21. Ask before pushing.

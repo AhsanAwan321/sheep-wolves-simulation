@@ -30,6 +30,9 @@ def test_default_run_has_a_soft_early_crash():
 
 
 def test_example_wolf_run_is_a_dramatic_one():
+    # rng=42 passes with exactly the minimum 2 booms; a change to the random
+    # stream can tip it (wolves spec, Tuning result). Re-run
+    # scripts/sweep-wolves before changing the model.
     from predprey.cycle import passes_cycle_checks
     from predprey.model import WOLF_RUN
 
