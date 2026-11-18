@@ -2,6 +2,8 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans for this task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
+**Status:** ✅ done 2026-11-18, commit `75c54ea`.
+
 **Master plan:** `docs/superpowers/plans/2026-11-18-wolves.md`, Task 4. This file is the working copy of that task. Any change to the steps here is made in the master plan too, in the same commit; tick steps in both. The master plan's progress table is the one that counts.
 
 **Spec:** `docs/superpowers/specs/2026-11-18-wolves-design.md`
@@ -26,7 +28,7 @@
 
 ---
 
-### Task 4: Measure the cycle, tune `WOLF_RUN` with the student, pin it
+### Task 4: Measure the cycle, tune `WOLF_RUN` with the student, pin it ✅
 
 **Files:**
 - Create: `predprey/cycle.py`, `tests/test_cycle.py`, `scripts/sweep-wolves`
@@ -54,7 +56,7 @@ def count_booms(wolves):
     return count
 ```
 
-- [ ] **Step 1: Write the failing measurement tests**
+- [x] **Step 1: Write the failing measurement tests**
 
 `tests/test_cycle.py`:
 - `test_count_booms`, parametrized: `[2, 10, 4, 11, 5]` → 1; `[0, 12, 5, 20, 9]` → 2; `[10, 4, 14, 6]` → 2; `[9, 3, 9, 3]` → 0; `[0, 0, 0]` → 0; `[]` → 0.
@@ -63,13 +65,13 @@ def count_booms(wolves):
 
 Run: `python -m pytest tests/test_cycle.py -q` → fails (`No module named 'predprey.cycle'`).
 
-- [ ] **Step 2: Implement `predprey/cycle.py`.** Run: `python -m pytest tests/test_cycle.py -q` → 11 passed; `scripts/test` → 113 passed. Commit — `Add cycle measurement: count_booms, passes_cycle_checks`.
+- [x] **Step 2: Implement `predprey/cycle.py`.** Run: `python -m pytest tests/test_cycle.py -q` → 11 passed; `scripts/test` → 113 passed. Commit — `Add cycle measurement: count_booms, passes_cycle_checks`.
 
-- [ ] **Step 3: Write the sweep script** `scripts/sweep-wolves` (executable, `#!/usr/bin/env python3`, run from the repository root). For every combination of `wolf_gain` in {10, 12, 14, 16}, `wolf_reproduce` in {0.04, 0.05, 0.06}, `initial_wolves` in {5, 10}, with `wolves_arrive` 50 and the rest of `WOLF_RUN`: count passing seeds among 1–20. For the 5 best, also count passes among seeds 21–60 and whether `rng=42` passes. Print a table sorted by passes on 1–20, then 21–60. It takes several minutes; run it in the background. Commit — `Add scripts/sweep-wolves`.
+- [x] **Step 3: Write the sweep script** `scripts/sweep-wolves` (executable, `#!/usr/bin/env python3`, run from the repository root). For every combination of `wolf_gain` in {10, 12, 14, 16}, `wolf_reproduce` in {0.04, 0.05, 0.06}, `initial_wolves` in {5, 10}, with `wolves_arrive` 50 and the rest of `WOLF_RUN`: count passing seeds among 1–20. For the 5 best, also count passes among seeds 21–60 and whether `rng=42` passes. Print a table sorted by passes on 1–20, then 21–60. It takes several minutes; run it in the background. Commit — `Add scripts/sweep-wolves`.
 
-- [ ] **Step 4: Run it and stop for the student.** Show the table. Recommend a row that passes at least 15 of seeds 1–20, does about as well on seeds 21–60 (no big drop, which would mean lucky seeds), and passes at `rng=42`. **The student chooses.** If no row passes 15 of seeds 1–20, stop and show the best rows instead (spec: before changing the grid or the success bar).
+- [x] **Step 4: Run it and stop for the student.** Show the table. Recommend a row that passes at least 15 of seeds 1–20, does about as well on seeds 21–60 (no big drop, which would mean lucky seeds), and passes at `rng=42`. **The student chooses.** If no row passes 15 of seeds 1–20, stop and show the best rows instead (spec: before changing the grid or the success bar).
 
-- [ ] **Step 5: Pin the choice (red, then green)**
+- [x] **Step 5: Pin the choice (red, then green)**
 
 Append to `tests/test_cycle.py`:
 ```python
@@ -91,8 +93,8 @@ def test_example_wolf_run_is_a_dramatic_one():
 ```
 Run them with the starting `WOLF_RUN`: the `rng=42` test fails (1 boom, as found while planning). Commit (red). *(2026-11-18, as built: the `rng=42` test passed and the 20-seed test failed instead, 10 of 20; `release_wolves()` draws energy before the cell, so the random stream differs from the dry run.)* Then set `WOLF_RUN` to the chosen values; both pass. Change `run.py`'s `__main__` to `run(SheepGrass(**WOLF_RUN, rng=42), steps=500)` and print the last 10 rows.
 
-- [ ] **Step 6: Run everything**
+- [x] **Step 6: Run everything**
 
 Run: `scripts/test` → 115 passed, in under about 30 seconds. `python run.py` prints 10 rows, steps 490–499, with `Sheep`, `Wolves`, `Grass`. Commit (green) — `Tune WOLF_RUN and pin the dramatic cycle`.
 
-- [ ] **Step 7: Record it in the spec.** In *The model*'s `WOLF_RUN` table, the chosen values; in *Evidence*, the sweep's numbers for them (seeds 1–20, seeds 21–60, `rng=42`); status `implemented <date>`. Commit, then ask the student before pushing.
+- [x] **Step 7: Record it in the spec.** In *The model*'s `WOLF_RUN` table, the chosen values; in *Evidence*, the sweep's numbers for them (seeds 1–20, seeds 21–60, `rng=42`); status `implemented <date>`. Commit, then ask the student before pushing.

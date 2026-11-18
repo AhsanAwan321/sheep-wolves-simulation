@@ -1,7 +1,7 @@
 # Wolves: a dramatic predator-prey cycle
 
 **Date:** 2026-11-18
-**Status:** approved 2026-11-18 (the student approved Claude's calls 1–5 and asked that the existing tests not be affected; the wolves therefore got their own settings, `WOLF_RUN`, "That's fine")
+**Status:** implemented 2026-11-18 (approved the same day; the student chose the tuned wolf values)
 **Builds on:** `docs/superpowers/specs/2026-09-23-sheep-grass-model-design.md`
 (implemented 2026-11-11), whose *Extending to wolves* section this spec
 fulfils.
@@ -119,8 +119,8 @@ changes only this dict.
 | `initial_sheep` | 225 | same space per sheep as on 20×20 with 100 |
 | `initial_wolves` | 5 | 5 survived far more often than 15 in the experiment |
 | `wolves_arrive` | 50 | the sheep settle first (the student's choice) |
-| `wolf_gain` | 12 (to tune) | Mesa's 20 made wolves overshoot |
-| `wolf_reproduce` | 0.05 (to tune) | Mesa's value |
+| `wolf_gain` | 14 (tuned 2026-11-18; started at 12) | Mesa's 20 made wolves overshoot; the sweep picked 14 |
+| `wolf_reproduce` | 0.06 (tuned 2026-11-18; started at Mesa's 0.05) | the sweep picked 0.06 |
 
 The sheep and grass settings not listed take the model's defaults. Checked
 2026-11-18 without wolves: 30×30 with 225 sheep behaves like 20×20 with 100,
@@ -256,6 +256,37 @@ Not project code. Wolves as above, sheep and grass as today.
   *Success*: 16 of 20 pass all three checks; all 20 have both species alive at
   step 500; boom counts 1–3; the sheep's low after the wolves arrive is 66–106
   against highs of 172–212.
+
+## Tuning result (2026-11-18)
+
+`scripts/sweep-wolves` tried 24 combinations (`wolf_gain` 10/12/14/16,
+`wolf_reproduce` 0.04/0.05/0.06, `initial_wolves` 5/10, arrival at step 50) on
+seeds 1–20, then the best 5 on seeds 21–60 and `rng=42`:
+
+| `wolf_gain` | `wolf_reproduce` | `initial_wolves` | seeds 1–20 | seeds 21–60 | `rng=42` |
+|---|---|---|---|---|---|
+| **14** | **0.06** | **5** | **20/20** | **37/40** | pass |
+| 16 | 0.06 | 10 | 20/20 | 37/40 | pass |
+| 16 | 0.05 | 10 | 19/20 | 34/40 | pass |
+| 16 | 0.06 | 5 | 19/20 | 37/40 | pass |
+| 12 | 0.06 | 5 | 17/20 | 29/40 | pass |
+| 12 | 0.05 | 5 (starting values) | 10/20 | | |
+
+The starting values passed only 10 of 20 in the built model (16 in the
+experiment): the model draws a new wolf's energy before its cell, which
+changes the random luck. That fragility is why tuning mattered.
+
+**The student chose `wolf_gain` 14, `wolf_reproduce` 0.06, 5 wolves:** the
+wolves still come in slowly from a small group, and the swings repeat. The
+runner-up (16, 0.06, 10 wolves) was more dramatic but the wolves flooded in
+and the sheep fell from 170 to 51 within 75 steps of their arrival.
+
+At `rng=42` with the chosen values (sheep/wolves every 25 steps from step 50):
+170/5, 151/11, 178/17, 141/25, 131/22, 78/32, 72/30, 92/17, 120/20, 137/15,
+134/24, 123/29, 103/36, 87/32, 105/24, 134/22, 133/27, 75/55; 2 booms, sheep
+between 54 and 178 after the wolves arrive, wolves peaking at 56; 65 sheep and
+35 wolves at step 499. Pinned by `test_wolf_run_cycles_dramatically_in_most_seeds`
+and `test_example_wolf_run_is_a_dramatic_one`.
 
 ## Left to the builder
 
