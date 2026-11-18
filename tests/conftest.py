@@ -12,6 +12,8 @@ def _make_world(
     grass_energy=4,
     regrowth_time=30,
     reproduce_chance=0.0,
+    wolf_gain=12,
+    wolf_reproduce=0.0,
 ):
     """A bare Mesa model with a grid and grass, but no SheepGrass logic.
 
@@ -21,6 +23,8 @@ def _make_world(
     model.grass_energy = grass_energy
     model.regrowth_time = regrowth_time
     model.reproduce_chance = reproduce_chance
+    model.wolf_gain = wolf_gain
+    model.wolf_reproduce = wolf_reproduce
     model.grid = OrthogonalMooreGrid((width, height), torus=True, random=model.random)
     for cell in model.grid.all_cells:
         GrassPatch(model, cell, fully_grown=grown, countdown=regrowth_time)

@@ -64,3 +64,16 @@ class Sheep(Animal):
 
     def breed_chance(self):
         return self.model.reproduce_chance
+
+
+class Wolf(Animal):
+    """Eats one sheep on its cell, if there is one; starves without them."""
+
+    def eat(self):
+        prey = [a for a in self.cell.agents if isinstance(a, Sheep)]
+        if prey:
+            self.random.choice(prey).remove()
+            self.energy += self.model.wolf_gain
+
+    def breed_chance(self):
+        return self.model.wolf_reproduce
