@@ -14,7 +14,8 @@
 |---|---|---|---|
 | ✅ | 1. Feasibility check (throwaway) | 2026-12-02 | none (scratch only) |
 | ✅ | 2. Browser view spec | 2026-12-02 | 0018c90, 2cfba7d, approval commit after |
-| ⬜ | 3. Browser view implementation plan (added 2026-12-02) | | |
+| ✅ | 3. Browser view implementation plan (added 2026-12-02) | 2026-12-02 | ccd0cf0 |
+| ➡️ | 4. Build the browser view plan (native) | carried to the next session | |
 
 ---
 
@@ -33,4 +34,12 @@
 ### Item 3: Browser view implementation plan (added 2026-12-02)
 
 - [x] **Step 1:** Write `docs/superpowers/plans/2026-12-02-browser-view.md` (3 tasks). Dry-run in the scratch Python with `mesa[rec]==3.5.1`: the 12 view tests pass, the suite is 127 in about 19 s, and the wolves-drawn and seed tests fail under the changes they guard against.
-- [ ] **Step 2:** The student reviews the plan and picks how it is executed.
+- [x] **Step 2:** The student reviews the plan and picks how it is executed: **native**.
+
+## End of session (2026-12-02)
+
+Spec approved and plan written; nothing built yet. `scripts/test` 115 passed.
+**Next session:** build `docs/superpowers/plans/2026-12-02-browser-view.md`
+natively (the student's choice), starting at Task 1; carry item 4 into that
+session's plan. The throwaway server is stopped; the scratch Python is not part
+of the project.
