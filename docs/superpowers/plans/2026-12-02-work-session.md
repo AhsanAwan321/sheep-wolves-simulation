@@ -13,7 +13,8 @@
 | | Item | Done | Commits |
 |---|---|---|---|
 | ✅ | 1. Feasibility check (throwaway) | 2026-12-02 | none (scratch only) |
-| ⬜ | 2. Browser view spec | | |
+| ✅ | 2. Browser view spec | 2026-12-02 | 0018c90, 2cfba7d, approval commit after |
+| ⬜ | 3. Browser view implementation plan (added 2026-12-02) | | |
 
 ---
 
@@ -27,4 +28,4 @@
 
 - [x] **Step 1:** Draft `docs/superpowers/specs/2026-12-02-browser-view-design.md`.
 - [x] **Step 2:** Builder check by a fresh reviewer. One question, the student's: which seed the page uses, since Mesa's Reset rebuilds with no seed. The student chose (a): always seed 42, first load and every Reset.
-- [ ] **Step 3:** The student approves; commit; then the implementation plan.
+- [x] **Step 3:** The student approves; commit; then the implementation plan.

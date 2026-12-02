@@ -6,8 +6,8 @@
 | **Session ID** | `bd06fbf6-f804-46b2-8d0d-22269838e673` |
 | **Working Dir** | `/workspaces/cs391-01-awan-a` |
 | **Started** | 10/5/2026, 10:02:18 AM |
-| **Last Updated** | 12/2/2026, 10:15:32 AM |
-| **Messages** | 1147 |
+| **Last Updated** | 12/2/2026, 10:28:56 AM |
+| **Messages** | 1151 |
 
 ---
 
@@ -15918,6 +15918,74 @@ The third edit didn't match the spec's exact wording, so none of the seed change
 ```
 
 </details>
+
+
+---
+
+## Assistant <sup>12/2/2026, 10:15:43 AM</sup>
+
+<details>
+<summary>Tool: <code>Bash</code></summary>
+
+```json
+{
+  "command": "python3 - <<'EOF'\np='docs/superpowers/specs/2026-12-02-browser-view-design.md'; s=open(p).read()\ndef r(a,b):\n    global s; assert s.count(a)==1,a[:60]; s=s.replace(a,b)\nr('''**The model:** `SheepGrass(**WOLF_RUN, rng=…)`, the same wolves run as\n`python run.py` and the cycle tests, with `initial_sheep` and `initial_wolves`\ntaken from the sliders.''','''**The model:** `SheepGrass(**WOLF_RUN, rng=42)`, the same wolves run as\n`python run.py` (checked to be a dramatic one by\n`test_example_wolf_run_is_a_dramatic_one`), with `initial_sheep` and\n`initial_wolves` taken from the sliders.\n\n**Always seed 42 (the student's choice, 2026-12-02):** the first page load *and\nevery Reset* build the model with `rng=42`, so the page always plays a known\nrun, safe for a demo. `rng=42` is passed to SolaraViz as a fixed parameter;\nwithout it, Mesa 3.5.1's Reset rebuilds the model with no seed (found by the\nbuilder check), so the first load and later Resets would differ. The cost,\naccepted: Reset with unchanged sliders replays the identical run; moving a\nslider gives a different one. A seed slider is a possible later addition.''')\nr('''The other `WOLF_RUN` settings are passed to SolaraViz as fixed parameters, so\n**Reset** builds `SheepGrass` with the sliders' values and the rest of\n`WOLF_RUN`.''','''The other `WOLF_RUN` settings, and `rng=42`, are passed to SolaraViz as fixed\nparameters, so **Reset** builds `SheepGrass` with the sliders' values, the rest\nof `WOLF_RUN`, and seed 42. Moving a slider does nothing until Reset (checked\nin Mesa 3.5.1).''')\nr('''  page's parameters, with the sliders at their defaults, equal `WOLF_RUN`;\n  building `SheepGrass` from them (as Reset does) gives a model with those\n  sheep and wolf counts.''','''  page's parameters, with the sliders at their defaults, equal `WOLF_RUN`\n  plus `rng=42`; building `SheepGrass` from them (as Reset does) gives a model\n  with those sheep and wolf counts, and the same run every time; 
+...(truncated)
+```
+
+</details>
+
+
+---
+
+## User <sup>12/2/2026, 10:15:43 AM</sup>
+
+<details>
+<summary>Tool Result</summary>
+
+```
+7
+2cfba7d Browser view spec: always seed 42 (the student's choice)
+```
+
+</details>
+
+
+---
+
+## Assistant <sup>12/2/2026, 10:15:51 AM</sup>
+
+The browser view spec is ready for you to review: [docs/superpowers/specs/2026-12-02-browser-view-design.md](docs/superpowers/specs/2026-12-02-browser-view-design.md). It's committed as `2cfba7d`, not pushed, and marked as a draft until you approve it.
+
+**What it says, in short:**
+- **The page:** the 30×30 grid of the wolves run, with sheep as green circles and wolves as red squares and no grass drawn, next to a chart with a green sheep line and a red wolf line.
+- **The controls:** Mesa's own Play, Pause, Step and Reset, plus sliders for starting sheep (50–500, default 225) and starting wolves (0–30, default 5). Slider values take effect on Reset.
+- **Always seed 42,** your choice, so the page always plays the `run.py` example run.
+- **Starting it:** a new `scripts/view` command, then open port 8765 from the Ports tab.
+- **What the change touches:** none of the model code. Every existing test stays as it is.
+
+**The tests:**
+- **Each piece is drawn correctly:** wolves as red squares, sheep as green circles, grass hidden underneath.
+- **The invisible-wolves bug can't come back:** a test draws the grid at step 100 and counts the red markers actually drawn. It must equal the number of wolves, so wolves sharing the sheep's shape would fail it.
+- **The sliders work:** their defaults and ranges, and Reset building the right model.
+- **The page itself builds** without errors.
+
+**The decisions I made myself, to check while reading:**
+1. **Where the code lives:** the view's pieces go in `predprey/view.py`, with a small `app.py` for Mesa's server to load. That way the tests can check the pieces without starting a server.
+2. **Packages:** `requirements.txt` changes to `mesa[rec]==3.5.1`, Mesa's own extra for the browser view. Mesa stays pinned at 3.5.1, but CI and container builds install 88 packages instead of 13, so they get slower.
+3. **The port:** `.devcontainer/devcontainer.json` gets `forwardPorts: [8765]`, labelled "Browser view". That touches **invariant 1**, one container setup working in both Codespaces and local Docker. It's safe: both honour that setting, it uses nothing from your own machine, and the container README lists ports as a normal change. The container needs a rebuild afterwards to install the packages, or a pip install in the meantime.
+4. **Looks:** Mesa's default speed and styling, with no custom theme.
+
+The throwaway server from the check is still running on port 8765. I'll stop it once you're done with it.
+
+Read it over and tell me if you approve or what to change. After that comes the implementation plan.
+
+
+---
+
+## User <sup>12/2/2026, 10:28:56 AM</sup>
+
+I think everything looks good so far
 
 
 ---

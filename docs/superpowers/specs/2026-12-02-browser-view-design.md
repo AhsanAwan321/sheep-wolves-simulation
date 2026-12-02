@@ -1,7 +1,7 @@
 # Browser view: watch the sheep and wolves
 
 **Date:** 2026-12-02
-**Status:** draft, awaiting the student's review
+**Status:** approved 2026-12-02 ("I think everything looks good so far"; Claude's calls 1–4 included)
 **Builds on:** `2026-11-18-wolves-design.md` (implemented), and the sheep-grass
 spec's out-of-scope note "Browser visualization (`mesa[rec]` / Solara,
 forwarded port)".
