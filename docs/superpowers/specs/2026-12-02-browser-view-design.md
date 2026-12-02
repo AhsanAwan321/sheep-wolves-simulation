@@ -58,9 +58,18 @@ What the student described:
 
 ## What it shows
 
-**The model:** `SheepGrass(**WOLF_RUN, rng=…)`, the same wolves run as
-`python run.py` and the cycle tests, with `initial_sheep` and `initial_wolves`
-taken from the sliders.
+**The model:** `SheepGrass(**WOLF_RUN, rng=42)`, the same wolves run as
+`python run.py` (checked to be a dramatic one by
+`test_example_wolf_run_is_a_dramatic_one`), with `initial_sheep` and
+`initial_wolves` taken from the sliders.
+
+**Always seed 42 (the student's choice, 2026-12-02):** the first page load *and
+every Reset* build the model with `rng=42`, so the page always plays a known
+run, safe for a demo. `rng=42` is passed to SolaraViz as a fixed parameter;
+without it, Mesa 3.5.1's Reset rebuilds the model with no seed (found by the
+builder check), so the first load and later Resets would differ. The cost,
+accepted: Reset with unchanged sliders replays the identical run; moving a
+slider gives a different one. A seed slider is a possible later addition.
 
 **The grid:** Mesa's matplotlib space component
 (`make_space_component(portray)`), with one portrayal function used for every
@@ -89,9 +98,10 @@ from the model's data table. The `Grass` column is not plotted.
 | Starting sheep (`initial_sheep`) | 225 | 50–500 | 25 |
 | Starting wolves (`initial_wolves`) | 5 | 0–30 | 1 |
 
-The other `WOLF_RUN` settings are passed to SolaraViz as fixed parameters, so
-**Reset** builds `SheepGrass` with the sliders' values and the rest of
-`WOLF_RUN`. Starting wolves at 0 gives the sheep-only field.
+The other `WOLF_RUN` settings, and `rng=42`, are passed to SolaraViz as fixed
+parameters, so **Reset** builds `SheepGrass` with the sliders' values, the rest
+of `WOLF_RUN`, and seed 42. Moving a slider does nothing until Reset (checked
+in Mesa 3.5.1). Starting wolves at 0 gives the sheep-only field.
 
 ## Running it
 
@@ -137,9 +147,11 @@ of is tested without one.
   2026-12-02). Likewise the green markers equal the number of sheep. This test
   fails if wolves and sheep share a marker.
 - **Sliders:** the two sliders exist with the defaults and ranges above; the
-  page's parameters, with the sliders at their defaults, equal `WOLF_RUN`;
-  building `SheepGrass` from them (as Reset does) gives a model with those
-  sheep and wolf counts.
+  page's parameters, with the sliders at their defaults, equal `WOLF_RUN`
+  plus `rng=42`; building `SheepGrass` from them (as Reset does) gives a model
+  with those sheep and wolf counts, and the same run every time; at the
+  default slider values that run equals `run.run(SheepGrass(**WOLF_RUN,
+  rng=42), …)`.
 - **The page builds:** importing `app.py` and building the page raises nothing
   and gives one space and one plot component.
 - `scripts/test` keeps running every existing test, and stays under about 30

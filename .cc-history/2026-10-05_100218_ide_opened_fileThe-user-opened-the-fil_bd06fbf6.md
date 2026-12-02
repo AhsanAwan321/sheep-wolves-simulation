@@ -6,8 +6,8 @@
 | **Session ID** | `bd06fbf6-f804-46b2-8d0d-22269838e673` |
 | **Working Dir** | `/workspaces/cs391-01-awan-a` |
 | **Started** | 10/5/2026, 10:02:18 AM |
-| **Last Updated** | 12/2/2026, 10:15:15 AM |
-| **Messages** | 1139 |
+| **Last Updated** | 12/2/2026, 10:15:32 AM |
+| **Messages** | 1147 |
 
 ---
 
@@ -15824,6 +15824,100 @@ Which do you want: (a), (b), or a seed slider from the start?
 ## User <sup>12/2/2026, 10:15:15 AM</sup>
 
 a is fine
+
+
+---
+
+## Assistant <sup>12/2/2026, 10:15:17 AM</sup>
+
+
+---
+
+## Assistant <sup>12/2/2026, 10:15:17 AM</sup>
+
+Option (a) it is: every run on the page uses seed 42. I'll add that to the spec, then hand it to you.
+
+
+---
+
+## Assistant <sup>12/2/2026, 10:15:28 AM</sup>
+
+<details>
+<summary>Tool: <code>Bash</code></summary>
+
+```json
+{
+  "command": "python3 - <<'EOF'\np='docs/superpowers/specs/2026-12-02-browser-view-design.md'; s=open(p).read()\ndef r(a,b):\n    global s; assert s.count(a)==1,a[:60]; s=s.replace(a,b)\nr('''**The model:** `SheepGrass(**WOLF_RUN, rng=…)`, the same wolves run as\n`python run.py` and the cycle tests, with `initial_sheep` and `initial_wolves`\ntaken from the sliders.''','''**The model:** `SheepGrass(**WOLF_RUN, rng=42)`, the same wolves run as\n`python run.py` (checked to be a dramatic one by `test_example_wolf_run_is_a_dramatic_one`),\nwith `initial_sheep` and `initial_wolves` taken from the sliders.\n\n**Always seed 42 (the student's choice, 2026-12-02):** the first page load *and\nevery Reset* build the model with `rng=42`, so the page always plays a known\nrun, safe for a demo. `rng=42` is passed to SolaraViz as a fixed parameter;\nwithout it, Mesa 3.5.1's Reset rebuilds the model with no seed (found by the\nbuilder check), so the first load and later Resets would differ. The cost,\naccepted: Reset with unchanged sliders replays the identical run; moving a\nslider gives a different one. A seed slider is a possible later addition.''')\nr('''The other `WOLF_RUN` settings are passed to SolaraViz as fixed parameters, so\n**Reset** builds `SheepGrass` with the sliders' values and the rest of\n`WOLF_RUN`.''','''The other `WOLF_RUN` settings, and `rng=42`, are passed to SolaraViz as fixed\nparameters, so **Reset** builds `SheepGrass` with the sliders' values, the rest\nof `WOLF_RUN`, and seed 42. Moving a slider does nothing until Reset (checked\nin Mesa 3.5.1).''')\nr('''the page's parameters, with the sliders at their defaults, equal `WOLF_RUN`;\n  building `SheepGrass` from them (as Reset does) gives a model with those\n  sheep and wolf counts.''','''the page's parameters, with the sliders at their defaults, equal `WOLF_RUN`\n  plus `rng=42`; building `SheepGrass` from them (as Reset does) gives a model\n  with those sheep and wolf counts, and twice gives identical 
+...(truncated)
+```
+
+</details>
+
+
+---
+
+## User <sup>12/2/2026, 10:15:29 AM</sup>
+
+<details>
+<summary>Tool Result</summary>
+
+```
+Traceback (most recent call last):
+  File "<stdin>", line 23, in <module>
+  File "<stdin>", line 3, in r
+AssertionError: the page's parameters, with the sliders at their defaults, e
+0018c90 Browser view spec (draft) and session 2026-12-02
+```
+
+</details>
+
+
+---
+
+## Assistant <sup>12/2/2026, 10:15:31 AM</sup>
+
+
+---
+
+## Assistant <sup>12/2/2026, 10:15:31 AM</sup>
+
+The third edit didn't match the spec's exact wording, so none of the seed changes were saved, though the draft itself was committed. I'll check the wording and redo them.
+
+
+---
+
+## Assistant <sup>12/2/2026, 10:15:32 AM</sup>
+
+<details>
+<summary>Tool: <code>Bash</code></summary>
+
+```json
+{
+  "command": "grep -n -A4 \"\\*\\*Sliders:\\*\\*\" docs/superpowers/specs/2026-12-02-browser-view-design.md; grep -c \"rng=42\" docs/superpowers/specs/2026-12-02-browser-view-design.md",
+  "description": "Find the exact Sliders test wording"
+}
+```
+
+</details>
+
+
+---
+
+## User <sup>12/2/2026, 10:15:32 AM</sup>
+
+<details>
+<summary>Tool Result</summary>
+
+```
+139:- **Sliders:** the two sliders exist with the defaults and ranges above; the
+140-  page's parameters, with the sliders at their defaults, equal `WOLF_RUN`;
+141-  building `SheepGrass` from them (as Reset does) gives a model with those
+142-  sheep and wolf counts.
+143-- **The page builds:** importing `app.py` and building the page raises nothing
+1
+```
+
+</details>
 
 
 ---

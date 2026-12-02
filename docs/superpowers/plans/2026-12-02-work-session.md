@@ -26,5 +26,5 @@
 ### Item 2: Browser view spec
 
 - [x] **Step 1:** Draft `docs/superpowers/specs/2026-12-02-browser-view-design.md`.
-- [ ] **Step 2:** Builder check by a fresh reviewer; settle what it raises.
+- [x] **Step 2:** Builder check by a fresh reviewer. One question, the student's: which seed the page uses, since Mesa's Reset rebuilds with no seed. The student chose (a): always seed 42, first load and every Reset.
 - [ ] **Step 3:** The student approves; commit; then the implementation plan.
