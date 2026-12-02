@@ -29,3 +29,8 @@
 - [x] **Step 1:** Draft `docs/superpowers/specs/2026-12-02-browser-view-design.md`.
 - [x] **Step 2:** Builder check by a fresh reviewer. One question, the student's: which seed the page uses, since Mesa's Reset rebuilds with no seed. The student chose (a): always seed 42, first load and every Reset.
 - [x] **Step 3:** The student approves; commit; then the implementation plan.
+
+### Item 3: Browser view implementation plan (added 2026-12-02)
+
+- [x] **Step 1:** Write `docs/superpowers/plans/2026-12-02-browser-view.md` (3 tasks). Dry-run in the scratch Python with `mesa[rec]==3.5.1`: the 12 view tests pass, the suite is 127 in about 19 s, and the wolves-drawn and seed tests fail under the changes they guard against.
+- [ ] **Step 2:** The student reviews the plan and picks how it is executed.
