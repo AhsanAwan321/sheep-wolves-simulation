@@ -6,8 +6,8 @@
 | **Session ID** | `bd06fbf6-f804-46b2-8d0d-22269838e673` |
 | **Working Dir** | `/workspaces/cs391-01-awan-a` |
 | **Started** | 10/5/2026, 10:02:18 AM |
-| **Last Updated** | 11/18/2026, 10:37:07 AM |
-| **Messages** | 978 |
+| **Last Updated** | 12/2/2026, 9:32:33 AM |
+| **Messages** | 984 |
 
 ---
 
@@ -13722,6 +13722,100 @@ Now the three test gaps, logged as issues, and then the commit.
 {
   "command": "mk() { cat > issues/$1; } && mk 0019-cycle-check-arrival-slice-untested.md <<'EOF'\n---\nstatus: open\nopened: 2026-11-18\nclosed:\ncommit:\n---\n# The cycle check's \"after the wolves arrive\" part is untested\n\nFound by the wolves final review (2026-11-18). `passes_cycle_checks` in\n`predprey/cycle.py` compares the sheep low and high only from step\n`wolves_arrive` on. Every unit test in `tests/test_cycle.py` uses\n`wolves_arrive=0`, so changing `sheep[wolves_arrive:]` to `sheep` passes every\ntest. That change would count the 225 starting sheep and make the swing check\neasier to pass.\n\n**Done when:** a test with `wolves_arrive` above 0, where only the sheep before\nthe wolves arrive are high, expects `False`, and fails with the slice removed.\nEOF\nmk 0020-wolf-prey-choice-untested.md <<'EOF'\n---\nstatus: open\nopened: 2026-11-18\nclosed:\ncommit:\n---\n# No test checks that a wolf picks its sheep at random\n\nFound by the wolves final review (2026-11-18). The spec says a wolf eats one\nof the sheep on its cell \"chosen at random with the model's generator\".\nChanging `self.random.choice(prey)` to `prey[0]` in `Wolf.eat()` passes every\ntest.\n\n**Done when:** a test with several sheep on one cell, over several seeds, sees\nmore than one different sheep eaten, and fails with `prey[0]`.\nEOF\nmk 0021-running-with-wolves-untested.md <<'EOF'\n---\nstatus: open\nopened: 2026-11-18\nclosed:\ncommit:\n---\n# running=False once the sheep are gone isn't tested with wolves\n\nFound by the wolves final review (2026-11-18). The wolves spec's Tests section\nlists \"`running` is `False` once the sheep are gone\". Only the sheep-only\ntests check `running`, so changing it to count sheep and wolves together\npasses every test, and `run.py` would then keep stepping a field of starving\nwolves.\n\n**Done when:** a test where there are no sheep but some wolves (or wolves eat\nthe last sheep) asserts `running is False`, and fails if wolves are counted.\nEOF\ns
 ...(truncated)
+```
+
+</details>
+
+
+---
+
+## User <sup>11/18/2026, 10:37:24 AM</sup>
+
+<details>
+<summary>Tool Result</summary>
+
+```
+115 passed in 14.29s
+5 open · 15 done · 1 parked  (scripts/issues --all to list them)
+7c8c34d Wolves final review: describe the cycle test's real margin; log issues 19-21
+Task 3: Ruling: Step 2 said the 'do nothing' and 'after the run' tests would pas
+Task 4: Ruling: Step 5 expected the rng=42 test to fail with the starting WOLF_R
+## main...origin/main [ahead 15]
+```
+
+</details>
+
+
+---
+
+## Assistant <sup>11/18/2026, 10:37:34 AM</sup>
+
+The review is done, and wolves are finished: the reviewer found nothing critical, and `scripts/test` gives 115 passed. Everything is committed (latest `7c8c34d`), not pushed.
+
+**What the reviewer confirmed:**
+- **The sheep-only model is untouched.** Its numbers match the old run exactly, and wolf settings do nothing when there are no wolves.
+- **The tests catch what they should.** They deliberately broke the code 14 different ways, and a test failed each time. That included wolves eating every sheep on a cell, wolves acting before sheep, and releasing wolves on every step.
+- **The recorded numbers are accurate.** They re-ran your chosen settings and got exactly the recorded results: 20/20 on the test seeds, 37/40 on the extra ones, and the same `rng=42` run.
+
+**The one important finding, now fixed:** the test's 20/20 overstates the margin. When the reviewer made small, unrelated changes to the random draws, the score moved between 15 and 20 out of 20. About 90% of seeds really pass, which matches the 37/40. So a future change that adds any random draw could knock the cycle test to the edge, or occasionally just under, without anything being broken. Your pass bar stays as it is. The spec and both cycle tests now say this, and say to re-run `scripts/sweep-wolves` before changing the model if a test slips just under.
+
+**Three test gaps, logged as issues** (the code is correct; nothing would catch it breaking):
+- **#19:** the cycle check's "after the wolves arrive" part is never tested with a later arrival step.
+- **#20:** nothing checks that a wolf picks its sheep at random rather than always the first.
+- **#21:** nothing checks that the run stops once the sheep are gone while wolves are still alive. The spec asks for that test.
+
+The tracker now shows 5 open issues.
+
+**Decisions I made along the way, also noted in the plan files:**
+- **Task 3:** the plan expected two of the new tests to pass before the model change. They failed too, because the model didn't accept the wolf settings yet. That's stronger evidence, so I corrected the plan's wording. Nothing depends on it.
+- **Task 4:** the plan expected the `rng=42` test to be the failing one with the starting values. It was the 20-seed test instead, at 10 of 20, because the real code draws random numbers in a different order. Either way the suite was red until your values went in. Nothing depends on it.
+
+**Two small notes I left as they are:**
+- No test checks that `python run.py` runs 500 steps.
+- The model keeps its own step counter, which duplicates one Mesa already has. It's harmless.
+
+Your local `main` is 15 commits ahead of GitHub. Should I push? After that, the browser view is the next project.
+
+
+---
+
+## User <sup>12/2/2026, 9:32:27 AM</sup>
+
+yes that's fine to push
+
+
+---
+
+## Assistant <sup>12/2/2026, 9:32:32 AM</sup>
+
+
+---
+
+## Assistant <sup>12/2/2026, 9:32:33 AM</sup>
+
+<details>
+<summary>Tool: <code>Bash</code></summary>
+
+```json
+{
+  "command": "git status --short | grep -v \"\\.claude/project\\|\\.cc-history\"; git status -sb | head -1; git log --oneline -1; git diff --stat HEAD -- docs/ | tail -2",
+  "description": "Check working tree before pushing"
+}
+```
+
+</details>
+
+
+---
+
+## User <sup>12/2/2026, 9:32:33 AM</sup>
+
+<details>
+<summary>Tool Result</summary>
+
+```
+## main...origin/main [ahead 15]
+7c8c34d Wolves final review: describe the cycle test's real margin; log issues 19-21
 ```
 
 </details>
