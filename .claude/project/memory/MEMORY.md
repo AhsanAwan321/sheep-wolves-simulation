@@ -8,3 +8,4 @@ SPDX-License-Identifier: MIT
 - [Per-task plan files](per-task-plan-files.md) — each task in progress gets its own docs/superpowers/plans/…-task-N.md; master plan updated in step
 - [Session spec and plan](daily-session-spec-and-plan.md) — every new session that outlines its work: specs/YYYY-MM-DD-work-session-design.md + plans/…-work-session.md; carry over unfinished items
 - [Unpinned dependency breakage](unpinned-dependency-breakage.md) — only Mesa pinned; CI/rebuild breaks with no code change → compare versions, pin last good one
+- [Project home repo](project-home-repo.md) — moved on purpose to AhsanAwan321/sheep-wolves-simulation to continue after CS391; push there, don't flag it
